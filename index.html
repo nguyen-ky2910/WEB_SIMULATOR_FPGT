@@ -1,1612 +1,674 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Điều Phối Sự Cố Đô Thị — Edge-AI KV260 (FPGT)</title>
+  <title>FPGT KV260 — Phân Loại Sự Cố Đô Thị</title>
   <style>
-    /* ==================== DESIGN TOKENS (DARK DEFAULT / LIGHT MODE) ==================== */
     :root {
-      --bg-body: #0B1120;
-      --bg-header: rgba(11, 17, 32, 0.92);
-      --bg-card: #111827;
-      --bg-elevated: #162032;
-      --bg-input: #0D1526;
-      --bg-hover: #1E293B;
-      --border: #1E293B;
-      --border-strong: #334155;
+      --bg-app: #F5F6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F9FAFB;
+      --border: #DCE0E6;
+      --border-strong: #C5CBD4;
 
-      --text-main: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
+      --text-main: #111827;
+      --text-sec: #4B5563;
+      --text-muted: #6B7280;
 
-      --cyan: #06B6D4;
-      --cyan-bg: rgba(6, 182, 212, 0.12);
-      --cyan-border: rgba(6, 182, 212, 0.35);
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
 
-      --emerald: #10B981;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.35);
+      --crit-text: #B91C1C;
+      --crit-bg: #FEF2F2;
+      --crit-bd: #FECACA;
 
-      --red: #EF4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --red-border: rgba(239, 68, 68, 0.4);
+      --high-text: #B45309;
+      --high-bg: #FFFBEB;
+      --high-bd: #FDE68A;
 
-      --amber: #F59E0B;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.4);
+      --norm-text: #374151;
+      --norm-bg: #F3F4F6;
+      --norm-bd: #D1D5DB;
 
-      --slate-blue: #64748B;
-      --slate-bg: rgba(100, 116, 139, 0.16);
-      --slate-border: rgba(100, 116, 139, 0.4);
-
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 12px;
-
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 4px;
     }
 
-    [data-theme="light"] {
-      --bg-body: #F1F5F9;
-      --bg-header: rgba(255, 255, 255, 0.94);
-      --bg-card: #FFFFFF;
-      --bg-elevated: #F8FAFC;
-      --bg-input: #FFFFFF;
-      --bg-hover: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-
-      --text-main: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #64748B;
-
-      --cyan: #0891B2;
-      --cyan-bg: #ECFEFF;
-      --cyan-border: #A5F3FC;
-
-      --emerald: #059669;
-      --emerald-bg: #ECFDF5;
-      --emerald-border: #A7F3D0;
-
-      --red: #DC2626;
-      --red-bg: #FEF2F2;
-      --red-border: #FECACA;
-
-      --amber: #D97706;
-      --amber-bg: #FFFBEB;
-      --amber-border: #FDE68A;
-
-      --slate-blue: #475569;
-      --slate-bg: #F1F5F9;
-      --slate-border: #CBD5E1;
-
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
-    }
-
-    /* ==================== BASE & RESET ==================== */
     *, *::before, *::after { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-body);
+      height: 100%;
+      background: var(--bg-app);
       color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
+      font-size: inherit;
       color: inherit;
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
+    button { cursor: pointer; }
     .mono { font-family: var(--font-mono); }
     .hidden { display: none !important; }
 
-    /* ==================== 1. TOP COMMAND BAR ==================== */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .top-bar-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .brand-text p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    /* Segmented Hardware Switcher */
-    .hw-switcher {
-      display: inline-flex;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .hw-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .hw-btn:hover { color: var(--text-main); }
-
-    .hw-btn.active-fpga {
-      background: var(--cyan-bg);
-      color: var(--cyan);
-      border: 1px solid var(--cyan-border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hw-btn.active-cpu {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Right Controls: Connection & Theme */
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-    }
-
-    .conn-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .conn-btn:hover { border-color: var(--cyan); color: var(--text-main); }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      flex-shrink: 0;
-    }
-
-    .status-dot.live {
-      background: var(--cyan);
-      box-shadow: 0 0 0 3px var(--cyan-bg);
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-
-    .theme-btn:hover { border-color: var(--cyan); color: var(--text-main); }
-
-    /* Popover for KV260 Live URL */
-    .conn-popover {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 320px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-md);
-      z-index: 100;
-    }
-
-    .popover-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin: 0 0 10px;
-    }
-
-    .conn-mode-group {
+    /* ==================== APP SHELL (SIDEBAR + MAIN) ==================== */
+    .app-shell {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 12px;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
     }
 
-    .conn-mode-opt {
-      padding: 7px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .conn-mode-opt.selected {
-      background: var(--cyan-bg);
-      border-color: var(--cyan-border);
-      color: var(--cyan);
-    }
-
-    .popover-label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
-    .popover-input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
-    .popover-input:focus {
-      outline: none;
-      border-color: var(--cyan);
-    }
-
-    .popover-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    /* ==================== MAIN CONTAINER ==================== */
-    .container {
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px 20px 28px;
-      flex: 1;
-    }
-
-    /* ==================== 2. HERO TELEMETRY STRIP ==================== */
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
     }
 
-    .kpi-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .kpi-main {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.1;
-    }
-
-    .kpi-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--emerald-bg);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .kpi-badge.neutral {
-      background: var(--slate-bg);
-      color: var(--text-muted);
-      border-color: var(--border-strong);
-    }
-
-    .kpi-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-top: 2px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .shift-counters {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .shift-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-    }
-
-    .shift-pill.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
-    .shift-pill.amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
-    .shift-pill.slate { background: var(--slate-bg); color: var(--text-secondary); border: 1px solid var(--slate-border); }
-
-    /* ==================== 3. MAIN 2-COLUMN WORKSPACE ==================== */
-    .workspace {
-      display: grid;
-      grid-template-columns: 42% 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .col-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+    .sidebar-brand {
       padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .panel-title {
-      margin: 0;
+    .brand-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      margin: 2px 0 0;
       font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .panel-title svg { color: var(--cyan); flex-shrink: 0; }
-
-    /* ==================== LEFT: CITIZEN INPUT ==================== */
-    .input-area {
-      width: 100%;
-      min-height: 104px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 13.5px;
-      line-height: 1.55;
-      resize: vertical;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input-area:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px var(--cyan-bg);
-    }
-
-    .input-area::placeholder { color: var(--text-muted); }
-
-    .inline-error {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-      color: var(--red);
+    .brand-sub {
+      margin: 2px 0 0;
       font-size: 12px;
-      font-weight: 500;
-    }
-
-    .quick-label {
-      font-size: 11.5px;
-      font-weight: 600;
       color: var(--text-muted);
-      margin: 12px 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .quick-btn {
-      text-align: left;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
+    .nav-list {
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .quick-btn:hover {
-      border-color: var(--cyan-border);
-      background: var(--bg-hover);
-    }
-
-    .quick-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      align-self: flex-start;
-    }
-
-    .quick-tag.red { background: var(--red-bg); color: var(--red); }
-    .quick-tag.amber { background: var(--amber-bg); color: var(--amber); }
-    .quick-tag.slate { background: var(--slate-bg); color: var(--text-secondary); }
-
-    .quick-text {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      flex: 1;
-      min-width: 170px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--cyan);
-      color: #041018;
-      font-size: 13px;
-      font-weight: 700;
-      transition: filter 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
-    .btn-primary:active:not(:disabled) { transform: translateY(1px); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--cyan-border);
-      color: var(--cyan);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background 0.15s ease;
-    }
-
-    .btn-secondary:hover:not(:disabled) { background: var(--cyan-bg); }
-    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-ghost {
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .btn-ghost:hover { color: var(--text-main); border-color: var(--text-muted); }
-
-    /* ==================== LEFT: HARDWARE PIPELINE ==================== */
-    .pipeline-timer {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--cyan);
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .pipeline-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pipe-step {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
-    }
-
-    .pipe-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .pipe-info { flex: 1; min-width: 0; }
-    .pipe-title { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
-    .pipe-sub { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
-
-    .pipe-state {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .pipe-step.active {
-      border-color: var(--cyan);
-      background: var(--cyan-bg);
-    }
-    .pipe-step.active .pipe-num {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      color: #041018;
-    }
-    .pipe-step.active .pipe-title,
-    .pipe-step.active .pipe-state { color: var(--cyan); }
-
-    .pipe-step.done {
-      border-color: var(--emerald-border);
-    }
-    .pipe-step.done .pipe-num {
-      background: var(--emerald-bg);
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-    .pipe-step.done .pipe-state { color: var(--emerald); }
-
-    /* ==================== RIGHT: ACTIVE TICKET ==================== */
-    .ticket-meta {
+    .nav-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .meta-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .meta-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-    }
-
-    .meta-pill.fpga {
-      background: var(--cyan-bg);
-      border-color: var(--cyan-border);
-      color: var(--cyan);
-    }
-
-    .priority-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
+      padding: 9px 10px;
       border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text-sec);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
     }
 
-    .priority-banner.KHAN_CAP {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red);
-    }
-
-    .priority-banner.CAO {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
-
-    .priority-banner.THUONG {
-      background: var(--slate-bg);
-      border-color: var(--slate-border);
-      color: var(--text-secondary);
-    }
-
-    .priority-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
-      animation: pulse-red 1.6s infinite;
-    }
-
-    @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-
-    .priority-level {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-
-    .ticket-msg {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 13px;
+    .nav-btn:hover {
+      background: var(--bg-subtle);
       color: var(--text-main);
-      margin-bottom: 14px;
     }
 
-    .ticket-msg-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: #BFDBFE;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--bg-surface);
+      border-color: #BFDBFE;
+      color: var(--accent);
+    }
+
+    .sidebar-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
       color: var(--text-muted);
+    }
+
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
       margin-bottom: 4px;
     }
 
-    .ticket-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+    .foot-row:last-child { margin-bottom: 0; }
+    .foot-val { color: var(--text-main); font-weight: 600; }
+
+    /* ==================== MAIN AREA ==================== */
+    .main {
+      padding: 24px 28px;
+      max-width: 980px;
+      width: 100%;
     }
 
-    .field-label {
-      font-size: 11px;
+    .page-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .page-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== PANELS & CONTROLS ==================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+      color: var(--text-sec);
     }
 
-    .units-wrap {
+    .input-box {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .sample-btn {
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      color: var(--text-sec);
+      font-size: 12px;
+    }
+
+    .sample-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hw-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hw-opt {
+      padding: 6px 12px;
+      border: none;
+      background: var(--bg-surface);
+      color: var(--text-sec);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .hw-opt + .hw-opt { border-left: 1px solid var(--border-strong); }
+
+    .hw-opt.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      padding: 7px 16px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-plain {
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      color: var(--text-sec);
+      font-size: 13px;
+    }
+
+    .btn-plain:hover { color: var(--text-main); background: var(--bg-subtle); }
+
+    .error-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--crit-bd);
+      border-radius: var(--radius);
+      background: var(--crit-bg);
+      color: var(--crit-text);
+      font-size: 12.5px;
+    }
+
+    /* ==================== RESULT TABLE ==================== */
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .result-table th,
+    .result-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .result-table tr:last-child th,
+    .result-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .result-table th {
+      width: 150px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .level-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .level-tag.KHAN_CAP { background: var(--crit-bg); color: var(--crit-text); border-color: var(--crit-bd); }
+    .level-tag.CAO { background: var(--high-bg); color: var(--high-text); border-color: var(--high-bd); }
+    .level-tag.THUONG { background: var(--norm-bg); color: var(--norm-text); border-color: var(--norm-bd); }
+
+    .unit-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .unit-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
+    .unit-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12px;
       color: var(--text-main);
     }
 
-    .unit-pill .u-code {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    .unit-pill.DIEN_LUC { border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber); }
-    .unit-pill.CUU_HO { border-color: var(--red-border); background: var(--red-bg); color: var(--red); }
-    .unit-pill.THOAT_NUOC { border-color: var(--cyan-border); background: var(--cyan-bg); color: var(--cyan); }
-    .unit-pill.CAY_XANH { border-color: var(--emerald-border); background: var(--emerald-bg); color: var(--emerald); }
-    .unit-pill.GIAO_THONG { border-color: var(--slate-border); background: var(--slate-bg); color: var(--text-secondary); }
-
-    .action-callout {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border-left: 3px solid var(--cyan);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    /* Raw GBNF Bar */
-    .gbnf-box {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    .gbnf-bar {
+    .gbnf-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      margin-bottom: 12px;
     }
 
-    .gbnf-code {
+    .gbnf-line {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--emerald);
+      font-size: 12px;
+      color: var(--text-main);
       overflow-x: auto;
       white-space: nowrap;
       flex: 1;
     }
 
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .copy-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* ==================== RIGHT: FPGA VS CPU RACE PANEL ==================== */
-    .race-panel {
-      border-color: var(--cyan-border);
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
-    }
-
-    .race-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .race-row {
-      margin-bottom: 12px;
-    }
-
-    .race-row:last-child { margin-bottom: 0; }
-
-    .race-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      margin-bottom: 5px;
-    }
-
-    .race-track {
-      height: 12px;
-      border-radius: 6px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .race-fill-fpga {
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      transition: width 0.5s ease;
-    }
-
-    .race-fill-cpu {
-      height: 100%;
-      background: var(--slate-blue);
-      transition: width 0.5s ease;
-    }
-
-    .race-metrics {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 5px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* ==================== RIGHT: PRIORITY QUEUE ==================== */
-    .queue-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .filter-tabs {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--bg-input);
-      padding: 3px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .filter-tab {
-      padding: 5px 10px;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .filter-tab.active {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-    }
-
-    .queue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .queue-item {
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--slate-blue);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .queue-item:hover { background: var(--bg-hover); }
-    .queue-item.selected { border-color: var(--cyan-border); box-shadow: inset 0 0 0 1px var(--cyan-border); }
-    .queue-item.KHAN_CAP { border-left-color: var(--red); }
-    .queue-item.CAO { border-left-color: var(--amber); }
-    .queue-item.THUONG { border-left-color: var(--slate-blue); }
-    .queue-item.dispatched { opacity: 0.58; }
-
-    .q-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .q-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .q-level {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .q-level.KHAN_CAP { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
-    .q-level.CAO { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
-    .q-level.THUONG { background: var(--slate-bg); color: var(--text-secondary); border: 1px solid var(--slate-border); }
-
-    .q-msg {
-      font-size: 13px;
-      color: var(--text-main);
-      margin: 0 0 8px;
-    }
-
-    .queue-item.dispatched .q-msg {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .q-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .dispatch-btn {
-      padding: 4px 9px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-
-    .dispatch-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .dispatch-btn.done {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-
-    .empty-state {
-      padding: 24px 16px;
-      text-align: center;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    /* Footer */
-    .footer {
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      padding: 12px 20px;
-      font-size: 11.5px;
+    }
+
+    .metric-cell {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+    }
+
+    .metric-k {
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    .footer-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    .metric-v {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .placeholder-box {
+      padding: 28px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      color: var(--text-sec);
+    }
+
+    .placeholder-box h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .placeholder-box p {
+      margin: 0;
+      font-size: 13px;
     }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 1080px) {
-      .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
-      .workspace { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 160px; }
+      .sidebar-foot { display: none; }
+      .main { padding: 16px; }
+      .metrics-bar { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @media (max-width: 640px) {
-      .top-bar-inner { padding: 10px 14px; }
-      .container { padding: 12px 14px 24px; }
-      .telemetry-grid { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: 1fr; }
-      .ticket-grid { grid-template-columns: 1fr; }
-      .hw-switcher { width: 100%; }
-      .hw-btn { flex: 1; justify-content: center; }
+    @media (max-width: 540px) {
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .result-table th { width: 110px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. TOP COMMAND BAR ==================== -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <!-- Left: FPGT Logo & Title -->
-      <div class="brand">
-        <div class="logo-badge" aria-label="Team FPGT">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-          </svg>
-          <span>FPGT</span>
+  <div class="app-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-code">TEAM FPGT &bull; KV260</div>
+          <div class="brand-title">Điều Phối Sự Cố Đô Thị</div>
+          <div class="brand-sub">Qwen2.5-0.5B &bull; 32&times;32 INT8</div>
         </div>
-        <div class="brand-text">
-          <h1>Điều Phối Sự Cố Đô Thị — Edge-AI KV260</h1>
-          <p>Qwen2.5-0.5B (Q4_K_M) &bull; IP 32&times;32 INT8 GEMM</p>
-        </div>
+
+        <nav class="nav-list" aria-label="Chức năng chính">
+          <button type="button" class="nav-btn active" data-tab="intake">
+            <span>Tiếp nhận &amp; Phân loại</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="queue">
+            <span>Hàng đợi điều phối</span>
+            <span class="nav-count" id="nav-queue-count">2</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="benchmark">
+            <span>Đối chứng FPGA vs CPU</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="settings">
+            <span>Kết nối KV260</span>
+          </button>
+        </nav>
       </div>
 
-      <!-- Center: Prominent Hardware Switcher -->
-      <div class="hw-switcher" role="group" aria-label="Chuyển đổi chế độ phần cứng">
-        <button type="button" id="btn-hw-fpga" class="hw-btn active-fpga" aria-pressed="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-          </svg>
-          FPGA (IP 32&times;32 INT8)
-        </button>
-        <button type="button" id="btn-hw-cpu" class="hw-btn" aria-pressed="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <line x1="9" y1="9" x2="15" y2="15"></line>
-            <line x1="15" y1="9" x2="9" y2="15"></line>
-          </svg>
-          CPU Only (ARM A53)
-        </button>
-      </div>
-
-      <!-- Right: Connection Popover & Theme Toggle -->
-      <div class="top-controls">
-        <button type="button" id="btn-conn" class="conn-btn" aria-expanded="false">
-          <span id="conn-dot" class="status-dot"></span>
-          <span id="conn-label">Mô phỏng (Offline Sim)</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-
-        <button type="button" id="btn-theme" class="theme-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <!-- Popover Cấu hình Kết nối KV260 -->
-        <div id="conn-popover" class="conn-popover hidden" role="dialog" aria-label="Cấu hình kết nối KV260">
-          <p class="popover-title">Nguồn Xử Lý Suy Luận</p>
-          <div class="conn-mode-group">
-            <button type="button" id="opt-sim" class="conn-mode-opt selected">Offline Sim</button>
-            <button type="button" id="opt-live" class="conn-mode-opt">KV260 Live</button>
-          </div>
-          <label for="kv260-url" class="popover-label">Địa chỉ API KV260 (LAN nội bộ)</label>
-          <input type="text" id="kv260-url" class="popover-input" value="http://192.168.137.2:8000" />
-          <div class="popover-actions">
-            <button type="button" id="btn-conn-close" class="btn-ghost">Đóng</button>
-            <button type="button" id="btn-conn-save" class="btn-secondary" style="padding: 6px 12px;">Áp dụng</button>
-          </div>
+      <div class="sidebar-foot">
+        <div class="foot-row">
+          <span>Nguồn xử lý</span>
+          <span class="foot-val mono" id="foot-conn">Simulation</span>
+        </div>
+        <div class="foot-row">
+          <span>Phần cứng</span>
+          <span class="foot-val mono" id="foot-hw">FPGA_SELECTIVE</span>
+        </div>
+        <div class="foot-row">
+          <span>Định dạng</span>
+          <span class="foot-val mono">triage.gbnf</span>
         </div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="container">
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main">
 
-    <!-- 2. HERO TELEMETRY STRIP (4 KPI CARDS) -->
-    <section class="telemetry-grid" aria-label="Thông số phần cứng trực tuyến">
-      <!-- KPI 1: Tốc độ Prefill -->
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>Tốc độ Prefill</span>
-          <span class="mono" id="kpi-mode-tag">FPGA_SELECTIVE</span>
+      <!-- TAB 1: TIẾP NHẬN & PHÂN LOẠI -->
+      <section id="tab-intake">
+        <div class="page-head">
+          <h1 class="page-title">Tiếp nhận &amp; Phân loại</h1>
+          <span class="page-meta" id="intake-status">Sẵn sàng &bull; Offline Sim</span>
         </div>
-        <div class="kpi-main">
-          <span class="kpi-value" id="kpi-prefill">21.2 t/s</span>
-          <span class="kpi-badge" id="kpi-speedup">2.52&times; vs CPU</span>
-        </div>
-        <div class="kpi-sub" id="kpi-gen">Generation: 4.9 t/s (ARM Decode)</div>
-      </div>
 
-      <!-- KPI 2: FPGA MAC Offload -->
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>FPGA MAC Offload</span>
-          <span class="mono" id="kpi-offload-state">PL Active</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-value" id="kpi-offload">90.8%</span>
-        </div>
-        <div class="progress-track">
-          <div id="kpi-offload-bar" class="progress-fill" style="width: 90.8%;"></div>
-        </div>
-      </div>
-
-      <!-- KPI 3: Phần cứng & DMA -->
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>Phần cứng &amp; DMA</span>
-          <span class="mono" style="color: var(--emerald);">PASS</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-value" id="kpi-tile">0.395 ms/tile</span>
-        </div>
-        <div class="kpi-sub" id="kpi-dma">DMA Errors: 0 &bull; B-Cache: 92.3%</div>
-      </div>
-
-      <!-- KPI 4: Tổng quan ca trực -->
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>Tổng quan ca trực</span>
-          <span class="mono" id="kpi-total-label">Tổng: 2</span>
-        </div>
-        <div class="shift-counters">
-          <span class="shift-pill red">KHẨN CẤP: <span id="cnt-khancap">0</span></span>
-          <span class="shift-pill amber">CAO: <span id="cnt-cao">1</span></span>
-          <span class="shift-pill slate">THƯỜNG: <span id="cnt-thuong">1</span></span>
-        </div>
-        <div class="kpi-sub">Tự động ghim KHẨN CẤP lên đầu</div>
-      </div>
-    </section>
-
-    <!-- 3. MAIN 2-COLUMN WORKSPACE -->
-    <div class="workspace">
-
-      <!-- ==================== LEFT COLUMN ==================== -->
-      <div class="col-stack">
-
-        <!-- A) Cổng Tiếp Nhận Tin Báo -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-              Cổng Tiếp Nhận Tin Báo
-            </h2>
-            <button type="button" id="btn-clear-input" class="btn-ghost">Xóa ô nhập</button>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tin báo sự cố từ người dân</h2>
+            <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">Ctrl + Enter để gửi</span>
           </div>
 
           <textarea
             id="citizen-input"
-            class="input-area"
-            placeholder="Nhập tin nhắn phản ánh sự cố mưa bão của người dân (Nhấn Ctrl + Enter để gửi nhanh)..."
+            class="input-box"
+            placeholder="Nhập tin nhắn tiếng Việt tự do (ngập lụt, đứt dây điện, cây đổ, người mắc kẹt...)..."
           ></textarea>
-          <div id="input-error" class="inline-error hidden"></div>
 
-          <p class="quick-label">Kịch bản mẫu TP.HCM (Bấm để điền nhanh)</p>
-          <div class="quick-grid">
-            <button type="button" class="quick-btn" data-sample="Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã">
-              <span class="quick-tag red">KHẨN CẤP</span>
-              <span class="quick-text">Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã</span>
-            </button>
-            <button type="button" class="quick-btn" data-sample="Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè">
-              <span class="quick-tag red">KHẨN CẤP</span>
-              <span class="quick-text">Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè</span>
-            </button>
-            <button type="button" class="quick-btn" data-sample="Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống">
-              <span class="quick-tag amber">CAO</span>
-              <span class="quick-text">Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống</span>
-            </button>
-            <button type="button" class="quick-btn" data-sample="Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường">
-              <span class="quick-tag slate">THƯỜNG</span>
-              <span class="quick-text">Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường</span>
-            </button>
+          <div id="input-error" class="error-msg hidden"></div>
+
+          <div class="sample-row">
+            <button type="button" class="sample-btn" data-sample="Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã">Mẫu 1: Ngập sâu + cột điện ngã</button>
+            <button type="button" class="sample-btn" data-sample="Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè">Mẫu 2: Rò điện + người mắc kẹt</button>
+            <button type="button" class="sample-btn" data-sample="Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống">Mẫu 3: Ngập nửa bánh + tắc cống</button>
+            <button type="button" class="sample-btn" data-sample="Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường">Mẫu 4: Đọng nước 10cm</button>
           </div>
 
-          <div class="action-row">
-            <button type="button" id="btn-analyze" class="btn-primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-              Phân Tích &amp; Điều Phối
-            </button>
-            <button type="button" id="btn-race" class="btn-secondary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-              Đối Chứng FPGA vs CPU
-            </button>
-          </div>
-        </section>
-
-        <!-- B) Luồng Xử Lý Phần Cứng (Pipeline) -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-              Luồng Xử Lý Phần Cứng (Pipeline)
-            </h2>
-            <span id="pipe-timer" class="pipeline-timer">0 ms</span>
-          </div>
-
-          <div class="pipeline-steps">
-            <div class="pipe-step" id="pipe-1">
-              <div class="pipe-num">1</div>
-              <div class="pipe-info">
-                <div class="pipe-title">Đóng gói Prompt (&lt;512 tokens)</div>
-                <div class="pipe-sub">rules.txt + tin báo &bull; Single-turn (-cnv -st)</div>
-              </div>
-              <span class="pipe-state" id="pipe-1-st">Sẵn sàng</span>
+          <div class="toolbar">
+            <div class="hw-group" role="group" aria-label="Chế độ phần cứng">
+              <button type="button" id="btn-hw-fpga" class="hw-opt active">FPGA (32&times;32 INT8)</button>
+              <button type="button" id="btn-hw-cpu" class="hw-opt">CPU Only (ARM A53)</button>
             </div>
 
-            <div class="pipe-step" id="pipe-2">
-              <div class="pipe-num">2</div>
-              <div class="pipe-info">
-                <div class="pipe-title">Coherent DMA &amp; B-Cache (400MB)</div>
-                <div class="pipe-sub" id="pipe-2-sub">/dev/gemm_dma_buf &bull; Persistent weights</div>
-              </div>
-              <span class="pipe-state" id="pipe-2-st">Sẵn sàng</span>
-            </div>
-
-            <div class="pipe-step" id="pipe-3">
-              <div class="pipe-num">3</div>
-              <div class="pipe-info">
-                <div class="pipe-title" id="pipe-3-title">IP 32&times;32 INT8 GEMM (K-Tiling)</div>
-                <div class="pipe-sub" id="pipe-3-sub">FPGA_SELECTIVE &bull; official_shift_table.tsv</div>
-              </div>
-              <span class="pipe-state" id="pipe-3-st">Sẵn sàng</span>
-            </div>
-
-            <div class="pipe-step" id="pipe-4">
-              <div class="pipe-num">4</div>
-              <div class="pipe-info">
-                <div class="pipe-title">Ràng buộc định dạng GBNF</div>
-                <div class="pipe-sub">triage.gbnf &bull; 1 dòng chuẩn MUC_DO | DON_VI | HANH_DONG</div>
-              </div>
-              <span class="pipe-state" id="pipe-4-st">Sẵn sàng</span>
+            <div class="btn-group">
+              <button type="button" id="btn-clear" class="btn-plain">Xóa</button>
+              <button type="button" id="btn-analyze" class="btn-primary">Phân loại sự cố</button>
             </div>
           </div>
-        </section>
+        </div>
 
-      </div>
-
-      <!-- ==================== RIGHT COLUMN ==================== -->
-      <div class="col-stack">
-
-        <!-- A) Phiếu Kết Quả Điều Phối (Active Ticket) -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              Phiếu Kết Quả Điều Phối
-            </h2>
-            <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="ticket-id">---</span>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Kết quả phân loại chuẩn 3 trường</h2>
+            <span class="mono" style="font-size: 12px; color: var(--text-muted);" id="res-meta">---</span>
           </div>
 
-          <div id="ticket-empty" class="empty-state hidden">
-            Chọn một sự cố trong hàng đợi hoặc nhập tin báo mới để xem phiếu điều phối chi tiết.
+          <table class="result-table">
+            <tbody>
+              <tr>
+                <th>Tin báo gốc</th>
+                <td id="res-message">—</td>
+              </tr>
+              <tr>
+                <th>MUC_DO</th>
+                <td><span id="res-level" class="level-tag THUONG">—</span></td>
+              </tr>
+              <tr>
+                <th>DON_VI</th>
+                <td><div id="res-units" class="unit-list">—</div></td>
+              </tr>
+              <tr>
+                <th>HANH_DONG</th>
+                <td id="res-action" style="font-weight: 600;">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="gbnf-wrap">
+            <code class="gbnf-line" id="res-raw">—</code>
+            <button type="button" id="btn-copy" class="btn-plain" style="padding: 4px 10px; font-size: 12px;">Sao chép</button>
           </div>
 
-          <div id="ticket-body">
-            <!-- Meta Pills -->
-            <div class="ticket-meta">
-              <div class="meta-pills">
-                <span class="meta-pill fpga" id="t-mode">FPGA_SELECTIVE</span>
-                <span class="meta-pill" id="t-prefill">21.2 t/s</span>
-                <span class="meta-pill" id="t-latency">940 ms</span>
-                <span class="meta-pill" id="t-offload">MAC: 90.8%</span>
-              </div>
-              <span class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="t-time">--:--:--</span>
+          <div class="metrics-bar">
+            <div class="metric-cell">
+              <div class="metric-k">Chế độ</div>
+              <div class="metric-v" id="m-mode">—</div>
             </div>
-
-            <!-- Priority Banner -->
-            <div id="t-banner" class="priority-banner CAO">
-              <div class="priority-left">
-                <span id="t-pulse" class="pulse-dot hidden"></span>
-                <div>
-                  <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; opacity: 0.85;">Mức độ ưu tiên (MUC_DO)</div>
-                  <div class="priority-level" id="t-level">CAO</div>
-                </div>
-              </div>
-              <span class="mono" style="font-size: 11.5px; font-weight: 700;" id="t-dma">DMA Errors: 0</span>
+            <div class="metric-cell">
+              <div class="metric-k">Prefill</div>
+              <div class="metric-v" id="m-prefill">—</div>
             </div>
-
-            <!-- Citizen Message -->
-            <div class="ticket-msg">
-              <div class="ticket-msg-label">Nội dung tin báo gốc</div>
-              <div id="t-message"></div>
+            <div class="metric-cell">
+              <div class="metric-k">Generation</div>
+              <div class="metric-v" id="m-gen">—</div>
             </div>
-
-            <!-- Units & Action -->
-            <div class="ticket-grid">
-              <div>
-                <div class="field-label">Đơn vị điều phối (DON_VI)</div>
-                <div class="units-wrap" id="t-units"></div>
-              </div>
-              <div>
-                <div class="field-label">Hành động đề xuất (HANH_DONG)</div>
-                <div class="action-callout" id="t-action"></div>
-              </div>
+            <div class="metric-cell">
+              <div class="metric-k">Offload MACs</div>
+              <div class="metric-v" id="m-offload">—</div>
             </div>
-
-            <!-- Raw GBNF Output -->
-            <div class="gbnf-box">
-              <div class="field-label">Chuỗi xuất chuẩn GBNF (Raw Output)</div>
-              <div class="gbnf-bar">
-                <code class="gbnf-code" id="t-raw"></code>
-                <button type="button" id="btn-copy-gbnf" class="copy-btn">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copy-label">Copy</span>
-                </button>
-              </div>
+            <div class="metric-cell">
+              <div class="metric-k">Avg / tile</div>
+              <div class="metric-v" id="m-tile">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">DMA Errors</div>
+              <div class="metric-v" id="m-dma">—</div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- B) Dynamic Panel: Kết Quả Đối Chứng FPGA vs CPU -->
-        <section id="race-panel" class="panel race-panel hidden">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-              Kết Quả Đối Chứng FPGA vs CPU
-            </h2>
-            <button type="button" id="btn-close-race" class="btn-ghost">Đóng</button>
-          </div>
+      <!-- TAB 2: HÀNG ĐỢI ĐIỀU PHỐI (COMMIT 2) -->
+      <section id="tab-queue" class="hidden">
+        <div class="page-head">
+          <h1 class="page-title">Hàng đợi điều phối</h1>
+          <span class="page-meta">GĐ 3 &bull; Commit 2</span>
+        </div>
+        <div class="placeholder-box">
+          <h3>Đang chờ triển khai ở Commit 2</h3>
+          <p>Hiện đã lưu <strong id="stub-queue-count">2</strong> sự cố trong bộ nhớ phiên. Commit 2 sẽ bổ sung bảng hàng đợi tự đẩy ca KHAN_CAP lên đầu, bộ lọc theo MUC_DO / DON_VI và đánh dấu đã xử lý.</p>
+        </div>
+      </section>
 
-          <div class="race-summary" id="race-summary">
-            <span>Đang chạy đối chứng trực tiếp trên cùng tin báo...</span>
-          </div>
+      <!-- TAB 3: ĐỐI CHỨNG FPGA VS CPU (COMMIT 3) -->
+      <section id="tab-benchmark" class="hidden">
+        <div class="page-head">
+          <h1 class="page-title">Đối chứng FPGA vs CPU</h1>
+          <span class="page-meta">GĐ 3 &bull; Commit 3</span>
+        </div>
+        <div class="placeholder-box">
+          <h3>Đang chờ triển khai ở Commit 3</h3>
+          <p>Sẽ bổ sung công cụ chạy đối chứng tuần tự FPGA vs CPU trên cùng một tin báo, biểu đồ thanh so sánh tốc độ prefill (~21,2 t/s vs ~8,4 t/s) và bảng số liệu đo thực tế từ KV260.</p>
+        </div>
+      </section>
 
-          <div class="race-row">
-            <div class="race-row-head">
-              <strong style="color: var(--cyan);">FPGA (KV260 — IP 32&times;32 INT8)</strong>
-              <span class="mono" style="font-weight: 700; color: var(--cyan);" id="race-fpga-tps">-- t/s</span>
-            </div>
-            <div class="race-track">
-              <div id="race-bar-fpga" class="race-fill-fpga" style="width: 0%;"></div>
-            </div>
-            <div class="race-metrics" id="race-fpga-meta">Đang xử lý...</div>
-          </div>
+      <!-- TAB 4: KẾT NỐI KV260 (COMMIT 4) -->
+      <section id="tab-settings" class="hidden">
+        <div class="page-head">
+          <h1 class="page-title">Kết nối KV260</h1>
+          <span class="page-meta">GĐ 3 &bull; Commit 4</span>
+        </div>
+        <div class="placeholder-box">
+          <h3>Đang chờ triển khai ở Commit 4</h3>
+          <p>Sẽ bổ sung cấu hình chuyển đổi Simulation / KV260 Live (http://192.168.137.2:8000), nút kiểm tra kết nối /api/health và xuất nhật ký sự cố ra tệp CSV.</p>
+        </div>
+      </section>
 
-          <div class="race-row">
-            <div class="race-row-head">
-              <strong style="color: var(--text-secondary);">CPU Only (ARM Cortex-A53 4 luồng)</strong>
-              <span class="mono" style="font-weight: 700; color: var(--text-secondary);" id="race-cpu-tps">-- t/s</span>
-            </div>
-            <div class="race-track">
-              <div id="race-bar-cpu" class="race-fill-cpu" style="width: 0%;"></div>
-            </div>
-            <div class="race-metrics" id="race-cpu-meta">Đang xử lý...</div>
-          </div>
-        </section>
+    </main>
+  </div>
 
-        <!-- C) Hàng Đợi Sự Cố Ưu Tiên -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="8" y1="6" x2="21" y2="6"></line>
-                <line x1="8" y1="12" x2="21" y2="12"></line>
-                <line x1="8" y1="18" x2="21" y2="18"></line>
-                <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                <line x1="3" y1="18" x2="3.01" y2="18"></line>
-              </svg>
-              Hàng Đợi Sự Cố Ưu Tiên
-            </h2>
-            <button type="button" id="btn-clear-queue" class="btn-ghost">Xóa hàng đợi</button>
-          </div>
-
-          <div class="queue-toolbar">
-            <div class="filter-tabs" role="tablist">
-              <button type="button" class="filter-tab active" data-filter="ALL">Tất cả</button>
-              <button type="button" class="filter-tab" data-filter="KHAN_CAP">Khẩn cấp</button>
-              <button type="button" class="filter-tab" data-filter="CAO">Cao</button>
-              <button type="button" class="filter-tab" data-filter="THUONG">Thường</button>
-            </div>
-            <span class="mono" style="font-size: 11px; color: var(--text-muted);">
-              Chưa xử lý: KHẨN CẤP &rarr; CAO &rarr; THƯỜNG
-            </span>
-          </div>
-
-          <div id="queue-list" class="queue-list"></div>
-          <div id="queue-empty" class="empty-state hidden">
-            Không có sự cố nào khớp bộ lọc hiện tại.
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>Team FPGT &bull; Hệ thống Edge-AI Phân loại Sự cố Mưa bão trên AMD Xilinx Kria KV260</span>
-      <span class="mono">100% Offline-Ready &bull; GBNF Enforced &bull; 0 DMA Errors</span>
-    </div>
-  </footer>
-
-  <!-- ==================== MODULAR JS ENGINE ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // -------------------- CẤU HÌNH & HẰNG SỐ --------------------
       const UNIT_LABELS = {
         DIEN_LUC: 'Điện lực',
         CUU_HO: 'Cứu hộ',
@@ -1615,22 +677,16 @@
         GIAO_THONG: 'Giao thông'
       };
 
-      const LEVEL_RANK = { KHAN_CAP: 1, CAO: 2, THUONG: 3 };
-
-      // Trạng thái ứng dụng
       const state = {
-        hwMode: 'FPGA',          // 'FPGA' | 'CPU'
-        connMode: 'SIM',         // 'SIM' | 'LIVE'
+        activeTab: 'intake',
+        hwMode: 'FPGA',
+        connMode: 'SIM',
         kv260Endpoint: 'http://192.168.137.2:8000',
-        theme: 'dark',           // 'dark' | 'light'
-        filter: 'ALL',           // 'ALL' | 'KHAN_CAP' | 'CAO' | 'THUONG'
         isBusy: false,
-        selectedId: null,
         incidents: []
       };
 
-      // Dữ liệu mẫu ban đầu (1 CAO, 1 THUONG) để khi người dùng gửi KHAN_CAP sẽ thấy nhảy thẳng lên vị trí #1
-      function getInitialSeedIncidents() {
+      function getSeedIncidents() {
         const now = Date.now();
         return [
           {
@@ -1644,10 +700,10 @@
             rawGbnf: 'MUC_DO: CAO | DON_VI: THOAT_NUOC, GIAO_THONG | HANH_DONG: Khơi thông miệng cống và phân luồng giao thông',
             metrics: {
               mode: 'FPGA_SELECTIVE',
-              prefillTps: 21.2,
+              prefillTps: 21.1,
               genTps: 4.9,
-              macOffload: 90.8,
-              avgTileMs: '0.395 ms/tile',
+              macOffload: 90.3,
+              avgTileMs: '0.395 ms',
               dmaErrors: 0,
               latencyMs: 920
             },
@@ -1664,10 +720,10 @@
             rawGbnf: 'MUC_DO: THUONG | DON_VI: THOAT_NUOC | HANH_DONG: Ghi nhận và tiếp tục theo dõi',
             metrics: {
               mode: 'FPGA_SELECTIVE',
-              prefillTps: 21.3,
+              prefillTps: 21.2,
               genTps: 4.9,
-              macOffload: 92.4,
-              avgTileMs: '0.395 ms/tile',
+              macOffload: 92.9,
+              avgTileMs: '0.395 ms',
               dmaErrors: 0,
               latencyMs: 890
             },
@@ -1676,89 +732,43 @@
         ];
       }
 
-      // -------------------- DOM REFERENCES --------------------
       const $ = (id) => document.getElementById(id);
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabSections = {
+        intake: $('tab-intake'),
+        queue: $('tab-queue'),
+        benchmark: $('tab-benchmark'),
+        settings: $('tab-settings')
+      };
 
-      const btnHwFpga = $('btn-hw-fpga');
-      const btnHwCpu = $('btn-hw-cpu');
-      const btnConn = $('btn-conn');
-      const connDot = $('conn-dot');
-      const connLabel = $('conn-label');
-      const connPopover = $('conn-popover');
-      const optSim = $('opt-sim');
-      const optLive = $('opt-live');
-      const kv260UrlInput = $('kv260-url');
-      const btnConnClose = $('btn-conn-close');
-      const btnConnSave = $('btn-conn-save');
-      const btnTheme = $('btn-theme');
-      const iconSun = $('icon-sun');
-      const iconMoon = $('icon-moon');
-
-      const kpiModeTag = $('kpi-mode-tag');
-      const kpiPrefill = $('kpi-prefill');
-      const kpiSpeedup = $('kpi-speedup');
-      const kpiGen = $('kpi-gen');
-      const kpiOffloadState = $('kpi-offload-state');
-      const kpiOffload = $('kpi-offload');
-      const kpiOffloadBar = $('kpi-offload-bar');
-      const kpiTile = $('kpi-tile');
-      const kpiDma = $('kpi-dma');
-      const kpiTotalLabel = $('kpi-total-label');
-      const cntKhancap = $('cnt-khancap');
-      const cntCao = $('cnt-cao');
-      const cntThuong = $('cnt-thuong');
+      const navQueueCount = $('nav-queue-count');
+      const stubQueueCount = $('stub-queue-count');
+      const footHw = $('foot-hw');
+      const intakeStatus = $('intake-status');
 
       const citizenInput = $('citizen-input');
       const inputError = $('input-error');
-      const btnClearInput = $('btn-clear-input');
+      const sampleBtns = document.querySelectorAll('.sample-btn');
+      const btnHwFpga = $('btn-hw-fpga');
+      const btnHwCpu = $('btn-hw-cpu');
+      const btnClear = $('btn-clear');
       const btnAnalyze = $('btn-analyze');
-      const btnRace = $('btn-race');
-      const quickBtns = document.querySelectorAll('.quick-btn');
 
-      const pipeTimer = $('pipe-timer');
-      const pipeSteps = [1, 2, 3, 4].map((n) => ({
-        el: $('pipe-' + n),
-        st: $('pipe-' + n + '-st')
-      }));
-      const pipe2Sub = $('pipe-2-sub');
-      const pipe3Title = $('pipe-3-title');
-      const pipe3Sub = $('pipe-3-sub');
+      const resMeta = $('res-meta');
+      const resMessage = $('res-message');
+      const resLevel = $('res-level');
+      const resUnits = $('res-units');
+      const resAction = $('res-action');
+      const resRaw = $('res-raw');
+      const btnCopy = $('btn-copy');
 
-      const ticketIdEl = $('ticket-id');
-      const ticketEmpty = $('ticket-empty');
-      const ticketBody = $('ticket-body');
-      const tMode = $('t-mode');
-      const tPrefill = $('t-prefill');
-      const tLatency = $('t-latency');
-      const tOffload = $('t-offload');
-      const tTime = $('t-time');
-      const tBanner = $('t-banner');
-      const tPulse = $('t-pulse');
-      const tLevel = $('t-level');
-      const tDma = $('t-dma');
-      const tMessage = $('t-message');
-      const tUnits = $('t-units');
-      const tAction = $('t-action');
-      const tRaw = $('t-raw');
-      const btnCopyGbnf = $('btn-copy-gbnf');
-      const copyLabel = $('copy-label');
+      const mMode = $('m-mode');
+      const mPrefill = $('m-prefill');
+      const mGen = $('m-gen');
+      const mOffload = $('m-offload');
+      const mTile = $('m-tile');
+      const mDma = $('m-dma');
 
-      const racePanel = $('race-panel');
-      const btnCloseRace = $('btn-close-race');
-      const raceSummary = $('race-summary');
-      const raceFpgaTps = $('race-fpga-tps');
-      const raceBarFpga = $('race-bar-fpga');
-      const raceFpgaMeta = $('race-fpga-meta');
-      const raceCpuTps = $('race-cpu-tps');
-      const raceBarCpu = $('race-bar-cpu');
-      const raceCpuMeta = $('race-cpu-meta');
-
-      const filterTabs = document.querySelectorAll('.filter-tab');
-      const btnClearQueue = $('btn-clear-queue');
-      const queueList = $('queue-list');
-      const queueEmpty = $('queue-empty');
-
-      // -------------------- TIỆN ÍCH --------------------
       function rand(min, max, dec) {
         return Number((Math.random() * (max - min) + min).toFixed(dec));
       }
@@ -1767,6 +777,10 @@
         return new Date(iso).toLocaleTimeString('vi-VN', {
           hour: '2-digit', minute: '2-digit', second: '2-digit'
         });
+      }
+
+      function connLabelText() {
+        return state.connMode === 'LIVE' ? 'KV260 Live' : 'Offline Sim';
       }
 
       function showError(msg) {
@@ -1783,33 +797,21 @@
         return list.some((k) => text.includes(k));
       }
 
-      // -------------------- BỘ LUẬT PHÂN LOẠI (SIMULATION ENGINE) --------------------
+      // Bộ luật bám sát rules.txt và triage.gbnf trên KV260
       function classifyVietnameseRules(message) {
         const text = message.toLowerCase();
 
-        const elecKw = ['điện', 'cột điện', 'dây điện', 'rò điện', 'rò rỉ', 'tia lửa', 'chập điện'];
-        const rescueKw = ['mắc kẹt', 'kẹt trong nhà', 'bị kẹt', 'bị đè', 'sụt lún', 'cây đè', 'mắt kẹt'];
-        const highKw = ['ngập sâu', 'nửa bánh xe', 'chết máy', 'tắc cống', 'bịt cống', 'bịt kín cống', 'kẹt xe', 'cây đổ', 'chắn đường', 'ngập nặng'];
-        const waterKw = ['ngập', 'nước', 'cống', 'vũng nước', 'triều cường'];
-        const treeKw = ['cây đổ', 'cây đè', 'cây ngã', 'bật gốc'];
-        const trafficKw = ['chết máy', 'kẹt xe', 'chắn đường', 'ùn tắc'];
+        const isElec = hasKw(text, ['điện', 'cột điện', 'dây điện', 'rò điện', 'rò rỉ', 'tia lửa', 'chập điện']);
+        const isRescue = hasKw(text, ['mắc kẹt', 'kẹt trong nhà', 'bị kẹt', 'bị đè', 'sụt lún', 'cây đè', 'mắt kẹt']);
+        const isHigh = hasKw(text, ['ngập sâu', 'nửa bánh xe', 'chết máy', 'tắc cống', 'bịt cống', 'bịt kín cống', 'kẹt xe', 'cây đổ', 'chắn đường', 'ngập nặng']);
+        const isWater = hasKw(text, ['ngập', 'nước', 'cống', 'vũng nước', 'triều cường']);
+        const isTree = hasKw(text, ['cây đổ', 'cây đè', 'cây ngã', 'bật gốc']);
+        const isTraffic = hasKw(text, ['chết máy', 'kẹt xe', 'chắn đường', 'ùn tắc']);
 
-        const isElec = hasKw(text, elecKw);
-        const isRescue = hasKw(text, rescueKw);
-        const isHigh = hasKw(text, highKw);
-        const isWater = hasKw(text, waterKw);
-        const isTree = hasKw(text, treeKw);
-        const isTraffic = hasKw(text, trafficKw);
-
-        // Priority 1 -> 3
         let mucDo = 'THUONG';
-        if (isElec || isRescue) {
-          mucDo = 'KHAN_CAP';
-        } else if (isHigh) {
-          mucDo = 'CAO';
-        }
+        if (isElec || isRescue) mucDo = 'KHAN_CAP';
+        else if (isHigh) mucDo = 'CAO';
 
-        // Units (max 3)
         const units = [];
         if (isElec) units.push('DIEN_LUC');
         if (isRescue) units.push('CUU_HO');
@@ -1819,50 +821,35 @@
         if (units.length === 0) units.push('THOAT_NUOC');
         const donVi = units.slice(0, 3);
 
-        // Concise Vietnamese HANH_DONG (no '|' or '_')
         let hanhDong = 'Ghi nhận và tiếp tục theo dõi';
         if (mucDo === 'KHAN_CAP') {
-          if (isElec && isRescue) {
-            hanhDong = 'Cắt điện khẩn cấp và giải cứu người mắc kẹt';
-          } else if (isElec && (isTraffic || isWater)) {
-            hanhDong = 'Cắt điện khẩn cấp và phân luồng giao thông';
-          } else if (isElec) {
-            hanhDong = 'Cắt điện khẩn cấp và phong tỏa khu vực nguy hiểm';
-          } else {
-            hanhDong = 'Điều động cứu hộ khẩn cấp giải cứu người gặp nạn';
-          }
+          if (isElec && isRescue) hanhDong = 'Cắt điện khẩn cấp và giải cứu người mắc kẹt';
+          else if (isElec && (isTraffic || isWater)) hanhDong = 'Cắt điện khẩn cấp và phân luồng giao thông';
+          else if (isElec) hanhDong = 'Cắt điện khẩn cấp và phong tỏa khu vực nguy hiểm';
+          else hanhDong = 'Điều động cứu hộ khẩn cấp giải cứu người gặp nạn';
         } else if (mucDo === 'CAO') {
-          if (isTree) {
-            hanhDong = 'Thu dọn cây đổ và phân luồng giao thông';
-          } else {
-            hanhDong = 'Khơi thông miệng cống và phân luồng giao thông';
-          }
+          hanhDong = isTree
+            ? 'Thu dọn cây đổ và phân luồng giao thông'
+            : 'Khơi thông miệng cống và phân luồng giao thông';
         }
 
         const rawGbnf = `MUC_DO: ${mucDo} | DON_VI: ${donVi.join(', ')} | HANH_DONG: ${hanhDong}`;
         return { mucDo, donVi, hanhDong, rawGbnf };
       }
 
-      // -------------------- CORE ASYNC SERVICE (LIVE / SIM) --------------------
+      // Hàm gọi xử lý thống nhất (chuẩn bị sẵn nhánh LIVE cho GĐ 4)
       async function analyzeIncident(message, hwMode) {
         const isFpga = hwMode === 'FPGA';
 
         if (state.connMode === 'LIVE') {
           const url = state.kv260Endpoint.replace(/\/+$/, '') + '/api/triage';
           const t0 = performance.now();
-          let resp;
-          try {
-            resp = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message, mode: hwMode })
-            });
-          } catch (err) {
-            throw new Error(`Không thể kết nối KV260 tại ${url}. Kiểm tra cáp LAN hoặc chuyển về Offline Sim.`);
-          }
-          if (!resp.ok) {
-            throw new Error(`KV260 trả về lỗi HTTP ${resp.status}.`);
-          }
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, mode: hwMode })
+          });
+          if (!resp.ok) throw new Error(`KV260 trả về lỗi HTTP ${resp.status}.`);
           const data = await resp.json();
           const elapsedMs = Math.round(performance.now() - t0);
           return {
@@ -1871,7 +858,7 @@
             message: message.trim(),
             hwMode,
             mucDo: data.mucDo || 'THUONG',
-            donVi: Array.isArray(data.donVi) && data.donVi.length ? data.donVi : ['THOAT_NUOC'],
+            donVi: Array.isArray(data.donVi) && data.donVi.length ? data.donVi.slice(0, 3) : ['THOAT_NUOC'],
             hanhDong: data.hanhDong || 'Ghi nhận và tiếp tục theo dõi',
             rawGbnf: data.rawGbnf || `MUC_DO: ${data.mucDo} | DON_VI: ${(data.donVi || []).join(', ')} | HANH_DONG: ${data.hanhDong}`,
             metrics: {
@@ -1879,7 +866,7 @@
               prefillTps: Number(data.prefillTps || (isFpga ? 21.2 : 8.4)),
               genTps: Number(data.genTps || 4.9),
               macOffload: Number(data.macOffload ?? (isFpga ? 90.8 : 0)),
-              avgTileMs: data.avgTileMs || (isFpga ? '0.395 ms/tile' : 'N/A'),
+              avgTileMs: data.avgTileMs || (isFpga ? '0.395 ms' : 'N/A'),
               dmaErrors: data.dmaErrors ?? (isFpga ? 0 : 'N/A'),
               latencyMs: data.latencyMs || elapsedMs
             },
@@ -1887,13 +874,9 @@
           };
         }
 
-        // Simulation Mode: realistic latency difference (FPGA ~900ms vs CPU ~2300ms)
-        const delayMs = isFpga ? rand(850, 980, 0) : rand(2200, 2450, 0);
+        const delayMs = isFpga ? rand(750, 920, 0) : rand(1900, 2250, 0);
         await new Promise((r) => setTimeout(r, delayMs));
-
         const cls = classifyVietnameseRules(message);
-        const prefillTps = isFpga ? rand(21.1, 21.5, 1) : rand(8.3, 8.5, 1);
-        const macOffload = isFpga ? rand(90.1, 92.9, 1) : 0.0;
 
         return {
           id: 'INC-' + String(Date.now()).slice(-4),
@@ -1906,10 +889,10 @@
           rawGbnf: cls.rawGbnf,
           metrics: {
             mode: isFpga ? 'FPGA_SELECTIVE' : 'CPU_ONLY',
-            prefillTps,
-            genTps: rand(4.8, 5.0, 1),
-            macOffload,
-            avgTileMs: isFpga ? '0.395 ms/tile' : 'N/A',
+            prefillTps: isFpga ? rand(21.1, 21.5, 1) : rand(8.3, 8.5, 1),
+            genTps: rand(4.8, 4.9, 1),
+            macOffload: isFpga ? rand(90.1, 92.9, 1) : 0.0,
+            avgTileMs: isFpga ? '0.395 ms' : 'N/A',
             dmaErrors: isFpga ? 0 : 'N/A',
             latencyMs: delayMs
           },
@@ -1917,423 +900,119 @@
         };
       }
 
-      // -------------------- PIPELINE ANIMATION --------------------
-      function resetPipeline() {
-        pipeSteps.forEach((s) => {
-          s.el.classList.remove('active', 'done');
-          s.st.textContent = 'Sẵn sàng';
-        });
-        pipeTimer.textContent = '0 ms';
-      }
+      function renderResult(item) {
+        if (!item) return;
+        resMeta.textContent = `${item.id} • ${formatTime(item.timestamp)} • ${item.metrics.latencyMs} ms`;
+        resMessage.textContent = item.message;
 
-      function updatePipelineLabelsForMode(hwMode) {
-        if (hwMode === 'FPGA') {
-          pipe2Sub.textContent = '/dev/gemm_dma_buf • Persistent weights';
-          pipe3Title.textContent = 'IP 32×32 INT8 GEMM (K-Tiling)';
-          pipe3Sub.textContent = 'FPGA_SELECTIVE • official_shift_table.tsv';
-        } else {
-          pipe2Sub.textContent = 'DDR System RAM • Bỏ qua DMA PL';
-          pipe3Title.textContent = 'ARM Cortex-A53 (4 luồng CPU)';
-          pipe3Sub.textContent = 'CPU_ONLY • ggml_mul_mat thuần phần mềm';
-        }
-      }
+        resLevel.textContent = item.mucDo;
+        resLevel.className = `level-tag ${item.mucDo}`;
 
-      function startPipelineAnimation(hwMode) {
-        updatePipelineLabelsForMode(hwMode);
-        resetPipeline();
-
-        const startTs = performance.now();
-        const totalEst = hwMode === 'FPGA' ? 900 : 2300;
-        const thresholds = [0, 0.16, 0.36, 0.80];
-
-        const timerId = setInterval(() => {
-          const elapsed = performance.now() - startTs;
-          pipeTimer.textContent = Math.round(elapsed) + ' ms';
-          const ratio = Math.min(0.99, elapsed / totalEst);
-
-          pipeSteps.forEach((s, idx) => {
-            if (ratio >= thresholds[idx]) {
-              const nextT = thresholds[idx + 1] ?? 1.0;
-              if (ratio >= nextT) {
-                s.el.classList.remove('active');
-                s.el.classList.add('done');
-                s.st.textContent = 'Hoàn tất';
-              } else {
-                s.el.classList.add('active');
-                s.el.classList.remove('done');
-                s.st.textContent = 'Đang chạy...';
-              }
-            }
-          });
-        }, 45);
-
-        return function finishPipeline(finalMs) {
-          clearInterval(timerId);
-          pipeTimer.textContent = Math.round(finalMs) + ' ms';
-          pipeSteps.forEach((s) => {
-            s.el.classList.remove('active');
-            s.el.classList.add('done');
-            s.st.textContent = 'Hoàn tất';
-          });
-        };
-      }
-
-      // -------------------- UI RENDERERS --------------------
-      function updateTelemetryStrip(metrics) {
-        const isFpga = state.hwMode === 'FPGA';
-        const m = metrics || {
-          mode: isFpga ? 'FPGA_SELECTIVE' : 'CPU_ONLY',
-          prefillTps: isFpga ? 21.2 : 8.4,
-          genTps: 4.9,
-          macOffload: isFpga ? 90.8 : 0.0,
-          avgTileMs: isFpga ? '0.395 ms/tile' : 'N/A',
-          dmaErrors: isFpga ? 0 : 'N/A'
-        };
-
-        kpiModeTag.textContent = m.mode;
-        kpiPrefill.textContent = `${m.prefillTps.toFixed(1)} t/s`;
-        kpiGen.textContent = `Generation: ${m.genTps.toFixed(1)} t/s (ARM Decode)`;
-
-        if (m.mode === 'FPGA_SELECTIVE') {
-          const factor = (m.prefillTps / 8.4).toFixed(2);
-          kpiSpeedup.textContent = `${factor}× vs CPU`;
-          kpiSpeedup.className = 'kpi-badge';
-          kpiOffloadState.textContent = 'PL Active';
-          kpiOffload.textContent = `${m.macOffload.toFixed(1)}%`;
-          kpiOffloadBar.style.width = `${m.macOffload}%`;
-          kpiTile.textContent = m.avgTileMs;
-          kpiDma.textContent = `DMA Errors: ${m.dmaErrors} • B-Cache: 92.3%`;
-        } else {
-          kpiSpeedup.textContent = 'Baseline 1.00×';
-          kpiSpeedup.className = 'kpi-badge neutral';
-          kpiOffloadState.textContent = 'CPU Only';
-          kpiOffload.textContent = '0.0%';
-          kpiOffloadBar.style.width = '0%';
-          kpiTile.textContent = 'N/A (ARM)';
-          kpiDma.textContent = 'DMA: Bypass • 4 Threads';
-        }
-      }
-
-      function updateShiftCounters() {
-        const khancap = state.incidents.filter((i) => i.mucDo === 'KHAN_CAP').length;
-        const cao = state.incidents.filter((i) => i.mucDo === 'CAO').length;
-        const thuong = state.incidents.filter((i) => i.mucDo === 'THUONG').length;
-        cntKhancap.textContent = khancap;
-        cntCao.textContent = cao;
-        cntThuong.textContent = thuong;
-        kpiTotalLabel.textContent = `Tổng: ${state.incidents.length}`;
-      }
-
-      function renderActiveTicket(item) {
-        if (!item) {
-          ticketEmpty.classList.remove('hidden');
-          ticketBody.classList.add('hidden');
-          ticketIdEl.textContent = '---';
-          return;
-        }
-
-        ticketEmpty.classList.add('hidden');
-        ticketBody.classList.remove('hidden');
-        ticketIdEl.textContent = item.id;
-
-        const isFpga = item.metrics.mode === 'FPGA_SELECTIVE';
-        tMode.textContent = item.metrics.mode;
-        tMode.className = isFpga ? 'meta-pill fpga' : 'meta-pill';
-        tPrefill.textContent = `${item.metrics.prefillTps.toFixed(1)} t/s`;
-        tLatency.textContent = `${item.metrics.latencyMs} ms`;
-        tOffload.textContent = `MAC: ${item.metrics.macOffload.toFixed(1)}%`;
-        tTime.textContent = formatTime(item.timestamp);
-
-        tBanner.className = `priority-banner ${item.mucDo}`;
-        tLevel.textContent = item.mucDo;
-        tPulse.classList.toggle('hidden', item.mucDo !== 'KHAN_CAP');
-        tDma.textContent = isFpga ? `DMA Errors: ${item.metrics.dmaErrors}` : 'ARM 4 luồng';
-
-        tMessage.textContent = item.message;
-
-        tUnits.innerHTML = '';
+        resUnits.innerHTML = '';
         item.donVi.forEach((code) => {
-          const pill = document.createElement('span');
-          pill.className = `unit-pill ${code}`;
-          pill.innerHTML = `<span class="u-code">${code}</span><span>(${UNIT_LABELS[code] || code})</span>`;
-          tUnits.appendChild(pill);
+          const span = document.createElement('span');
+          span.className = 'unit-tag';
+          const strong = document.createElement('strong');
+          strong.className = 'mono';
+          strong.textContent = code;
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(` (${UNIT_LABELS[code] || code})`));
+          resUnits.appendChild(span);
         });
 
-        tAction.textContent = item.hanhDong;
-        tRaw.textContent = item.rawGbnf;
+        resAction.textContent = item.hanhDong;
+        resRaw.textContent = item.rawGbnf;
+
+        mMode.textContent = item.metrics.mode;
+        mPrefill.textContent = `${item.metrics.prefillTps.toFixed(1)} t/s`;
+        mGen.textContent = `${item.metrics.genTps.toFixed(1)} t/s`;
+        mOffload.textContent = `${item.metrics.macOffload.toFixed(1)}%`;
+        mTile.textContent = item.metrics.avgTileMs;
+        mDma.textContent = String(item.metrics.dmaErrors);
       }
 
-      function sortQueue(list) {
-        return [...list].sort((a, b) => {
-          // 1. Chưa điều phối luôn nằm trên Đã điều phối
-          if (a.dispatched !== b.dispatched) return a.dispatched ? 1 : -1;
-          // 2. Mức độ ưu tiên: KHAN_CAP (1) -> CAO (2) -> THUONG (3)
-          const rDiff = (LEVEL_RANK[a.mucDo] || 9) - (LEVEL_RANK[b.mucDo] || 9);
-          if (rDiff !== 0) return rDiff;
-          // 3. Mới nhất lên trước
-          return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
-        });
+      function updateCounts() {
+        const count = String(state.incidents.length);
+        navQueueCount.textContent = count;
+        stubQueueCount.textContent = count;
       }
 
-      function renderQueue() {
-        updateShiftCounters();
-        const sorted = sortQueue(state.incidents);
-        const filtered = state.filter === 'ALL'
-          ? sorted
-          : sorted.filter((i) => i.mucDo === state.filter);
-
-        queueList.innerHTML = '';
-        if (filtered.length === 0) {
-          queueEmpty.classList.remove('hidden');
-          return;
-        }
-        queueEmpty.classList.add('hidden');
-
-        filtered.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = [
-            'queue-item',
-            item.mucDo,
-            item.id === state.selectedId ? 'selected' : '',
-            item.dispatched ? 'dispatched' : ''
-          ].filter(Boolean).join(' ');
-
-          const top = document.createElement('div');
-          top.className = 'q-top';
-
-          const badges = document.createElement('div');
-          badges.className = 'q-badges';
-          badges.innerHTML = `
-            <span class="q-level ${item.mucDo}">${item.mucDo}</span>
-            <span class="mono" style="font-size:11px; color:var(--text-muted);">${formatTime(item.timestamp)}</span>
-            <span class="mono" style="font-size:11px; color:var(--cyan);">${item.hwMode} &bull; ${item.metrics.prefillTps.toFixed(1)} t/s</span>
-          `;
-
-          const dBtn = document.createElement('button');
-          dBtn.type = 'button';
-          dBtn.className = item.dispatched ? 'dispatch-btn done' : 'dispatch-btn';
-          dBtn.textContent = item.dispatched ? 'Đã xử lý' : 'Điều phối';
-          dBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            item.dispatched = !item.dispatched;
-            renderQueue();
-          });
-
-          top.appendChild(badges);
-          top.appendChild(dBtn);
-
-          const msg = document.createElement('p');
-          msg.className = 'q-msg';
-          msg.textContent = item.message;
-
-          const bottom = document.createElement('div');
-          bottom.className = 'q-bottom';
-          bottom.innerHTML = `
-            <span class="mono" style="font-weight:600; color:var(--text-secondary);">${item.donVi.join(', ')}</span>
-            <span>${item.hanhDong}</span>
-          `;
-
-          card.appendChild(top);
-          card.appendChild(msg);
-          card.appendChild(bottom);
-
-          card.addEventListener('click', () => {
-            state.selectedId = item.id;
-            renderActiveTicket(item);
-            updateTelemetryStrip(item.metrics);
-            renderQueue();
-          });
-
-          queueList.appendChild(card);
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        navBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+        Object.keys(tabSections).forEach((k) => {
+          tabSections[k].classList.toggle('hidden', k !== tabName);
         });
       }
 
-      // -------------------- EVENT HANDLERS --------------------
       function setHwMode(mode) {
         if (state.isBusy) return;
         state.hwMode = mode;
-        btnHwFpga.className = mode === 'FPGA' ? 'hw-btn active-fpga' : 'hw-btn';
-        btnHwFpga.setAttribute('aria-pressed', String(mode === 'FPGA'));
-        btnHwCpu.className = mode === 'CPU' ? 'hw-btn active-cpu' : 'hw-btn';
-        btnHwCpu.setAttribute('aria-pressed', String(mode === 'CPU'));
-        updatePipelineLabelsForMode(mode);
-        updateTelemetryStrip(null);
+        btnHwFpga.classList.toggle('active', mode === 'FPGA');
+        btnHwCpu.classList.toggle('active', mode === 'CPU');
+        footHw.textContent = mode === 'FPGA' ? 'FPGA_SELECTIVE' : 'CPU_ONLY';
       }
 
-      btnHwFpga.addEventListener('click', () => setHwMode('FPGA'));
-      btnHwCpu.addEventListener('click', () => setHwMode('CPU'));
-
-      // Connection popover
-      let draftConnMode = state.connMode;
-      function syncPopoverUI() {
-        optSim.classList.toggle('selected', draftConnMode === 'SIM');
-        optLive.classList.toggle('selected', draftConnMode === 'LIVE');
-      }
-
-      btnConn.addEventListener('click', () => {
-        draftConnMode = state.connMode;
-        kv260UrlInput.value = state.kv260Endpoint;
-        syncPopoverUI();
-        const isOpen = !connPopover.classList.contains('hidden');
-        connPopover.classList.toggle('hidden', isOpen);
-        btnConn.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      optSim.addEventListener('click', () => { draftConnMode = 'SIM'; syncPopoverUI(); });
-      optLive.addEventListener('click', () => { draftConnMode = 'LIVE'; syncPopoverUI(); });
-      btnConnClose.addEventListener('click', () => {
-        connPopover.classList.add('hidden');
-        btnConn.setAttribute('aria-expanded', 'false');
-      });
-
-      btnConnSave.addEventListener('click', () => {
-        state.connMode = draftConnMode;
-        state.kv260Endpoint = kv260UrlInput.value.trim() || 'http://192.168.137.2:8000';
-        if (state.connMode === 'LIVE') {
-          const shortHost = state.kv260Endpoint.replace(/^https?:\/\//, '');
-          connLabel.textContent = `KV260 Live (${shortHost})`;
-          connDot.classList.add('live');
-        } else {
-          connLabel.textContent = 'Mô phỏng (Offline Sim)';
-          connDot.classList.remove('live');
+      async function handleAnalyze() {
+        if (state.isBusy) return;
+        const msg = citizenInput.value.trim();
+        if (!msg) {
+          showError('Vui lòng nhập nội dung tin báo hoặc chọn một kịch bản mẫu.');
+          citizenInput.focus();
+          return;
         }
-        connPopover.classList.add('hidden');
-        btnConn.setAttribute('aria-expanded', 'false');
         showError('');
+        state.isBusy = true;
+        btnAnalyze.disabled = true;
+        intakeStatus.textContent = `Đang xử lý (${state.hwMode === 'FPGA' ? 'FPGA_SELECTIVE' : 'CPU_ONLY'})...`;
+
+        try {
+          const item = await analyzeIncident(msg, state.hwMode);
+          state.incidents.unshift(item);
+          renderResult(item);
+          updateCounts();
+          intakeStatus.textContent = `Hoàn tất (${item.metrics.latencyMs} ms) • ${connLabelText()}`;
+        } catch (err) {
+          showError(err.message || 'Không thể xử lý tin báo.');
+          intakeStatus.textContent = 'Lỗi xử lý';
+        } finally {
+          state.isBusy = false;
+          btnAnalyze.disabled = false;
+        }
+      }
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Theme toggle
-      btnTheme.addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', state.theme);
-        iconSun.classList.toggle('hidden', state.theme === 'light');
-        iconMoon.classList.toggle('hidden', state.theme === 'dark');
-      });
-
-      // Quick-fill buttons
-      quickBtns.forEach((btn) => {
+      sampleBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          citizenInput.value = btn.getAttribute('data-sample') || '';
+          citizenInput.value = btn.dataset.sample || '';
           showError('');
           citizenInput.focus();
         });
       });
 
-      btnClearInput.addEventListener('click', () => {
+      btnHwFpga.addEventListener('click', () => setHwMode('FPGA'));
+      btnHwCpu.addEventListener('click', () => setHwMode('CPU'));
+      btnAnalyze.addEventListener('click', handleAnalyze);
+
+      btnClear.addEventListener('click', () => {
         citizenInput.value = '';
         showError('');
         citizenInput.focus();
       });
 
-      // Primary Analyze
-      async function runSingleAnalysis() {
-        if (state.isBusy) return;
-        const msg = citizenInput.value.trim();
-        if (!msg) {
-          showError('Vui lòng nhập nội dung tin báo hoặc chọn 1 kịch bản mẫu.');
-          citizenInput.focus();
-          return;
-        }
-        showError('');
-        state.isBusy = true;
-        btnAnalyze.disabled = true;
-        btnRace.disabled = true;
-
-        const finishPipe = startPipelineAnimation(state.hwMode);
-        try {
-          const item = await analyzeIncident(msg, state.hwMode);
-          finishPipe(item.metrics.latencyMs);
-          state.incidents.unshift(item);
-          state.selectedId = item.id;
-          renderActiveTicket(item);
-          updateTelemetryStrip(item.metrics);
-          renderQueue();
-        } catch (err) {
-          finishPipe(0);
-          resetPipeline();
-          showError(err.message || 'Đã xảy ra lỗi khi phân tích.');
-        } finally {
-          state.isBusy = false;
-          btnAnalyze.disabled = false;
-          btnRace.disabled = false;
-        }
-      }
-
-      btnAnalyze.addEventListener('click', runSingleAnalysis);
       citizenInput.addEventListener('keydown', (e) => {
         if (e.ctrlKey && e.key === 'Enter') {
           e.preventDefault();
-          runSingleAnalysis();
+          handleAnalyze();
         }
       });
 
-      // Secondary: FPGA vs CPU Visual Race
-      btnRace.addEventListener('click', async () => {
-        if (state.isBusy) return;
-        const msg = citizenInput.value.trim() || 'Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã';
-        citizenInput.value = msg;
-        showError('');
-
-        state.isBusy = true;
-        btnAnalyze.disabled = true;
-        btnRace.disabled = true;
-
-        racePanel.classList.remove('hidden');
-        raceSummary.textContent = 'Đang chạy đua trực tiếp FPGA (IP 32×32 INT8) vs CPU Only (ARM A53)...';
-        raceFpgaTps.textContent = 'Đang chạy...';
-        raceCpuTps.textContent = 'Đang chạy...';
-        raceBarFpga.style.width = '12%';
-        raceBarCpu.style.width = '12%';
-        raceFpgaMeta.textContent = 'Prefill trên PL...';
-        raceCpuMeta.textContent = 'Prefill trên ARM 4 luồng...';
-
-        const finishPipe = startPipelineAnimation('FPGA');
-        try {
-          // Chạy song song cả 2 chế độ trên cùng 1 tin nhắn
-          const fpgaPromise = analyzeIncident(msg, 'FPGA').then((res) => {
-            raceFpgaTps.textContent = `${res.metrics.prefillTps.toFixed(1)} t/s`;
-            raceBarFpga.style.width = '96%';
-            raceFpgaMeta.textContent = `MAC Offload: ${res.metrics.macOffload.toFixed(1)}% • ${res.metrics.avgTileMs} • Thời gian: ${res.metrics.latencyMs} ms • Nhãn: ${res.mucDo}`;
-            finishPipe(res.metrics.latencyMs);
-            return res;
-          });
-
-          const cpuPromise = analyzeIncident(msg, 'CPU').then((res) => {
-            raceCpuTps.textContent = `${res.metrics.prefillTps.toFixed(1)} t/s`;
-            const pct = Math.min(45, Math.round((res.metrics.prefillTps / 22) * 100));
-            raceBarCpu.style.width = `${pct}%`;
-            raceCpuMeta.textContent = `MAC Offload: 0.0% • ARM 4 luồng • Thời gian: ${res.metrics.latencyMs} ms • Nhãn: ${res.mucDo}`;
-            return res;
-          });
-
-          const [fpgaRes, cpuRes] = await Promise.all([fpgaPromise, cpuPromise]);
-          const speedup = (fpgaRes.metrics.prefillTps / cpuRes.metrics.prefillTps).toFixed(2);
-          const sameLabel = fpgaRes.mucDo === cpuRes.mucDo ? 'Khớp nhãn 100%' : 'Lệch nhãn';
-          raceSummary.innerHTML = `<span>FPGA nhanh hơn <strong>${speedup}&times;</strong> so với CPU thuần</span><span class="mono">${sameLabel} (${fpgaRes.mucDo})</span>`;
-
-          // Lưu kết quả FPGA vào hàng đợi & hiển thị
-          state.incidents.unshift(fpgaRes);
-          state.selectedId = fpgaRes.id;
-          renderActiveTicket(fpgaRes);
-          updateTelemetryStrip(fpgaRes.metrics);
-          renderQueue();
-        } catch (err) {
-          finishPipe(0);
-          resetPipeline();
-          showError(err.message || 'Lỗi khi chạy đối chứng.');
-        } finally {
-          state.isBusy = false;
-          btnAnalyze.disabled = false;
-          btnRace.disabled = false;
-        }
-      });
-
-      btnCloseRace.addEventListener('click', () => racePanel.classList.add('hidden'));
-
-      // Copy GBNF (tương thích iFrame bằng execCommand)
-      btnCopyGbnf.addEventListener('click', () => {
-        const text = tRaw.textContent || '';
-        if (!text) return;
+      btnCopy.addEventListener('click', () => {
+        const text = resRaw.textContent || '';
+        if (!text || text === '—') return;
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -2342,37 +1021,18 @@
         ta.select();
         try {
           document.execCommand('copy');
-          copyLabel.textContent = 'Đã chép';
-          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1500);
+          btnCopy.textContent = 'Đã chép';
+          setTimeout(() => { btnCopy.textContent = 'Sao chép'; }, 1400);
         } catch (e) {
-          copyLabel.textContent = 'Lỗi';
+          btnCopy.textContent = 'Lỗi';
         }
         document.body.removeChild(ta);
       });
 
-      // Filter tabs & Clear queue
-      filterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          state.filter = tab.getAttribute('data-filter') || 'ALL';
-          filterTabs.forEach((t) => t.classList.toggle('active', t === tab));
-          renderQueue();
-        });
-      });
-
-      btnClearQueue.addEventListener('click', () => {
-        state.incidents = [];
-        state.selectedId = null;
-        renderActiveTicket(null);
-        renderQueue();
-      });
-
-      // -------------------- KHỞI TẠO --------------------
-      state.incidents = getInitialSeedIncidents();
-      state.selectedId = state.incidents[0].id;
-      updatePipelineLabelsForMode(state.hwMode);
-      updateTelemetryStrip(state.incidents[0].metrics);
-      renderActiveTicket(state.incidents[0]);
-      renderQueue();
+      // Khởi tạo dữ liệu mồi
+      state.incidents = getSeedIncidents();
+      updateCounts();
+      renderResult(state.incidents[0]);
     })();
   </script>
 </body>
