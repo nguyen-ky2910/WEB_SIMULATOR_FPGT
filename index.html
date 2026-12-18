@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Phân loại &amp; Điều phối Sự cố Mưa bão Đô thị — Edge-AI KV260</title>
+  <!-- Tailwind CSS CDN cho giao diện phẳng, đáp ứng tốt trên cả máy tính và điện thoại -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F1F5F9] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== 1. THANH TIÊU ĐỀ & CHỌN CHẾ ĐỘ PHẦN CỨNG ==================== -->
+  <header class="bg-white border-b border-[#CBD5E1] sticky top-0 z-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Tiêu đề hệ thống -->
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold text-[#0F172A] leading-tight">
+          Hệ thống Phân loại &amp; Điều phối Sự cố Mưa bão Đô thị
+        </h1>
+        <p class="text-xs sm:text-sm text-[#475569] mt-0.5">
+          Edge-AI Triage &bull; Qwen2.5-0.5B trên AMD Xilinx Kria KV260 (IP FPGT)
+        </p>
+      </div>
+
+      <!-- Trạng thái & Công tắc chuyển đổi phần cứng -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <!-- Thẻ trạng thái kết nối -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-medium text-[#334155]">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A] shrink-0" aria-hidden="true"></span>
+          <span>Chế độ Mô phỏng (Sẵn sàng nối KV260)</span>
+        </div>
+
+        <!-- Bộ chọn chế độ FPGA / CPU -->
+        <div class="inline-flex rounded-md border border-[#CBD5E1] bg-[#F1F5F9] p-0.5" role="group" aria-label="Chọn chế độ phần cứng">
+          <button
+            type="button"
+            id="btn-mode-fpga"
+            class="px-3 py-1.5 text-xs font-semibold rounded transition-colors bg-white text-[#0F172A] border border-[#CBD5E1] shadow-sm"
+            aria-pressed="true"
+          >
+            FPGA (KV260 - IP FPGT)
+          </button>
+          <button
+            type="button"
+            id="btn-mode-cpu"
+            class="px-3 py-1.5 text-xs font-medium rounded transition-colors text-[#475569] hover:text-[#0F172A] border border-transparent"
+            aria-pressed="false"
+          >
+            CPU Only (ARM 4 luồng)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. NỘI DUNG CHÍNH (BỐ CỤC 2 CỘT) ==================== -->
+  <main class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- ========== CỘT TRÁI (~38% -> 5/12 cột): TIẾP NHẬN PHẢN ÁNH ========== -->
+      <section class="lg:col-span-5 bg-white border border-[#CBD5E1] rounded-lg p-4 sm:p-5">
+        <div class="border-b border-[#E2E8F0] pb-3 mb-4">
+          <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">
+            1. Tiếp nhận phản ánh từ người dân
+          </h2>
+          <p class="text-xs text-[#475569] mt-1">
+            Nhập nội dung tin nhắn sự cố bằng tiếng Việt tự do (SMS / Zalo / 1022).
+          </p>
+        </div>
+
+        <!-- Ô nhập nội dung tin nhắn -->
+        <div class="space-y-3">
+          <div>
+            <label for="citizen-input" class="block text-xs font-semibold text-[#334155] mb-1.5">
+              Nội dung tin nhắn phản ánh
+            </label>
+            <textarea
+              id="citizen-input"
+              rows="4"
+              class="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0F172A] focus:ring-1 focus:ring-[#0F172A] resize-y"
+              placeholder="Ví dụ: Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã..."
+            ></textarea>
+            <!-- Thông báo lỗi nhập liệu nhẹ (không dùng alert) -->
+            <p id="input-error" class="hidden text-xs text-[#DC2626] mt-1 font-medium">
+              Vui lòng nhập nội dung phản ánh trước khi gửi phân tích.
+            </p>
+          </div>
+
+          <!-- Các nút tin nhắn mẫu thực tế -->
+          <div>
+            <p class="text-xs font-semibold text-[#475569] mb-2">
+              Tin nhắn mẫu thực tế:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="sample-btn text-left px-3 py-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] text-xs font-medium text-[#0F172A] transition-colors"
+                data-sample="Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã"
+              >
+                Ngập sâu + cột điện ngã
+              </button>
+              <button
+                type="button"
+                class="sample-btn text-left px-3 py-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] text-xs font-medium text-[#0F172A] transition-colors"
+                data-sample="Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè"
+              >
+                Rò điện + người mắc kẹt
+              </button>
+              <button
+                type="button"
+                class="sample-btn text-left px-3 py-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] text-xs font-medium text-[#0F172A] transition-colors"
+                data-sample="Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống"
+              >
+                Ngập nửa bánh + tắc cống
+              </button>
+              <button
+                type="button"
+                class="sample-btn text-left px-3 py-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] text-xs font-medium text-[#0F172A] transition-colors"
+                data-sample="Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường"
+              >
+                Đọng nước nhẹ 10cm
+              </button>
+            </div>
+          </div>
+
+          <!-- Nút hành động chính & Xóa ô nhập -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <button
+              type="button"
+              id="btn-submit"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-md bg-[#0F172A] hover:bg-[#1E293B] disabled:bg-[#94A3B8] text-white text-sm font-semibold transition-colors"
+            >
+              Gửi phân tích &amp; điều phối
+            </button>
+            <button
+              type="button"
+              id="btn-clear-input"
+              class="px-3.5 py-2.5 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#475569] text-sm font-medium transition-colors"
+            >
+              Xóa ô nhập
+            </button>
+            <span class="hidden sm:inline text-[11px] text-[#64748B] ml-auto">
+              Phím tắt: Ctrl + Enter
+            </span>
+          </div>
+
+          <!-- Thanh trạng thái xử lý trực tuyến (chỉ hiện khi đang chạy suy luận) -->
+          <div id="processing-box" class="hidden rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-3 mt-2">
+            <div class="flex items-center justify-between text-xs font-medium text-[#0F172A] mb-1.5">
+              <span id="processing-text">Đang xử lý prefill trên FPGA (IP FPGT 32×32 INT8)...</span>
+              <span id="processing-timer" class="font-mono text-[#475569]">0.0s</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+              <div id="processing-bar" class="h-full bg-[#0F172A] transition-all duration-100" style="width: 15%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CỘT PHẢI (~62% -> 7/12 cột): KẾT QUẢ & HÀNG ĐỢI ƯU TIÊN ========== -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- PANEL 2: KẾT QUẢ PHÂN LOẠI VỪA XỬ LÝ -->
+        <section class="bg-white border border-[#CBD5E1] rounded-lg p-4 sm:p-5">
+          <div class="border-b border-[#E2E8F0] pb-3 mb-4 flex items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">
+              2. Kết quả phân loại vừa xử lý
+            </h2>
+            <span id="latest-selected-hint" class="hidden text-xs text-[#64748B]">
+              Đang xem chi tiết phiếu
+            </span>
+          </div>
+
+          <!-- Trạng thái trống ban đầu -->
+          <div id="result-empty" class="rounded-md border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-4 py-8 text-center">
+            <p class="text-sm text-[#475569]">
+              Chưa có phản ánh nào được xử lý. Nhập tin nhắn bên trái hoặc chọn tin mẫu để kiểm thử.
+            </p>
+          </div>
+
+          <!-- Nội dung phiếu kết quả khi có dữ liệu -->
+          <div id="result-card" class="hidden space-y-4">
+            <!-- Hàng đầu: Nhãn mức độ + Thời gian + Chế độ phần cứng -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="res-mucdo-badge" class="inline-flex items-center px-3 py-1 rounded-md text-xs sm:text-sm font-bold border">
+                  KHAN_CAP
+                </span>
+                <span id="res-timestamp" class="text-xs text-[#475569] font-mono"></span>
+              </div>
+              <span id="res-hw-tag" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F1F5F9] text-[#334155] border border-[#CBD5E1]">
+                FPGA_SELECTIVE
+              </span>
+            </div>
+
+            <!-- Trích dẫn tin nhắn gốc của người dân -->
+            <div class="rounded-md bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-2.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-[#64748B] mb-1">
+                Tin nhắn người dân
+              </p>
+              <p id="res-message" class="text-sm text-[#0F172A] leading-relaxed"></p>
+            </div>
+
+            <!-- Các trường điều phối có cấu trúc -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs font-semibold text-[#475569] mb-1.5">
+                  Đơn vị điều phối (DON_VI)
+                </p>
+                <div id="res-donvi-list" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-[#475569] mb-1.5">
+                  Hành động đề xuất (HANH_DONG)
+                </p>
+                <p id="res-hanhdong" class="text-sm font-bold text-[#0F172A] leading-snug"></p>
+              </div>
+            </div>
+
+            <!-- Khối kỹ thuật thu gọn ở đáy phiếu: Raw GBNF + Thông số phần cứng -->
+            <div class="border-t border-[#E2E8F0] pt-3 space-y-2.5">
+              <div>
+                <p class="text-[11px] font-semibold text-[#64748B] mb-1">
+                  Đầu ra chuẩn GBNF (Raw Output)
+                </p>
+                <div id="res-raw-gbnf" class="font-mono text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded px-3 py-2 text-[#0F172A] overflow-x-auto whitespace-nowrap"></div>
+              </div>
+
+              <div>
+                <p class="text-[11px] font-semibold text-[#64748B] mb-1.5">
+                  Thông số phần cứng thực thi
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">Mode</span>
+                    <span id="met-mode" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">Prefill</span>
+                    <span id="met-prefill" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">Generation</span>
+                    <span id="met-gen" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">MAC Offload</span>
+                    <span id="met-offload" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">Avg / tile</span>
+                    <span id="met-tile" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">DMA Errors</span>
+                    <span id="met-dma" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                  <div class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span class="block text-[10px] text-[#64748B]">Thời gian</span>
+                    <span id="met-elapsed" class="font-mono font-semibold text-[#0F172A] text-[11px]">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: HÀNG ĐỢI SỰ CỐ ƯU TIÊN -->
+        <section class="bg-white border border-[#CBD5E1] rounded-lg p-4 sm:p-5">
+          <div class="border-b border-[#E2E8F0] pb-3 mb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">
+                3. Hàng đợi sự cố ưu tiên (Tự động xếp KHAN_CAP lên đầu)
+              </h2>
+              <!-- Thống kê số lượng theo mức độ -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]">
+                  Tổng: <strong id="cnt-total" class="ml-1">0</strong>
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
+                  Khẩn cấp: <strong id="cnt-khancap" class="ml-1">0</strong>
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]">
+                  Cao: <strong id="cnt-cao" class="ml-1">0</strong>
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1]">
+                  Thường: <strong id="cnt-thuong" class="ml-1">0</strong>
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-clear-queue"
+              class="self-start sm:self-auto px-3 py-1.5 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-xs font-medium text-[#475569] transition-colors"
+            >
+              Xóa danh sách
+            </button>
+          </div>
+
+          <!-- Danh sách sự cố -->
+          <div id="queue-empty" class="py-6 text-center text-xs sm:text-sm text-[#64748B]">
+            Hàng đợi đang trống. Các sự cố sau khi phân tích sẽ tự động sắp xếp theo mức độ ưu tiên tại đây.
+          </div>
+          <div id="queue-list" class="space-y-2.5"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CHÂN TRANG GỌN ==================== -->
+  <footer class="border-t border-[#E2E8F0] bg-white py-3 mt-4">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-[#64748B]">
+      <span>MVP Giai đoạn 1 • Giao diện trực ban &amp; mô phỏng thông số đo thực tế trên KV260</span>
+      <span class="font-mono">urban_triage / index.html</span>
+    </div>
+  </footer>
+
+  <!-- ==================== LOGIC XỬ LÝ & BỘ MÔ PHỎNG EDGE-AI ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Khóa lưu trữ cục bộ để giữ lại hàng đợi khi tải lại trang
+      const STORAGE_KEY = 'kv260_urban_triage_queue_v1';
+
+      // Ánh xạ nhãn đọc tiếng Việt cho 5 mã đơn vị chuẩn trong triage.gbnf
+      const DON_VI_LABELS = {
+        DIEN_LUC: 'DIEN_LUC (Điện lực)',
+        CUU_HO: 'CUU_HO (Cứu hộ)',
+        THOAT_NUOC: 'THOAT_NUOC (Thoát nước)',
+        CAY_XANH: 'CAY_XANH (Cây xanh)',
+        GIAO_THONG: 'GIAO_THONG (Giao thông)'
+      };
+
+      // Thứ tự ưu tiên sắp xếp hàng đợi: KHAN_CAP (1) -> CAO (2) -> THUONG (3)
+      const PRIORITY_RANK = {
+        KHAN_CAP: 1,
+        CAO: 2,
+        THUONG: 3
+      };
+
+      // Kiểu hiển thị màu sắc nghiệp vụ cho từng mức độ
+      const MUC_DO_STYLES = {
+        KHAN_CAP: {
+          badge: 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]',
+          borderLeft: 'border-l-[#DC2626]',
+          label: 'KHAN_CAP'
+        },
+        CAO: {
+          badge: 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]',
+          borderLeft: 'border-l-[#D97706]',
+          label: 'CAO'
+        },
+        THUONG: {
+          badge: 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]',
+          borderLeft: 'border-l-[#475569]',
+          label: 'THUONG'
+        }
+      };
+
+      // Trạng thái ứng dụng
+      let currentMode = 'FPGA'; // 'FPGA' | 'CPU'
+      let isProcessing = false;
+      let incidents = [];
+      let selectedIncidentId = null;
+
+      // Tham chiếu DOM
+      const btnModeFpga = document.getElementById('btn-mode-fpga');
+      const btnModeCpu = document.getElementById('btn-mode-cpu');
+      const citizenInput = document.getElementById('citizen-input');
+      const inputError = document.getElementById('input-error');
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnClearInput = document.getElementById('btn-clear-input');
+      const sampleButtons = document.querySelectorAll('.sample-btn');
+
+      const processingBox = document.getElementById('processing-box');
+      const processingText = document.getElementById('processing-text');
+      const processingTimer = document.getElementById('processing-timer');
+      const processingBar = document.getElementById('processing-bar');
+
+      const resultEmpty = document.getElementById('result-empty');
+      const resultCard = document.getElementById('result-card');
+      const latestSelectedHint = document.getElementById('latest-selected-hint');
+      const resMucdoBadge = document.getElementById('res-mucdo-badge');
+      const resTimestamp = document.getElementById('res-timestamp');
+      const resHwTag = document.getElementById('res-hw-tag');
+      const resMessage = document.getElementById('res-message');
+      const resDonviList = document.getElementById('res-donvi-list');
+      const resHanhdong = document.getElementById('res-hanhdong');
+      const resRawGbnf = document.getElementById('res-raw-gbnf');
+
+      const metMode = document.getElementById('met-mode');
+      const metPrefill = document.getElementById('met-prefill');
+      const metGen = document.getElementById('met-gen');
+      const metOffload = document.getElementById('met-offload');
+      const metTile = document.getElementById('met-tile');
+      const metDma = document.getElementById('met-dma');
+      const metElapsed = document.getElementById('met-elapsed');
+
+      const cntTotal = document.getElementById('cnt-total');
+      const cntKhancap = document.getElementById('cnt-khancap');
+      const cntCao = document.getElementById('cnt-cao');
+      const cntThuong = document.getElementById('cnt-thuong');
+      const btnClearQueue = document.getElementById('btn-clear-queue');
+      const queueEmpty = document.getElementById('queue-empty');
+      const queueList = document.getElementById('queue-list');
+
+      // ==================== TIỆN ÍCH HỖ TRỢ ====================
+
+      function randomInRange(min, max, decimals) {
+        const val = Math.random() * (max - min) + min;
+        return Number(val.toFixed(decimals));
+      }
+
+      function formatTime(isoString) {
+        const d = new Date(isoString);
+        return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function saveQueue() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(incidents));
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+      }
+
+      function loadQueue() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              incidents = parsed;
+            }
+          }
+        } catch (e) {
+          incidents = [];
+        }
+      }
+
+      function hasAnyKeyword(textLower, keywords) {
+        return keywords.some((kw) => textLower.includes(kw));
+      }
+
+      // ==================== BỘ PHÂN LOẠI MÔ PHỎNG THEO RULES.TXT & TRIAGE.GBNF ====================
+
+      function classifyVietnameseIncident(message) {
+        const text = message.toLowerCase();
+
+        // Nhóm từ khóa sự cố điện
+        const electricalKw = [
+          'cột điện', 'dây điện', 'rò điện', 'rò rỉ', 'tia lửa',
+          'giật điện', 'chập điện', 'cháy nổ', 'biến áp', 'điện ngã', 'điện đứt', 'điện võng'
+        ];
+        // Nhóm từ khóa nguy hiểm tính mạng / cứu hộ
+        const rescueKw = [
+          'mắc kẹt', 'bị kẹt', 'bị đè', 'cô lập', 'sụt lún', 'cây đè',
+          'người già', 'trẻ em', 'thương tích', 'nguy kịch', 'sơ tán', 'kẹt trong nhà', 'mắt kẹt'
+        ];
+        // Nhóm từ khóa ngập sâu / tắc cống / cản trở giao thông nặng (CAO)
+        const highFloodKw = [
+          'ngập sâu', 'nửa bánh', 'quá bánh', 'yên xe', 'chết máy', 'tắt máy',
+          'tắc cống', 'bịt cống', 'bịt kín cống', 'rác bịt', 'nước không rút', 'ngập nặng'
+        ];
+        const treeKw = ['cây đổ', 'cây ngã', 'gãy cành', 'bật gốc', 'cây đè'];
+        const trafficKw = ['chết máy', 'tắt máy', 'kẹt xe', 'chắn đường', 'ùn tắc', 'không đi được'];
+        const waterKw = ['ngập', 'nước', 'cống', 'vũng nước', 'triều cường', 'mưa lớn', 'thoát nước'];
+
+        const hasElectrical = hasAnyKeyword(text, electricalKw);
+        const hasRescue = hasAnyKeyword(text, rescueKw);
+        const hasHighFlood = hasAnyKeyword(text, highFloodKw);
+        const hasTree = hasAnyKeyword(text, treeKw);
+        const hasTraffic = hasAnyKeyword(text, trafficKw);
+        const hasWater = hasAnyKeyword(text, waterKw);
+
+        // 1. Xác định MUC_DO theo đúng thứ tự ưu tiên 1 -> 3
+        let mucDo = 'THUONG';
+        if (hasElectrical || hasRescue) {
+          mucDo = 'KHAN_CAP';
+        } else if (hasHighFlood || hasTree || hasTraffic) {
+          mucDo = 'CAO';
+        } else {
+          mucDo = 'THUONG';
+        }
+
+        // 2. Xác định DON_VI (tối đa 3 đơn vị theo đúng triage.gbnf)
+        const units = [];
+        if (hasElectrical) units.push('DIEN_LUC');
+        if (hasRescue) units.push('CUU_HO');
+        if (hasWater) units.push('THOAT_NUOC');
+        if (hasTree) units.push('CAY_XANH');
+        if (hasTraffic) units.push('GIAO_THONG');
+
+        if (units.length === 0) {
+          units.push('THOAT_NUOC');
+        }
+        const donVi = units.slice(0, 3);
+
+        // 3. Sinh HANH_DONG ngắn gọn, không chứa ký tự '|' hay '_'
+        let hanhDong = 'Ghi nhận và tiếp tục theo dõi';
+        if (mucDo === 'KHAN_CAP') {
+          if (hasElectrical && hasRescue) {
+            hanhDong = 'Cắt điện khẩn cấp và giải cứu người mắc kẹt';
+          } else if (hasElectrical && (hasTraffic || hasWater)) {
+            hanhDong = 'Cắt điện khẩn cấp, cảnh báo khu vực và phân luồng giao thông';
+          } else if (hasElectrical) {
+            hanhDong = 'Cắt điện khẩn cấp và phong tỏa khu vực nguy hiểm';
+          } else if (hasRescue) {
+            hanhDong = 'Điều động lực lượng cứu hộ tiếp cận và sơ tán người gặp nạn';
+          } else {
+            hanhDong = 'Phong tỏa hiện trường và xử lý khẩn cấp';
+          }
+        } else if (mucDo === 'CAO') {
+          if (hasTree && hasTraffic) {
+            hanhDong = 'Cưa dọn cây đổ và phân luồng giao thông';
+          } else if (hasTree) {
+            hanhDong = 'Cắt tỉa, thu dọn cây đổ đảm bảo an toàn lưu thông';
+          } else if (hasWater && hasTraffic) {
+            hanhDong = 'Khơi thông miệng cống và phân luồng giao thông';
+          } else {
+            hanhDong = 'Khơi thông hệ thống thoát nước tại điểm ngập sâu';
+          }
+        } else {
+          hanhDong = 'Ghi nhận và tiếp tục theo dõi mực nước tại khu vực';
+        }
+
+        const rawGbnf = `MUC_DO: ${mucDo} | DON_VI: ${donVi.join(', ')} | HANH_DONG: ${hanhDong}`;
+        return { mucDo, donVi, hanhDong, rawGbnf };
+      }
+
+      /**
+       * Hàm dịch vụ phân tích sự cố (Kiến trúc sẵn sàng cho Giai đoạn 2 - KV260 Live)
+       * @param {string} message - Tin nhắn tiếng Việt của người dân
+       * @param {'FPGA'|'CPU'} hardwareMode - Chế độ phần cứng đang chọn
+       */
+      async function analyzeIncident(message, hardwareMode) {
+        // TODO Phase 2: Replace with fetch('/api/triage', {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify({ message, mode: hardwareMode })
+        // }).then(r => r.json());
+        // when connected to KV260 server.py
+
+        const isFpga = hardwareMode === 'FPGA';
+        // Mô phỏng độ trễ thực tế tương ứng chênh lệch ~2.5x giữa FPGA và CPU
+        const simulatedDelayMs = isFpga
+          ? randomInRange(950, 1150, 0)
+          : randomInRange(2400, 2700, 0);
+
+        await new Promise((resolve) => setTimeout(resolve, simulatedDelayMs));
+
+        const classification = classifyVietnameseIncident(message);
+
+        const metrics = isFpga
+          ? {
+              mode: 'FPGA_SELECTIVE',
+              prefillTps: randomInRange(21.1, 21.5, 1),
+              genTps: randomInRange(4.8, 4.9, 1),
+              macOffload: `${randomInRange(90.10, 92.86, 2)}%`,
+              avgTileMs: '0.395 ms',
+              dmaErrors: '0',
+              elapsedSec: (simulatedDelayMs / 1000).toFixed(2) + 's'
+            }
+          : {
+              mode: 'CPU_ONLY',
+              prefillTps: randomInRange(8.3, 8.5, 1),
+              genTps: randomInRange(4.8, 5.0, 1),
+              macOffload: '0.00%',
+              avgTileMs: 'N/A',
+              dmaErrors: 'N/A',
+              elapsedSec: (simulatedDelayMs / 1000).toFixed(2) + 's'
+            };
+
+        return {
+          id: 'INC-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          timestamp: new Date().toISOString(),
+          message: message.trim(),
+          hardwareMode,
+          mucDo: classification.mucDo,
+          donVi: classification.donVi,
+          hanhDong: classification.hanhDong,
+          rawGbnf: classification.rawGbnf,
+          metrics,
+          dispatched: false
+        };
+      }
+
+      // ==================== CẬP NHẬT GIAO DIỆN ====================
+
+      function updateModeButtons() {
+        if (currentMode === 'FPGA') {
+          btnModeFpga.className = 'px-3 py-1.5 text-xs font-semibold rounded transition-colors bg-white text-[#0F172A] border border-[#CBD5E1] shadow-sm';
+          btnModeFpga.setAttribute('aria-pressed', 'true');
+          btnModeCpu.className = 'px-3 py-1.5 text-xs font-medium rounded transition-colors text-[#475569] hover:text-[#0F172A] border border-transparent';
+          btnModeCpu.setAttribute('aria-pressed', 'false');
+        } else {
+          btnModeCpu.className = 'px-3 py-1.5 text-xs font-semibold rounded transition-colors bg-white text-[#0F172A] border border-[#CBD5E1] shadow-sm';
+          btnModeCpu.setAttribute('aria-pressed', 'true');
+          btnModeFpga.className = 'px-3 py-1.5 text-xs font-medium rounded transition-colors text-[#475569] hover:text-[#0F172A] border border-transparent';
+          btnModeFpga.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      function renderResultCard(incident) {
+        if (!incident) {
+          resultEmpty.classList.remove('hidden');
+          resultCard.classList.add('hidden');
+          latestSelectedHint.classList.add('hidden');
+          return;
+        }
+
+        resultEmpty.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+        latestSelectedHint.classList.remove('hidden');
+
+        const style = MUC_DO_STYLES[incident.mucDo] || MUC_DO_STYLES.THUONG;
+        resMucdoBadge.className = `inline-flex items-center px-3 py-1 rounded-md text-xs sm:text-sm font-bold border ${style.badge}`;
+        resMucdoBadge.textContent = style.label;
+
+        resTimestamp.textContent = formatTime(incident.timestamp);
+        resHwTag.textContent = incident.hardwareMode === 'FPGA'
+          ? `FPGA (KV260) • ${incident.metrics.prefillTps} t/s`
+          : `CPU Only • ${incident.metrics.prefillTps} t/s`;
+
+        resMessage.textContent = incident.message;
+
+        // Render danh sách thẻ DON_VI
+        resDonviList.innerHTML = '';
+        incident.donVi.forEach((code) => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]';
+          pill.textContent = DON_VI_LABELS[code] || code;
+          resDonviList.appendChild(pill);
+        });
+
+        resHanhdong.textContent = incident.hanhDong;
+        resRawGbnf.textContent = incident.rawGbnf;
+
+        // Thông số phần cứng
+        metMode.textContent = incident.metrics.mode;
+        metPrefill.textContent = `${incident.metrics.prefillTps} t/s`;
+        metGen.textContent = `${incident.metrics.genTps} t/s`;
+        metOffload.textContent = incident.metrics.macOffload;
+        metTile.textContent = incident.metrics.avgTileMs;
+        metDma.textContent = incident.metrics.dmaErrors;
+        metElapsed.textContent = incident.metrics.elapsedSec;
+      }
+
+      function sortIncidents(list) {
+        return [...list].sort((a, b) => {
+          const rankDiff = (PRIORITY_RANK[a.mucDo] || 99) - (PRIORITY_RANK[b.mucDo] || 99);
+          if (rankDiff !== 0) return rankDiff;
+          return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
+        });
+      }
+
+      function renderQueue() {
+        const sorted = sortIncidents(incidents);
+
+        // Cập nhật bộ đếm
+        cntTotal.textContent = sorted.length;
+        cntKhancap.textContent = sorted.filter((i) => i.mucDo === 'KHAN_CAP').length;
+        cntCao.textContent = sorted.filter((i) => i.mucDo === 'CAO').length;
+        cntThuong.textContent = sorted.filter((i) => i.mucDo === 'THUONG').length;
+
+        if (sorted.length === 0) {
+          queueEmpty.classList.remove('hidden');
+          queueList.innerHTML = '';
+          return;
+        }
+
+        queueEmpty.classList.add('hidden');
+        queueList.innerHTML = '';
+
+        sorted.forEach((item) => {
+          const style = MUC_DO_STYLES[item.mucDo] || MUC_DO_STYLES.THUONG;
+          const isSelected = item.id === selectedIncidentId;
+
+          const card = document.createElement('div');
+          card.className = [
+            'rounded-md border border-[#E2E8F0] border-l-4 p-3 transition-colors cursor-pointer',
+            style.borderLeft,
+            isSelected ? 'bg-[#F8FAFC] border-[#94A3B8]' : 'bg-white hover:bg-[#F8FAFC]',
+            item.dispatched ? 'opacity-65' : ''
+          ].join(' ');
+
+          // Hàng trên: MUC_DO + Thời gian + Phần cứng + Nút đánh dấu đã điều phối
+          const topRow = document.createElement('div');
+          topRow.className = 'flex flex-wrap items-center justify-between gap-2 mb-1.5';
+
+          const leftMeta = document.createElement('div');
+          leftMeta.className = 'flex flex-wrap items-center gap-2';
+
+          const badge = document.createElement('span');
+          badge.className = `inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border ${style.badge}`;
+          badge.textContent = style.label;
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'text-[11px] font-mono text-[#64748B]';
+          timeEl.textContent = formatTime(item.timestamp);
+
+          const hwBadge = document.createElement('span');
+          hwBadge.className = 'text-[11px] font-mono text-[#475569] bg-[#F1F5F9] px-1.5 py-0.5 rounded border border-[#E2E8F0]';
+          hwBadge.textContent = `${item.hardwareMode} • ${item.metrics.prefillTps} t/s`;
+
+          leftMeta.appendChild(badge);
+          leftMeta.appendChild(timeEl);
+          leftMeta.appendChild(hwBadge);
+
+          const dispatchBtn = document.createElement('button');
+          dispatchBtn.type = 'button';
+          dispatchBtn.className = item.dispatched
+            ? 'px-2.5 py-1 rounded text-[11px] font-semibold bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]'
+            : 'px-2.5 py-1 rounded text-[11px] font-medium bg-white hover:bg-[#F1F5F9] text-[#334155] border border-[#CBD5E1]';
+          dispatchBtn.textContent = item.dispatched ? 'Đã điều phối' : 'Đánh dấu đã điều phối';
+          dispatchBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            item.dispatched = !item.dispatched;
+            saveQueue();
+            renderQueue();
+          });
+
+          topRow.appendChild(leftMeta);
+          topRow.appendChild(dispatchBtn);
+
+          // Nội dung tin nhắn gốc
+          const msgEl = document.createElement('p');
+          msgEl.className = `text-xs sm:text-sm text-[#0F172A] mb-2 ${item.dispatched ? 'line-through text-[#64748B]' : ''}`;
+          msgEl.textContent = item.message;
+
+          // Hàng dưới: Thẻ DON_VI + HANH_DONG
+          const bottomRow = document.createElement('div');
+          bottomRow.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-[#F1F5F9]';
+
+          const unitsWrap = document.createElement('div');
+          unitsWrap.className = 'flex flex-wrap gap-1';
+          item.donVi.forEach((u) => {
+            const uTag = document.createElement('span');
+            uTag.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#F1F5F9] text-[#334155] border border-[#E2E8F0]';
+            uTag.textContent = u;
+            unitsWrap.appendChild(uTag);
+          });
+
+          const actionEl = document.createElement('span');
+          actionEl.className = 'text-xs font-medium text-[#334155]';
+          actionEl.textContent = item.hanhDong;
+
+          bottomRow.appendChild(unitsWrap);
+          bottomRow.appendChild(actionEl);
+
+          card.appendChild(topRow);
+          card.appendChild(msgEl);
+          card.appendChild(bottomRow);
+
+          card.addEventListener('click', () => {
+            selectedIncidentId = item.id;
+            renderResultCard(item);
+            renderQueue();
+          });
+
+          queueList.appendChild(card);
+        });
+      }
+
+      // ==================== XỬ LÝ SỰ KIỆN ====================
+
+      async function handleSubmit() {
+        if (isProcessing) return;
+
+        const message = citizenInput.value.trim();
+        if (!message) {
+          inputError.classList.remove('hidden');
+          citizenInput.focus();
+          return;
+        }
+        inputError.classList.add('hidden');
+
+        isProcessing = true;
+        btnSubmit.disabled = true;
+        processingBox.classList.remove('hidden');
+        processingText.textContent = currentMode === 'FPGA'
+          ? 'Đang xử lý prefill trên FPGA (IP FPGT 32×32 INT8)...'
+          : 'Đang xử lý prefill trên CPU ARM (4 luồng)...';
+
+        const startTime = performance.now();
+        const estimatedMs = currentMode === 'FPGA' ? 1050 : 2550;
+        processingBar.style.width = '10%';
+        processingTimer.textContent = '0.0s';
+
+        const timerInterval = setInterval(() => {
+          const elapsed = performance.now() - startTime;
+          processingTimer.textContent = (elapsed / 1000).toFixed(1) + 's';
+          const pct = Math.min(92, Math.round((elapsed / estimatedMs) * 100));
+          processingBar.style.width = pct + '%';
+        }, 80);
+
+        try {
+          const result = await analyzeIncident(message, currentMode);
+          incidents.unshift(result);
+          selectedIncidentId = result.id;
+          saveQueue();
+          renderResultCard(result);
+          renderQueue();
+        } finally {
+          clearInterval(timerInterval);
+          processingBar.style.width = '100%';
+          isProcessing = false;
+          btnSubmit.disabled = false;
+          setTimeout(() => {
+            processingBox.classList.add('hidden');
+          }, 180);
+        }
+      }
+
+      btnModeFpga.addEventListener('click', () => {
+        if (isProcessing) return;
+        currentMode = 'FPGA';
+        updateModeButtons();
+      });
+
+      btnModeCpu.addEventListener('click', () => {
+        if (isProcessing) return;
+        currentMode = 'CPU';
+        updateModeButtons();
+      });
+
+      sampleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          citizenInput.value = btn.getAttribute('data-sample') || '';
+          inputError.classList.add('hidden');
+          citizenInput.focus();
+        });
+      });
+
+      btnClearInput.addEventListener('click', () => {
+        citizenInput.value = '';
+        inputError.classList.add('hidden');
+        citizenInput.focus();
+      });
+
+      btnSubmit.addEventListener('click', handleSubmit);
+
+      citizenInput.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+          e.preventDefault();
+          handleSubmit();
+        }
+      });
+
+      btnClearQueue.addEventListener('click', () => {
+        incidents = [];
+        selectedIncidentId = null;
+        saveQueue();
+        renderResultCard(null);
+        renderQueue();
+      });
+
+      // Khởi tạo ban đầu
+      loadQueue();
+      updateModeButtons();
+      if (incidents.length > 0) {
+        const sorted = sortIncidents(incidents);
+        selectedIncidentId = sorted[0].id;
+        renderResultCard(sorted[0]);
+      } else {
+        renderResultCard(null);
+      }
+      renderQueue();
+    })();
+  </script>
+</body>
+</html>
