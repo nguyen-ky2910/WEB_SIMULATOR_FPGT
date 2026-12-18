@@ -3,38 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FPGT KV260 — Phân Loại Sự Cố Đô Thị</title>
+  <title>FPGT KV260 — Edge-AI Điều Phối Sự Cố Đô Thị</title>
   <style>
     :root {
-      --bg-app: #F5F6F8;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F9FAFB;
-      --border: #DCE0E6;
-      --border-strong: #C5CBD4;
+      /* Precision Hardware Console Palette (Simple, Clean, High-Tech) */
+      --bg-canvas: #090E17;
+      --bg-sidebar: #0D1422;
+      --bg-panel: #111A2B;
+      --bg-elevated: #162238;
+      --bg-input: #0A101C;
+      --bg-hover: #1B2A45;
 
-      --text-main: #111827;
-      --text-sec: #4B5563;
-      --text-muted: #6B7280;
+      --border: #1F2E47;
+      --border-strong: #2E4366;
 
-      --accent: #1D4ED8;
-      --accent-hover: #1E40AF;
-      --accent-soft: #EFF6FF;
+      --text-main: #F3F7FC;
+      --text-sec: #C2D0E3;
+      --text-muted: #7F93B0;
 
-      --crit-text: #B91C1C;
-      --crit-bg: #FEF2F2;
-      --crit-bd: #FECACA;
+      /* Single Primary Tech Accent */
+      --tech: #38BDF8;
+      --tech-strong: #0EA5E9;
+      --tech-soft: rgba(56, 189, 248, 0.11);
+      --tech-border: rgba(56, 189, 248, 0.34);
 
-      --high-text: #B45309;
-      --high-bg: #FFFBEB;
-      --high-bd: #FDE68A;
+      /* Minimal Semantic Status Colors (Only for 3 Priority Levels & OK) */
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --ok-border: rgba(52, 211, 153, 0.34);
 
-      --norm-text: #374151;
-      --norm-bg: #F3F4F6;
-      --norm-bd: #D1D5DB;
+      --crit: #F87171;
+      --crit-soft: rgba(248, 113, 113, 0.13);
+      --crit-border: rgba(248, 113, 113, 0.42);
 
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 4px;
+      --high: #FBBF24;
+      --high-soft: rgba(251, 191, 36, 0.12);
+      --high-border: rgba(251, 191, 36, 0.40);
+
+      --norm: #94A3B8;
+      --norm-soft: rgba(148, 163, 184, 0.12);
+      --norm-border: rgba(148, 163, 184, 0.35);
+
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 8px;
+      --radius-sm: 6px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -42,12 +55,16 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
-      background: var(--bg-app);
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      /* Subtle engineering dot-grid texture — 100% offline CSS */
+      background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, textarea, select {
@@ -60,52 +77,78 @@
     .mono { font-family: var(--font-mono); }
     .hidden { display: none !important; }
 
-    /* ==================== APP SHELL (SIDEBAR + MAIN) ==================== */
+    /* ==================== FULL-SCREEN APP SHELL ==================== */
     .app-shell {
       display: grid;
-      grid-template-columns: 236px 1fr;
+      grid-template-columns: 280px 1fr;
       min-height: 100vh;
+      width: 100%;
     }
 
+    /* ==================== LEFT SIDEBAR ==================== */
     .sidebar {
-      background: var(--bg-surface);
+      background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
 
     .sidebar-brand {
-      padding: 16px 18px;
+      padding: 24px 22px 20px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand-code {
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--tech-soft);
+      border: 1px solid var(--tech-border);
+      color: var(--tech);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
     }
 
     .brand-title {
-      margin: 2px 0 0;
-      font-size: 14px;
+      margin: 0;
+      font-size: 18px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text-main);
+      line-height: 1.3;
     }
 
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
+      margin: 5px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .nav-section-label {
+      padding: 18px 22px 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .nav-list {
-      padding: 12px 10px;
+      padding: 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .nav-btn {
@@ -113,237 +156,489 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 10px;
+      gap: 10px;
+      padding: 13px 14px;
       border: 1px solid transparent;
-      border-radius: var(--radius);
+      border-left: 3px solid transparent;
+      border-radius: var(--radius-sm);
       background: transparent;
       color: var(--text-sec);
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 500;
       text-align: left;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .nav-left svg {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
     }
 
     .nav-btn:hover {
-      background: var(--bg-subtle);
+      background: var(--bg-elevated);
       color: var(--text-main);
     }
 
+    .nav-btn:hover .nav-left svg {
+      color: var(--text-sec);
+    }
+
     .nav-btn.active {
-      background: var(--accent-soft);
-      border-color: #BFDBFE;
-      color: var(--accent);
+      background: var(--tech-soft);
+      border-color: var(--tech-border);
+      border-left-color: var(--tech);
+      color: var(--text-main);
       font-weight: 600;
+    }
+
+    .nav-btn.active .nav-left svg {
+      color: var(--tech);
     }
 
     .nav-count {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 1px 6px;
-      border-radius: 3px;
-      background: var(--bg-app);
-      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
       color: var(--text-sec);
     }
 
     .nav-btn.active .nav-count {
-      background: var(--bg-surface);
-      border-color: #BFDBFE;
-      color: var(--accent);
+      border-color: var(--tech-border);
+      color: var(--tech);
     }
 
     .sidebar-foot {
-      padding: 12px 16px;
+      padding: 18px 20px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-muted);
+      background: rgba(9, 14, 23, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .foot-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
-    .foot-row:last-child { margin-bottom: 0; }
-    .foot-val { color: var(--text-main); font-weight: 600; }
+    .foot-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+    }
 
-    /* ==================== MAIN AREA ==================== */
+    .foot-val.tech { color: var(--tech); }
+    .foot-val.ok { color: var(--ok); }
+
+    /* ==================== MAIN WORKSPACE (FULL WIDTH) ==================== */
     .main {
-      padding: 24px 28px;
-      max-width: 980px;
       width: 100%;
+      padding: 28px 36px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
     }
 
     .page-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .page-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 26px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
     }
 
-    .page-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .page-sub {
+      margin: 4px 0 0;
+      font-size: 14.5px;
       color: var(--text-muted);
     }
 
-    /* ==================== PANELS & CONTROLS ==================== */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-
-    .card-head {
+    .head-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-sec);
-    }
-
-    .input-box {
-      width: 100%;
-      min-height: 92px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg-surface);
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .input-box:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .sample-row {
-      display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
     }
 
-    .sample-btn {
-      padding: 4px 9px;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 13px;
       color: var(--text-sec);
-      font-size: 12px;
     }
 
-    .sample-btn:hover {
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .status-dot.busy {
+      background: var(--tech);
+    }
+
+    /* Segmented Hardware Switcher */
+    .hw-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      gap: 4px;
+    }
+
+    .hw-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .hw-opt:hover { color: var(--text-main); }
+
+    .hw-opt.active-fpga {
+      background: var(--tech-soft);
+      border-color: var(--tech-border);
+      color: var(--tech);
+    }
+
+    .hw-opt.active-cpu {
+      background: var(--bg-elevated);
       border-color: var(--border-strong);
       color: var(--text-main);
     }
 
-    .toolbar {
+    /* ==================== 2-COLUMN WORKSPACE GRID ==================== */
+    .work-grid {
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) minmax(480px, 1.12fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hw-group {
-      display: inline-flex;
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .panel-title svg { color: var(--tech); }
+
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== LEFT PANEL: INPUT ==================== */
+    .input-box {
+      width: 100%;
+      min-height: 148px;
+      padding: 16px 18px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--tech);
+      box-shadow: 0 0 0 3px var(--tech-soft);
+    }
+
+    .input-box::placeholder { color: var(--text-muted); }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--crit-border);
+      background: var(--crit-soft);
+      color: var(--crit);
+      font-size: 14px;
+    }
+
+    .sample-label {
+      margin: 18px 0 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sample-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sample-btn:hover {
+      border-color: var(--tech-border);
+      background: var(--bg-hover);
+    }
+
+    .sample-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .sample-tag.crit { color: var(--crit); }
+    .sample-tag.high { color: var(--high); }
+
+    .sample-text {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .hw-opt {
-      padding: 6px 12px;
-      border: none;
-      background: var(--bg-surface);
-      color: var(--text-sec);
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    .hw-opt + .hw-opt { border-left: 1px solid var(--border-strong); }
-
-    .hw-opt.active {
-      background: var(--text-main);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .btn-group {
+    .action-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 20px;
     }
 
     .btn-primary {
-      padding: 7px 16px;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 600;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tech);
+      background: var(--tech);
+      color: #06121E;
+      font-size: 15.5px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:hover:not(:disabled) { background: #7DD3FC; }
+    .btn-primary:active:not(:disabled) { transform: translateY(1px); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-plain {
-      padding: 7px 12px;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg-surface);
+      background: var(--bg-elevated);
       color: var(--text-sec);
-      font-size: 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
     }
 
-    .btn-plain:hover { color: var(--text-main); background: var(--bg-subtle); }
+    .btn-plain:hover {
+      border-color: var(--text-muted);
+      color: var(--text-main);
+    }
 
-    .error-msg {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--crit-bd);
-      border-radius: var(--radius);
-      background: var(--crit-bg);
-      color: var(--crit-text);
+    /* Compact 1-line Hardware Execution Progress */
+    .exec-strip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .exec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
       font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
     }
 
-    /* ==================== RESULT TABLE ==================== */
+    .exec-stage { color: var(--tech); font-weight: 600; }
+
+    .exec-track {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .exec-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tech);
+      transition: width 0.12s linear;
+    }
+
+    /* ==================== RIGHT PANEL: STRUCTURED RESULT ==================== */
+    .priority-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--norm);
+      background: var(--norm-soft);
+      margin-bottom: 18px;
+    }
+
+    .priority-box.KHAN_CAP {
+      background: var(--crit-soft);
+      border-color: var(--crit-border);
+      border-left-color: var(--crit);
+    }
+
+    .priority-box.CAO {
+      background: var(--high-soft);
+      border-color: var(--high-border);
+      border-left-color: var(--high);
+    }
+
+    .priority-box.THUONG {
+      background: var(--norm-soft);
+      border-color: var(--norm-border);
+      border-left-color: var(--norm);
+    }
+
+    .priority-k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+    }
+
+    .priority-v {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .priority-box.KHAN_CAP .priority-v { color: var(--crit); }
+    .priority-box.CAO .priority-v { color: var(--high); }
+    .priority-box.THUONG .priority-v { color: var(--text-main); }
+
+    .priority-hint {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sec);
+      text-align: right;
+    }
+
     .result-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
     }
 
     .result-table th,
     .result-table td {
-      padding: 9px 10px;
+      padding: 14px 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
@@ -355,124 +650,241 @@
     }
 
     .result-table th {
-      width: 150px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .level-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 3px;
-      border: 1px solid transparent;
+      width: 156px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
     }
 
-    .level-tag.KHAN_CAP { background: var(--crit-bg); color: var(--crit-text); border-color: var(--crit-bd); }
-    .level-tag.CAO { background: var(--high-bg); color: var(--high-text); border-color: var(--high-bd); }
-    .level-tag.THUONG { background: var(--norm-bg); color: var(--norm-text); border-color: var(--norm-bd); }
+    .result-table td {
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .action-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
 
     .unit-list {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-chip {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 14px;
+      color: var(--text-sec);
     }
 
-    .unit-tag {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+    .unit-chip strong {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--tech);
+    }
+
+    .gbnf-block {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gbnf-label {
+      font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-main);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
 
-    .gbnf-wrap {
+    .gbnf-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-subtle);
-      margin-bottom: 12px;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
     }
 
-    .gbnf-line {
+    .gbnf-code {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-main);
+      font-size: 13.5px;
+      color: var(--ok);
       overflow-x: auto;
       white-space: nowrap;
       flex: 1;
     }
 
-    .metrics-bar {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    .btn-copy {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .metric-cell {
-      padding: 6px 8px;
+    .btn-copy:hover {
+      border-color: var(--tech);
+      color: var(--tech);
+    }
+
+    /* ==================== FULL-WIDTH HARDWARE TELEMETRY STRIP ==================== */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .tele-card {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg-subtle);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .metric-k {
-      font-size: 11px;
+    .tele-k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
-    .metric-v {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
+    .tele-v-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .placeholder-box {
-      padding: 28px 20px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg-surface);
+    .tele-v {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .tele-v.tech { color: var(--tech); }
+    .tele-v.ok { color: var(--ok); }
+
+    .tele-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .tele-tag.muted {
+      background: var(--norm-soft);
+      border-color: var(--norm-border);
       color: var(--text-sec);
     }
 
-    .placeholder-box h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
+    .tele-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--tech);
+      transition: width 0.35s ease;
+    }
+
+    /* ==================== PLACEHOLDER CARDS (TABS 2-4) ==================== */
+    .placeholder-card {
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      max-width: 780px;
+    }
+
+    .placeholder-card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
       color: var(--text-main);
     }
 
-    .placeholder-box p {
+    .placeholder-card p {
       margin: 0;
-      font-size: 13px;
+      font-size: 15.5px;
+      color: var(--text-sec);
+      line-height: 1.65;
     }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-      .nav-list { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; flex: 1 1 160px; }
-      .sidebar-foot { display: none; }
-      .main { padding: 16px; }
-      .metrics-bar { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1240px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .telemetry-strip { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @media (max-width: 540px) {
-      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
-      .result-table th { width: 110px; }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-section-label, .sidebar-foot { display: none; }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 12px;
+      }
+      .nav-btn {
+        width: auto;
+        flex: 1 1 180px;
+        border-left-width: 1px;
+      }
+      .main { padding: 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .sample-grid { grid-template-columns: 1fr; }
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+      .result-table th { width: 118px; }
+      .page-title { font-size: 22px; }
     }
   </style>
 </head>
@@ -483,182 +895,320 @@
     <aside class="sidebar">
       <div>
         <div class="sidebar-brand">
-          <div class="brand-code">TEAM FPGT &bull; KV260</div>
+          <div class="brand-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+            </svg>
+            <span>FPGT &bull; KV260</span>
+          </div>
           <div class="brand-title">Điều Phối Sự Cố Đô Thị</div>
           <div class="brand-sub">Qwen2.5-0.5B &bull; 32&times;32 INT8</div>
         </div>
 
-        <nav class="nav-list" aria-label="Chức năng chính">
+        <div class="nav-section-label">Bảng điều khiển</div>
+        <nav class="nav-list" aria-label="Chức năng hệ thống">
           <button type="button" class="nav-btn active" data-tab="intake">
-            <span>Tiếp nhận &amp; Phân loại</span>
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Tiếp nhận &amp; Phân loại</span>
+            </span>
           </button>
+
           <button type="button" class="nav-btn" data-tab="queue">
-            <span>Hàng đợi điều phối</span>
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span>Hàng đợi điều phối</span>
+            </span>
             <span class="nav-count" id="nav-queue-count">2</span>
           </button>
+
           <button type="button" class="nav-btn" data-tab="benchmark">
-            <span>Đối chứng FPGA vs CPU</span>
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <span>Đối chứng FPGA vs CPU</span>
+            </span>
           </button>
+
           <button type="button" class="nav-btn" data-tab="settings">
-            <span>Kết nối KV260</span>
+            <span class="nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+              <span>Kết nối KV260</span>
+            </span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-foot">
         <div class="foot-row">
-          <span>Nguồn xử lý</span>
-          <span class="foot-val mono" id="foot-conn">Simulation</span>
+          <span>Chế độ mạng</span>
+          <span class="foot-val ok" id="foot-conn">Offline Sim</span>
         </div>
         <div class="foot-row">
-          <span>Phần cứng</span>
-          <span class="foot-val mono" id="foot-hw">FPGA_SELECTIVE</span>
+          <span>Suy luận</span>
+          <span class="foot-val tech" id="foot-hw">FPGA_SELECTIVE</span>
         </div>
         <div class="foot-row">
-          <span>Định dạng</span>
-          <span class="foot-val mono">triage.gbnf</span>
+          <span>Bộ lọc chuẩn</span>
+          <span class="foot-val">triage.gbnf</span>
         </div>
       </div>
     </aside>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
+    <!-- ==================== MAIN WORKSPACE ==================== -->
     <main class="main">
 
       <!-- TAB 1: TIẾP NHẬN & PHÂN LOẠI -->
-      <section id="tab-intake">
+      <section id="tab-intake" class="tab-view">
         <div class="page-head">
-          <h1 class="page-title">Tiếp nhận &amp; Phân loại</h1>
-          <span class="page-meta" id="intake-status">Sẵn sàng &bull; Offline Sim</span>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Tin báo sự cố từ người dân</h2>
-            <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">Ctrl + Enter để gửi</span>
+          <div>
+            <h1 class="page-title">Tiếp nhận &amp; Phân loại Sự cố</h1>
+            <p class="page-sub">Suy luận Edge-AI 100% ngoại tuyến trên bo mạch AMD Xilinx Kria KV260</p>
           </div>
 
-          <textarea
-            id="citizen-input"
-            class="input-box"
-            placeholder="Nhập tin nhắn tiếng Việt tự do (ngập lụt, đứt dây điện, cây đổ, người mắc kẹt...)..."
-          ></textarea>
-
-          <div id="input-error" class="error-msg hidden"></div>
-
-          <div class="sample-row">
-            <button type="button" class="sample-btn" data-sample="Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã">Mẫu 1: Ngập sâu + cột điện ngã</button>
-            <button type="button" class="sample-btn" data-sample="Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè">Mẫu 2: Rò điện + người mắc kẹt</button>
-            <button type="button" class="sample-btn" data-sample="Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống">Mẫu 3: Ngập nửa bánh + tắc cống</button>
-            <button type="button" class="sample-btn" data-sample="Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường">Mẫu 4: Đọng nước 10cm</button>
-          </div>
-
-          <div class="toolbar">
-            <div class="hw-group" role="group" aria-label="Chế độ phần cứng">
-              <button type="button" id="btn-hw-fpga" class="hw-opt active">FPGA (32&times;32 INT8)</button>
-              <button type="button" id="btn-hw-cpu" class="hw-opt">CPU Only (ARM A53)</button>
+          <div class="head-controls">
+            <div class="status-pill">
+              <span class="status-dot" id="status-dot"></span>
+              <span id="intake-status">Sẵn sàng &bull; Offline Sim</span>
             </div>
 
-            <div class="btn-group">
-              <button type="button" id="btn-clear" class="btn-plain">Xóa</button>
-              <button type="button" id="btn-analyze" class="btn-primary">Phân loại sự cố</button>
+            <div class="hw-switch" role="group" aria-label="Chọn phần cứng suy luận">
+              <button type="button" id="btn-hw-fpga" class="hw-opt active-fpga">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                FPGA (32&times;32 INT8)
+              </button>
+              <button type="button" id="btn-hw-cpu" class="hw-opt">
+                CPU Only (ARM A53)
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Kết quả phân loại chuẩn 3 trường</h2>
-            <span class="mono" style="font-size: 12px; color: var(--text-muted);" id="res-meta">---</span>
+        <!-- 2-COLUMN WORKSPACE -->
+        <div class="work-grid">
+
+          <!-- LEFT: CITIZEN REPORT INPUT -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Tin báo sự cố đầu vào
+              </h2>
+              <span class="panel-meta">Ctrl + Enter</span>
+            </div>
+
+            <textarea
+              id="citizen-input"
+              class="input-box"
+              placeholder="Nhập tin nhắn tiếng Việt tự do của người dân (ngập sâu, cột điện ngã, dây điện rò rỉ, cây đổ, người mắc kẹt...)..."
+            ></textarea>
+
+            <div id="input-error" class="error-msg hidden"></div>
+
+            <div class="sample-label">Kịch bản kiểm thử TP.HCM (bấm để nạp nhanh)</div>
+            <div class="sample-grid">
+              <button type="button" class="sample-btn" data-sample="Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã">
+                <span class="sample-tag crit">MẪU 1 &bull; KHAN_CAP</span>
+                <span class="sample-text">Ngã 3 Hoàng Hữu Nam ngập sâu, nhiều xe chết máy, có 1 cột điện bị ngã</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè">
+                <span class="sample-tag crit">MẪU 2 &bull; KHAN_CAP</span>
+                <span class="sample-text">Ngã tư Nguyễn Văn Tăng có dây điện rò rỉ, 2 người đang bị kẹt trong nhà, 1 người bị cột điện đè</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống">
+                <span class="sample-tag high">MẪU 3 &bull; CAO</span>
+                <span class="sample-text">Đường Võ Văn Ngân nước ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín cống</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường">
+                <span class="sample-tag">MẪU 4 &bull; THUONG</span>
+                <span class="sample-text">Trước hẻm nhà tôi đọng vũng nước khoảng 10cm, xe máy vẫn đi qua bình thường</span>
+              </button>
+            </div>
+
+            <div class="exec-strip">
+              <div class="exec-top">
+                <span id="exec-stage" class="exec-stage">Chờ tin báo • Context &lt;512 tokens (Single-turn)</span>
+                <span id="exec-ms">0 ms</span>
+              </div>
+              <div class="exec-track">
+                <div id="exec-fill" class="exec-fill"></div>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" id="btn-analyze" class="btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                Phân loại &amp; Điều phối
+              </button>
+              <button type="button" id="btn-clear" class="btn-plain">Xóa ô nhập</button>
+            </div>
           </div>
 
-          <table class="result-table">
-            <tbody>
-              <tr>
-                <th>Tin báo gốc</th>
-                <td id="res-message">—</td>
-              </tr>
-              <tr>
-                <th>MUC_DO</th>
-                <td><span id="res-level" class="level-tag THUONG">—</span></td>
-              </tr>
-              <tr>
-                <th>DON_VI</th>
-                <td><div id="res-units" class="unit-list">—</div></td>
-              </tr>
-              <tr>
-                <th>HANH_DONG</th>
-                <td id="res-action" style="font-weight: 600;">—</td>
-              </tr>
-            </tbody>
-          </table>
+          <!-- RIGHT: STRUCTURED RESULT -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 11 12 14 22 4"></polyline>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                Kết quả phân loại chuẩn 3 trường
+              </h2>
+              <span class="panel-meta" id="res-meta">---</span>
+            </div>
 
-          <div class="gbnf-wrap">
-            <code class="gbnf-line" id="res-raw">—</code>
-            <button type="button" id="btn-copy" class="btn-plain" style="padding: 4px 10px; font-size: 12px;">Sao chép</button>
+            <div id="res-priority-box" class="priority-box CAO">
+              <div>
+                <div class="priority-k">Mức độ ưu tiên (MUC_DO)</div>
+                <div class="priority-v" id="res-level">CAO</div>
+              </div>
+              <div class="priority-hint" id="res-priority-hint">Ưu tiên xử lý mức 2</div>
+            </div>
+
+            <table class="result-table">
+              <tbody>
+                <tr>
+                  <th>Tin báo gốc</th>
+                  <td id="res-message">—</td>
+                </tr>
+                <tr>
+                  <th>DON_VI</th>
+                  <td><div id="res-units" class="unit-list">—</div></td>
+                </tr>
+                <tr>
+                  <th>HANH_DONG</th>
+                  <td id="res-action" class="action-text">—</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="gbnf-block">
+              <div class="gbnf-label">Đầu ra chuẩn 1 dòng (triage.gbnf)</div>
+              <div class="gbnf-bar">
+                <code class="gbnf-code" id="res-raw">—</code>
+                <button type="button" id="btn-copy" class="btn-copy">Sao chép</button>
+              </div>
+            </div>
           </div>
 
-          <div class="metrics-bar">
-            <div class="metric-cell">
-              <div class="metric-k">Chế độ</div>
-              <div class="metric-v" id="m-mode">—</div>
+        </div>
+
+        <!-- BOTTOM FULL-WIDTH HARDWARE TELEMETRY STRIP -->
+        <div class="telemetry-strip" aria-label="Thông số phần cứng KV260">
+          <div class="tele-card">
+            <div class="tele-k">Prefill Throughput</div>
+            <div class="tele-v-row">
+              <span class="tele-v tech" id="m-prefill">21.1 t/s</span>
+              <span class="tele-tag" id="m-speedup">2.51&times; CPU</span>
             </div>
-            <div class="metric-cell">
-              <div class="metric-k">Prefill</div>
-              <div class="metric-v" id="m-prefill">—</div>
+            <div class="tele-sub" id="m-mode">FPGA_SELECTIVE</div>
+          </div>
+
+          <div class="tele-card">
+            <div class="tele-k">FPGA MAC Offload</div>
+            <div class="tele-v-row">
+              <span class="tele-v" id="m-offload">90.3%</span>
             </div>
-            <div class="metric-cell">
-              <div class="metric-k">Generation</div>
-              <div class="metric-v" id="m-gen">—</div>
+            <div class="mini-bar">
+              <div id="m-offload-bar" class="mini-bar-fill" style="width: 90.3%;"></div>
             </div>
-            <div class="metric-cell">
-              <div class="metric-k">Offload MACs</div>
-              <div class="metric-v" id="m-offload">—</div>
+          </div>
+
+          <div class="tele-card">
+            <div class="tele-k">Avg Latency / Tile</div>
+            <div class="tele-v-row">
+              <span class="tele-v" id="m-tile">0.395 ms</span>
             </div>
-            <div class="metric-cell">
-              <div class="metric-k">Avg / tile</div>
-              <div class="metric-v" id="m-tile">—</div>
+            <div class="tele-sub" id="m-tile-sub">IP 32&times;32 INT8 GEMM</div>
+          </div>
+
+          <div class="tele-card">
+            <div class="tele-k">Token Generation</div>
+            <div class="tele-v-row">
+              <span class="tele-v" id="m-gen">4.9 t/s</span>
             </div>
-            <div class="metric-cell">
-              <div class="metric-k">DMA Errors</div>
-              <div class="metric-v" id="m-dma">—</div>
+            <div class="tele-sub">ARM Cortex-A53 Decode</div>
+          </div>
+
+          <div class="tele-card">
+            <div class="tele-k">Coherent DMA &amp; Cache</div>
+            <div class="tele-v-row">
+              <span class="tele-v ok" id="m-dma">0 Errors</span>
             </div>
+            <div class="tele-sub" id="m-dma-sub">B-Cache 92.3% Hit</div>
           </div>
         </div>
       </section>
 
       <!-- TAB 2: HÀNG ĐỢI ĐIỀU PHỐI (COMMIT 2) -->
-      <section id="tab-queue" class="hidden">
+      <section id="tab-queue" class="tab-view hidden">
         <div class="page-head">
-          <h1 class="page-title">Hàng đợi điều phối</h1>
-          <span class="page-meta">GĐ 3 &bull; Commit 2</span>
+          <div>
+            <h1 class="page-title">Hàng đợi điều phối</h1>
+            <p class="page-sub">Tự động ưu tiên KHAN_CAP lên đầu, lọc theo đơn vị chức năng và theo dõi tiến độ xử lý</p>
+          </div>
+          <span class="status-pill">GĐ 3 &bull; Commit 2</span>
         </div>
-        <div class="placeholder-box">
-          <h3>Đang chờ triển khai ở Commit 2</h3>
-          <p>Hiện đã lưu <strong id="stub-queue-count">2</strong> sự cố trong bộ nhớ phiên. Commit 2 sẽ bổ sung bảng hàng đợi tự đẩy ca KHAN_CAP lên đầu, bộ lọc theo MUC_DO / DON_VI và đánh dấu đã xử lý.</p>
+
+        <div class="placeholder-card">
+          <h2>Sẵn sàng triển khai ở Commit 2</h2>
+          <p>Hiện hệ thống đang lưu <strong id="stub-queue-count" class="mono">2</strong> sự cố trong phiên. Bước tiếp theo sẽ xây dựng bảng hàng đợi điều phối toàn màn hình với bộ lọc theo <span class="mono">MUC_DO</span> và 5 mã <span class="mono">DON_VI</span>, kèm nút đánh dấu đã xử lý.</p>
         </div>
       </section>
 
       <!-- TAB 3: ĐỐI CHỨNG FPGA VS CPU (COMMIT 3) -->
-      <section id="tab-benchmark" class="hidden">
+      <section id="tab-benchmark" class="tab-view hidden">
         <div class="page-head">
-          <h1 class="page-title">Đối chứng FPGA vs CPU</h1>
-          <span class="page-meta">GĐ 3 &bull; Commit 3</span>
+          <div>
+            <h1 class="page-title">Đối chứng FPGA vs CPU</h1>
+            <p class="page-sub">Đo chênh lệch tốc độ prefill, độ trễ và tỷ lệ offload MACs giữa IP 32&times;32 INT8 và CPU thuần</p>
+          </div>
+          <span class="status-pill">GĐ 3 &bull; Commit 3</span>
         </div>
-        <div class="placeholder-box">
-          <h3>Đang chờ triển khai ở Commit 3</h3>
-          <p>Sẽ bổ sung công cụ chạy đối chứng tuần tự FPGA vs CPU trên cùng một tin báo, biểu đồ thanh so sánh tốc độ prefill (~21,2 t/s vs ~8,4 t/s) và bảng số liệu đo thực tế từ KV260.</p>
+
+        <div class="placeholder-card">
+          <h2>Sẵn sàng triển khai ở Commit 3</h2>
+          <p>Sẽ bổ sung trình chạy đối chứng tuần tự FPGA vs CPU trên cùng một tin báo (~21,1–21,5 t/s so với ~8,4 t/s) cùng bảng phân rã độ trễ DMA và số liệu thực nghiệm trên KV260.</p>
         </div>
       </section>
 
       <!-- TAB 4: KẾT NỐI KV260 (COMMIT 4) -->
-      <section id="tab-settings" class="hidden">
+      <section id="tab-settings" class="tab-view hidden">
         <div class="page-head">
-          <h1 class="page-title">Kết nối KV260</h1>
-          <span class="page-meta">GĐ 3 &bull; Commit 4</span>
+          <div>
+            <h1 class="page-title">Kết nối KV260</h1>
+            <p class="page-sub">Chuyển đổi Simulation / KV260 Live qua mạng LAN Ethernet nội bộ và xuất nhật ký sự cố</p>
+          </div>
+          <span class="status-pill">GĐ 3 &bull; Commit 4</span>
         </div>
-        <div class="placeholder-box">
-          <h3>Đang chờ triển khai ở Commit 4</h3>
-          <p>Sẽ bổ sung cấu hình chuyển đổi Simulation / KV260 Live (http://192.168.137.2:8000), nút kiểm tra kết nối /api/health và xuất nhật ký sự cố ra tệp CSV.</p>
+
+        <div class="placeholder-card">
+          <h2>Sẵn sàng triển khai ở Commit 4</h2>
+          <p>Sẽ bổ sung cấu hình chuyển chế độ <span class="mono">Offline Sim / KV260 Live</span> (<span class="mono">http://192.168.137.2:8000</span>), kiểm tra kết nối <span class="mono">/api/health</span> và nút xuất toàn bộ hàng đợi ra tệp CSV.</p>
         </div>
       </section>
 
@@ -675,6 +1225,12 @@
         THOAT_NUOC: 'Thoát nước',
         CAY_XANH: 'Cây xanh',
         GIAO_THONG: 'Giao thông'
+      };
+
+      const PRIORITY_HINTS = {
+        KHAN_CAP: 'Ưu tiên tuyệt đối (Mức 1)',
+        CAO: 'Ưu tiên xử lý nhanh (Mức 2)',
+        THUONG: 'Ghi nhận & theo dõi (Mức 3)'
       };
 
       const state = {
@@ -744,6 +1300,7 @@
       const navQueueCount = $('nav-queue-count');
       const stubQueueCount = $('stub-queue-count');
       const footHw = $('foot-hw');
+      const statusDot = $('status-dot');
       const intakeStatus = $('intake-status');
 
       const citizenInput = $('citizen-input');
@@ -754,20 +1311,30 @@
       const btnClear = $('btn-clear');
       const btnAnalyze = $('btn-analyze');
 
+      const execStage = $('exec-stage');
+      const execMs = $('exec-ms');
+      const execFill = $('exec-fill');
+
       const resMeta = $('res-meta');
-      const resMessage = $('res-message');
+      const resPriorityBox = $('res-priority-box');
       const resLevel = $('res-level');
+      const resPriorityHint = $('res-priority-hint');
+      const resMessage = $('res-message');
       const resUnits = $('res-units');
       const resAction = $('res-action');
       const resRaw = $('res-raw');
       const btnCopy = $('btn-copy');
 
-      const mMode = $('m-mode');
       const mPrefill = $('m-prefill');
-      const mGen = $('m-gen');
+      const mSpeedup = $('m-speedup');
+      const mMode = $('m-mode');
       const mOffload = $('m-offload');
+      const mOffloadBar = $('m-offload-bar');
       const mTile = $('m-tile');
+      const mTileSub = $('m-tile-sub');
+      const mGen = $('m-gen');
       const mDma = $('m-dma');
+      const mDmaSub = $('m-dma-sub');
 
       function rand(min, max, dec) {
         return Number((Math.random() * (max - min) + min).toFixed(dec));
@@ -837,7 +1404,7 @@
         return { mucDo, donVi, hanhDong, rawGbnf };
       }
 
-      // Hàm gọi xử lý thống nhất (chuẩn bị sẵn nhánh LIVE cho GĐ 4)
+      // Hàm gọi suy luận thống nhất (chuẩn bị sẵn nhánh LIVE cho GĐ 4)
       async function analyzeIncident(message, hwMode) {
         const isFpga = hwMode === 'FPGA';
 
@@ -874,7 +1441,7 @@
           };
         }
 
-        const delayMs = isFpga ? rand(750, 920, 0) : rand(1900, 2250, 0);
+        const delayMs = isFpga ? rand(760, 920, 0) : rand(1950, 2280, 0);
         await new Promise((r) => setTimeout(r, delayMs));
         const cls = classifyVietnameseRules(message);
 
@@ -900,35 +1467,109 @@
         };
       }
 
+      // Thanh tiến trình 1 dòng mô tả luồng thực thi phần cứng
+      function startExecProgress(hwMode) {
+        const isFpga = hwMode === 'FPGA';
+        const stages = isFpga
+          ? [
+              '1/4 Đóng gói Prompt (<512 tokens, single-turn)...',
+              '2/4 Nạp Coherent DMA & B-Cache (400 MiB)...',
+              '3/4 Thực thi IP 32×32 INT8 GEMM (K-Tiling)...',
+              '4/4 Lọc cú pháp chuẩn triage.gbnf...'
+            ]
+          : [
+              '1/4 Đóng gói Prompt (<512 tokens, single-turn)...',
+              '2/4 Khởi tạo ARM Cortex-A53 (4 luồng)...',
+              '3/4 Tính toán ggml_mul_mat thuần CPU...',
+              '4/4 Lọc cú pháp chuẩn triage.gbnf...'
+            ];
+
+        const estMs = isFpga ? 860 : 2100;
+        const t0 = performance.now();
+        execFill.style.width = '8%';
+        execStage.textContent = stages[0];
+        execMs.textContent = '0 ms';
+
+        const timer = setInterval(() => {
+          const elapsed = performance.now() - t0;
+          const pct = Math.min(95, Math.round((elapsed / estMs) * 100));
+          execFill.style.width = pct + '%';
+          execMs.textContent = Math.round(elapsed) + ' ms';
+          const idx = pct < 22 ? 0 : pct < 48 ? 1 : pct < 82 ? 2 : 3;
+          execStage.textContent = stages[idx];
+        }, 45);
+
+        return function finish(finalMs, failed) {
+          clearInterval(timer);
+          if (failed) {
+            execFill.style.width = '0%';
+            execStage.textContent = 'Lỗi kết nối hoặc thực thi';
+            execMs.textContent = '—';
+            return;
+          }
+          execFill.style.width = '100%';
+          execMs.textContent = Math.round(finalMs) + ' ms';
+          execStage.textContent = isFpga
+            ? 'Hoàn tất trên IP 32×32 INT8 GEMM • 0 DMA Errors'
+            : 'Hoàn tất trên ARM Cortex-A53 (CPU_ONLY)';
+        };
+      }
+
+      function renderTelemetry(metrics) {
+        const isFpga = metrics.mode === 'FPGA_SELECTIVE';
+        mMode.textContent = metrics.mode;
+        mPrefill.textContent = `${metrics.prefillTps.toFixed(1)} t/s`;
+        mPrefill.className = isFpga ? 'tele-v tech' : 'tele-v';
+
+        if (isFpga) {
+          const ratio = (metrics.prefillTps / 8.4).toFixed(2);
+          mSpeedup.textContent = `${ratio}× CPU`;
+          mSpeedup.className = 'tele-tag';
+          mOffload.textContent = `${metrics.macOffload.toFixed(1)}%`;
+          mOffloadBar.style.width = `${metrics.macOffload}%`;
+          mTile.textContent = metrics.avgTileMs;
+          mTileSub.textContent = 'IP 32×32 INT8 GEMM';
+          mDma.textContent = `${metrics.dmaErrors} Errors`;
+          mDma.className = 'tele-v ok';
+          mDmaSub.textContent = 'B-Cache 92.3% Hit';
+        } else {
+          mSpeedup.textContent = 'Baseline 1.00×';
+          mSpeedup.className = 'tele-tag muted';
+          mOffload.textContent = '0.0%';
+          mOffloadBar.style.width = '0%';
+          mTile.textContent = 'N/A';
+          mTileSub.textContent = 'Không dùng PL Overlay';
+          mDma.textContent = 'Bypass';
+          mDma.className = 'tele-v';
+          mDmaSub.textContent = '4 luồng ARM Cortex-A53';
+        }
+
+        mGen.textContent = `${metrics.genTps.toFixed(1)} t/s`;
+      }
+
       function renderResult(item) {
         if (!item) return;
         resMeta.textContent = `${item.id} • ${formatTime(item.timestamp)} • ${item.metrics.latencyMs} ms`;
-        resMessage.textContent = item.message;
-
+        resPriorityBox.className = `priority-box ${item.mucDo}`;
         resLevel.textContent = item.mucDo;
-        resLevel.className = `level-tag ${item.mucDo}`;
+        resPriorityHint.textContent = PRIORITY_HINTS[item.mucDo] || '';
+
+        resMessage.textContent = item.message;
 
         resUnits.innerHTML = '';
         item.donVi.forEach((code) => {
-          const span = document.createElement('span');
-          span.className = 'unit-tag';
+          const chip = document.createElement('span');
+          chip.className = 'unit-chip';
           const strong = document.createElement('strong');
-          strong.className = 'mono';
           strong.textContent = code;
-          span.appendChild(strong);
-          span.appendChild(document.createTextNode(` (${UNIT_LABELS[code] || code})`));
-          resUnits.appendChild(span);
+          chip.appendChild(strong);
+          chip.appendChild(document.createTextNode(UNIT_LABELS[code] || code));
+          resUnits.appendChild(chip);
         });
 
         resAction.textContent = item.hanhDong;
         resRaw.textContent = item.rawGbnf;
-
-        mMode.textContent = item.metrics.mode;
-        mPrefill.textContent = `${item.metrics.prefillTps.toFixed(1)} t/s`;
-        mGen.textContent = `${item.metrics.genTps.toFixed(1)} t/s`;
-        mOffload.textContent = `${item.metrics.macOffload.toFixed(1)}%`;
-        mTile.textContent = item.metrics.avgTileMs;
-        mDma.textContent = String(item.metrics.dmaErrors);
+        renderTelemetry(item.metrics);
       }
 
       function updateCounts() {
@@ -948,36 +1589,53 @@
       function setHwMode(mode) {
         if (state.isBusy) return;
         state.hwMode = mode;
-        btnHwFpga.classList.toggle('active', mode === 'FPGA');
-        btnHwCpu.classList.toggle('active', mode === 'CPU');
-        footHw.textContent = mode === 'FPGA' ? 'FPGA_SELECTIVE' : 'CPU_ONLY';
+        const isFpga = mode === 'FPGA';
+        btnHwFpga.className = isFpga ? 'hw-opt active-fpga' : 'hw-opt';
+        btnHwCpu.className = !isFpga ? 'hw-opt active-cpu' : 'hw-opt';
+        footHw.textContent = isFpga ? 'FPGA_SELECTIVE' : 'CPU_ONLY';
+        footHw.className = isFpga ? 'foot-val tech' : 'foot-val';
+
+        // Cập nhật xem trước thông số phần cứng tương ứng chế độ đang chọn
+        renderTelemetry({
+          mode: isFpga ? 'FPGA_SELECTIVE' : 'CPU_ONLY',
+          prefillTps: isFpga ? 21.2 : 8.4,
+          genTps: 4.9,
+          macOffload: isFpga ? 90.8 : 0.0,
+          avgTileMs: isFpga ? '0.395 ms' : 'N/A',
+          dmaErrors: isFpga ? 0 : 'N/A'
+        });
       }
 
       async function handleAnalyze() {
         if (state.isBusy) return;
         const msg = citizenInput.value.trim();
         if (!msg) {
-          showError('Vui lòng nhập nội dung tin báo hoặc chọn một kịch bản mẫu.');
+          showError('Vui lòng nhập nội dung tin báo hoặc bấm chọn một kịch bản mẫu bên dưới.');
           citizenInput.focus();
           return;
         }
         showError('');
         state.isBusy = true;
         btnAnalyze.disabled = true;
-        intakeStatus.textContent = `Đang xử lý (${state.hwMode === 'FPGA' ? 'FPGA_SELECTIVE' : 'CPU_ONLY'})...`;
+        statusDot.classList.add('busy');
+        intakeStatus.textContent = `Đang suy luận (${state.hwMode === 'FPGA' ? 'FPGA' : 'CPU'})...`;
 
+        const finishProgress = startExecProgress(state.hwMode);
         try {
           const item = await analyzeIncident(msg, state.hwMode);
+          finishProgress(item.metrics.latencyMs, false);
           state.incidents.unshift(item);
           renderResult(item);
           updateCounts();
           intakeStatus.textContent = `Hoàn tất (${item.metrics.latencyMs} ms) • ${connLabelText()}`;
         } catch (err) {
+          finishProgress(0, true);
           showError(err.message || 'Không thể xử lý tin báo.');
           intakeStatus.textContent = 'Lỗi xử lý';
         } finally {
           state.isBusy = false;
           btnAnalyze.disabled = false;
+          statusDot.classList.remove('busy');
         }
       }
 
