@@ -3,47 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FPGT KV260 V2.1 — Giải pháp Edge-AI Tăng Tốc Phần Cứng Điều Phối Sự Cố Đô Thị</title>
+  <title>FPGT KV260 V2.1 — Tăng tốc Edge-AI Điều phối Sự cố Đô thị</title>
   <style>
     :root {
-      --bg-canvas: #090E17;
-      --bg-sidebar: #0D1422;
-      --bg-panel: #111A2B;
-      --bg-elevated: #162238;
-      --bg-input: #0A101C;
-      --bg-hover: #1B2A45;
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #F1F5F9;
 
-      --border: #1F2E47;
-      --border-strong: #2E4366;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
 
-      --text-main: #F3F7FC;
-      --text-sec: #C2D0E3;
-      --text-muted: #7F93B0;
+      --ink: #0F172A;
+      --ink-sec: #334155;
+      --ink-muted: #64748B;
 
-      --tech: #38BDF8;
-      --tech-strong: #0EA5E9;
-      --tech-soft: rgba(56, 189, 248, 0.11);
-      --tech-border: rgba(56, 189, 248, 0.36);
+      --accent: #0284C7;
+      --accent-dark: #0369A1;
+      --accent-soft: #F0F9FF;
+      --accent-border: #BAE6FD;
 
-      --ok: #34D399;
-      --ok-soft: rgba(52, 211, 153, 0.12);
-      --ok-border: rgba(52, 211, 153, 0.36);
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --ok-border: #A7F3D0;
 
-      --crit: #F87171;
-      --crit-soft: rgba(248, 113, 113, 0.13);
-      --crit-border: rgba(248, 113, 113, 0.42);
+      --crit: #DC2626;
+      --crit-soft: #FEF2F2;
+      --crit-border: #FECACA;
 
-      --high: #FBBF24;
-      --high-soft: rgba(251, 191, 36, 0.12);
-      --high-border: rgba(251, 191, 36, 0.40);
+      --high: #D97706;
+      --high-soft: #FFFBEB;
+      --high-border: #FDE68A;
 
-      --norm: #94A3B8;
-      --norm-soft: rgba(148, 163, 184, 0.12);
-      --norm-border: rgba(148, 163, 184, 0.35);
-
-      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 8px;
+      --radius: 10px;
       --radius-sm: 6px;
     }
 
@@ -53,32 +46,29 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text-main);
+      background: var(--bg-page);
+      color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; }
     .mono { font-family: var(--font-mono); }
     .hidden { display: none !important; }
 
-    /* ==================== APP SHELL ==================== */
+    /* ==================== LAYOUT ==================== */
     .app-shell {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 248px 1fr;
       min-height: 100vh;
-      width: 100%;
     }
 
-    /* ==================== LEFT SIDEBAR ==================== */
+    /* ==================== SIDEBAR ==================== */
     .sidebar {
-      background: var(--bg-sidebar);
+      background: var(--bg-subtle);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -86,155 +76,104 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      overflow-y: auto;
+      padding: 24px 16px;
     }
 
-    .sidebar-brand {
-      padding: 22px 20px 18px;
+    .brand {
+      padding: 0 8px 20px;
       border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
-    .brand-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--tech-soft);
-      border: 1px solid var(--tech-border);
-      color: var(--tech);
+    .brand-tag {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 99px;
       margin-bottom: 10px;
     }
 
     .brand-title {
-      margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
+      color: var(--ink);
       line-height: 1.3;
     }
 
     .brand-sub {
-      margin: 5px 0 0;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .nav-section-label {
-      padding: 16px 20px 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
     }
 
     .nav-list {
-      padding: 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 12px 13px;
+      padding: 11px 12px;
       border: 1px solid transparent;
-      border-left: 3px solid transparent;
       border-radius: var(--radius-sm);
       background: transparent;
-      color: var(--text-sec);
+      color: var(--ink-sec);
       font-size: 14.5px;
       font-weight: 500;
       text-align: left;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .nav-left svg { flex-shrink: 0; color: var(--text-muted); }
-    .nav-btn:hover { background: var(--bg-elevated); color: var(--text-main); }
-    .nav-btn:hover .nav-left svg { color: var(--text-sec); }
+    .nav-btn svg { color: var(--ink-muted); flex-shrink: 0; }
+    .nav-btn:hover { background: var(--bg-muted); color: var(--ink); }
     .nav-btn.active {
-      background: var(--tech-soft);
-      border-color: var(--tech-border);
-      border-left-color: var(--tech);
-      color: var(--text-main);
+      background: var(--bg-page);
+      border-color: var(--border);
+      color: var(--accent-dark);
       font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .nav-btn.active .nav-left svg { color: var(--tech); }
-
-    .nav-badge {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      color: var(--text-sec);
-      flex-shrink: 0;
-    }
-    .nav-btn.active .nav-badge { border-color: var(--tech-border); color: var(--tech); }
-    .nav-badge.ok { border-color: var(--ok-border); color: var(--ok); background: var(--ok-soft); }
+    .nav-btn.active svg { color: var(--accent); }
 
     .sidebar-foot {
-      padding: 16px 20px;
+      padding: 14px 10px 0;
       border-top: 1px solid var(--border);
-      background: rgba(9, 14, 23, 0.55);
+      font-size: 12.5px;
+      color: var(--ink-muted);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .foot-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
     }
+    .foot-row strong { font-family: var(--font-mono); color: var(--ink-sec); font-weight: 600; }
 
-    .foot-val {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sec);
-    }
-    .foot-val.tech { color: var(--tech); }
-    .foot-val.ok { color: var(--ok); }
-
-    /* ==================== MAIN WORKSPACE ==================== */
+    /* ==================== MAIN ==================== */
     .main {
+      max-width: 1120px;
       width: 100%;
-      padding: 26px 34px 40px;
-      display: flex;
-      flex-direction: column;
+      margin: 0 auto;
+      padding: 36px 40px 56px;
     }
 
     .tab-view {
-      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      flex: 1;
+      gap: 28px;
     }
 
     .page-head {
@@ -243,1777 +182,891 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .page-title {
       margin: 0;
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-main);
+      color: var(--ink);
     }
 
     .page-sub {
-      margin: 4px 0 0;
-      font-size: 14.5px;
-      color: var(--text-muted);
+      margin: 5px 0 0;
+      font-size: 15px;
+      color: var(--ink-muted);
     }
 
-    .head-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .verified-pill {
+    /* ==================== BUTTONS & SWITCH ==================== */
+    .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 7px 13px;
+      padding: 11px 20px;
       border-radius: var(--radius-sm);
-      background: var(--ok-soft);
-      border: 1px solid var(--ok-border);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14.5px;
       font-weight: 600;
-      color: var(--ok);
+      transition: background 0.15s ease;
     }
+    .btn-primary:hover { background: var(--accent-dark); }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      flex-shrink: 0;
-    }
-
-    /* ==================== BUTTONS & SWITCHES ==================== */
-    .btn-primary {
+    .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 11px 18px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--tech);
-      background: var(--tech);
-      color: #06121E;
-      font-size: 14.5px;
-      font-weight: 700;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-    .btn-primary:hover:not(:disabled) { background: #7DD3FC; }
-    .btn-primary:active:not(:disabled) { transform: translateY(1px); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-plain {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text-sec);
-      font-size: 14px;
+      background: var(--bg-page);
+      color: var(--ink-sec);
+      font-size: 14.5px;
       font-weight: 600;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
-    .btn-plain:hover:not(:disabled) { border-color: var(--tech-border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); }
 
     .seg-switch {
       display: inline-flex;
-      padding: 4px;
-      border-radius: var(--radius);
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      gap: 3px;
     }
 
     .seg-opt {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
       padding: 7px 14px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+      border: none;
+      border-radius: 5px;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       font-size: 13.5px;
       font-weight: 600;
       transition: all 0.15s ease;
     }
-    .seg-opt:hover { color: var(--text-main); }
+    .seg-opt:hover { color: var(--ink); }
     .seg-opt.active {
-      background: var(--tech-soft);
-      border-color: var(--tech-border);
-      color: var(--tech);
+      background: var(--bg-page);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* ==================== PANELS & GRIDS ==================== */
-    .panel {
-      background: var(--bg-panel);
+    /* ==================== CARDS & GRIDS ==================== */
+    .card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+
+    .card-subtle {
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
     }
 
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 13px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .panel-title {
-      margin: 0;
-      font-size: 14.5px;
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 16px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-sec);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .panel-title svg { color: var(--tech); }
-
-    .panel-meta {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--ink);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: stretch;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
 
-    .grid-2-asym {
-      display: grid;
-      grid-template-columns: minmax(380px, 1fr) minmax(440px, 1.18fr);
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    /* ==================== TAB 1: HERO & B2B PITCH ==================== */
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(17, 26, 43, 0.98) 0%, rgba(14, 34, 58, 0.94) 100%);
-      border: 1px solid var(--tech-border);
+    /* ==================== TAB 1: HERO & KPI ==================== */
+    .hero {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 30px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 26px;
-      align-items: center;
+      padding: 32px 34px;
     }
 
-    .hero-eyebrow {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--tech);
-      margin-bottom: 10px;
-    }
-
-    .hero-h1 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-
-    .hero-desc {
-      margin: 0 0 20px;
-      font-size: 15.5px;
-      color: var(--text-sec);
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-spec-box {
-      background: rgba(9, 14, 23, 0.72);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-spec-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-    }
-    .hero-spec-row:last-child { padding-bottom: 0; border-bottom: none; }
-    .hero-spec-k { color: var(--text-muted); }
-    .hero-spec-v { font-family: var(--font-mono); font-weight: 700; color: var(--text-main); text-align: right; }
-    .hero-spec-v.tech { color: var(--tech); }
-    .hero-spec-v.ok { color: var(--ok); }
-
-    .kpi-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kpi-k {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .kpi-v-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .kpi-v {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: var(--text-main);
-    }
-    .kpi-v.tech { color: var(--tech); }
-    .kpi-v.ok { color: var(--ok); }
-
-    .kpi-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
+      font-weight: 600;
+      color: var(--ok);
       background: var(--ok-soft);
       border: 1px solid var(--ok-border);
-      color: var(--ok);
-    }
-    .kpi-tag.tech { background: var(--tech-soft); border-color: var(--tech-border); color: var(--tech); }
-    .kpi-tag.muted { background: var(--norm-soft); border-color: var(--norm-border); color: var(--text-sec); }
-
-    .kpi-sub {
-      font-size: 13px;
-      color: var(--text-muted);
+      padding: 4px 11px;
+      border-radius: 99px;
+      margin-bottom: 14px;
     }
 
-    .value-card {
-      background: var(--bg-elevated);
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 780px;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      color: var(--ink-sec);
+      max-width: 740px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .kpi-card {
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
+      border-radius: var(--radius);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
-    .value-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
 
-    .value-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      background: var(--tech-soft);
-      border: 1px solid var(--tech-border);
-      color: var(--tech);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .kpi-value.accent { color: var(--accent-dark); }
+    .kpi-value.ok { color: var(--ok); }
+
+    .kpi-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
     }
 
-    .value-body {
-      margin: 0;
-      font-size: 13.8px;
-      color: var(--text-sec);
-      line-height: 1.55;
+    .pillar {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-page);
     }
+    .pillar h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .pillar p { margin: 0; font-size: 14px; color: var(--ink-sec); }
 
-    /* ==================== ROI CALCULATOR ==================== */
-    .roi-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .slider-group { margin-bottom: 16px; }
-    .slider-group:last-child { margin-bottom: 0; }
-
+    /* ==================== ROI ESTIMATOR ==================== */
+    .slider-row { margin-bottom: 18px; }
+    .slider-row:last-child { margin-bottom: 0; }
     .slider-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
       font-size: 14px;
-      color: var(--text-sec);
+      color: var(--ink-sec);
+      margin-bottom: 8px;
     }
+    .slider-head strong { font-family: var(--font-mono); color: var(--accent-dark); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    .slider-val {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--tech);
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      padding: 2px 9px;
-      border-radius: 4px;
-    }
-
-    input[type="range"] { width: 100%; accent-color: var(--tech); cursor: pointer; }
-
-    .roi-compare {
+    .roi-result {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-
     .roi-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
       padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
     }
-
     .roi-box.fpga {
-      border-color: var(--tech-border);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(10, 16, 28, 0.95) 100%);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
-
-    .roi-box-title {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+    .roi-box-head {
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
     }
-    .roi-box.fpga .roi-box-title { color: var(--tech); }
-
-    .roi-line {
+    .roi-box.fpga .roi-box-head { color: var(--accent-dark); }
+    .roi-metric {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      padding-bottom: 8px;
+      padding: 6px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
-      color: var(--text-sec);
+      color: var(--ink-sec);
     }
-    .roi-line:last-child { border-bottom: none; padding-bottom: 0; }
-    .roi-line strong { font-family: var(--font-mono); font-size: 15.5px; color: var(--text-main); }
-    .roi-box.fpga .roi-line strong { color: var(--ok); }
+    .roi-metric:last-child { border-bottom: none; }
+    .roi-metric strong { font-family: var(--font-mono); color: var(--ink); }
+    .roi-box.fpga .roi-metric strong { color: var(--ok); }
 
-    .roi-highlight {
+    .roi-takeaway {
       margin-top: 14px;
-      padding: 12px 16px;
+      padding: 12px 15px;
       border-radius: var(--radius-sm);
       background: var(--ok-soft);
       border: 1px solid var(--ok-border);
-      color: var(--text-main);
       font-size: 14px;
-      line-height: 1.5;
+      color: var(--ink);
     }
-    .roi-highlight strong { color: var(--ok); font-family: var(--font-mono); }
+    .roi-takeaway strong { color: var(--ok); }
 
-    /* ==================== TAB 2: ARCHITECTURE PIPELINE ==================== */
-    .pipeline-steps {
+    /* ==================== TAB 2: ARCHITECTURE ==================== */
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .pipe-node {
+    .step-btn {
       text-align: left;
       padding: 16px;
       border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--border-strong);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
       transition: all 0.15s ease;
     }
-    .pipe-node:hover { background: var(--bg-hover); border-color: var(--tech-border); }
-    .pipe-node.active {
-      background: var(--tech-soft);
-      border-color: var(--tech-border);
-      border-top-color: var(--tech);
+    .step-btn:hover { border-color: var(--border-strong); background: var(--bg-page); }
+    .step-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
+    .step-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-dark); }
+    .step-name { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .step-short { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
 
-    .pipe-step-num {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--tech);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .pipe-step-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .pipe-step-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .pipe-detail {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+    .step-detail {
       padding: 20px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 22px;
-      align-items: start;
+      gap: 24px;
+      align-items: center;
     }
+    .step-detail h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); }
+    .step-detail p { margin: 0; font-size: 14.5px; color: var(--ink-sec); }
 
-    .pipe-detail h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-main); }
-    .pipe-detail p { margin: 0; font-size: 14.5px; color: var(--text-sec); line-height: 1.6; }
-
-    .pipe-specs { display: flex; flex-direction: column; gap: 8px; }
-    .pipe-spec-item {
+    .spec-list { display: flex; flex-direction: column; gap: 8px; }
+    .spec-item {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
-      background: var(--bg-panel);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       font-size: 13.5px;
     }
-    .pipe-spec-item span { color: var(--text-muted); }
-    .pipe-spec-item strong { font-family: var(--font-mono); color: var(--tech); }
+    .spec-item span { color: var(--ink-muted); }
+    .spec-item strong { font-family: var(--font-mono); color: var(--ink); }
 
-    /* ==================== DATA TABLES ==================== */
-    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .data-table th, .data-table td {
-      padding: 11px 12px;
+    /* ==================== TABLES ==================== */
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th, .table td {
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      vertical-align: middle;
     }
-    .data-table thead th {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .table thead th {
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      background: var(--bg-input);
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
     }
-    .data-table tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
-    .data-table tbody tr:last-child td { border-bottom: none; }
+    .table tbody tr:last-child td { border-bottom: none; }
     .num { text-align: right !important; font-family: var(--font-mono); }
-    .hl-fpga { color: var(--tech); font-weight: 700; }
-    .hl-ok { color: var(--ok); font-weight: 700; }
-    .hl-warn { color: var(--high); font-weight: 700; }
-    .hl-crit { color: var(--crit); font-weight: 700; }
+    .t-accent { color: var(--accent-dark); font-weight: 700; }
+    .t-ok { color: var(--ok); font-weight: 700; }
+    .t-crit { color: var(--crit); font-weight: 700; }
 
-    /* ==================== TAB 3: DEMO & RACE ==================== */
+    /* ==================== TAB 3: DEMO ==================== */
     .input-box {
       width: 100%;
-      min-height: 108px;
-      padding: 14px 16px;
+      min-height: 100px;
+      padding: 13px 15px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 15.5px;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-size: 15px;
       line-height: 1.55;
       resize: vertical;
     }
-    .input-box:focus { outline: none; border-color: var(--tech); box-shadow: 0 0 0 3px var(--tech-soft); }
+    .input-box:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-    .sample-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 12px;
+    .sample-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .sample-btn {
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
       border: 1px solid var(--border);
+      background: var(--bg-subtle);
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      transition: all 0.15s ease;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .sample-btn:hover { border-color: var(--tech-border); background: var(--bg-hover); }
+    .sample-btn:hover { border-color: var(--accent); background: var(--bg-page); }
+    .sample-tag { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+    .sample-tag.KHAN_CAP { color: var(--crit); }
+    .sample-tag.CAO { color: var(--high); }
+    .sample-text { font-size: 13.5px; color: var(--ink-sec); }
 
-    .sample-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .sample-tag.crit { color: var(--crit); }
-    .sample-tag.high { color: var(--high); }
-    .sample-text {
-      font-size: 13px;
-      color: var(--text-sec);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .race-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .race-stack {
+      display: flex;
+      flex-direction: column;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    .race-lane {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+    .race-card {
       padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
     }
-    .race-lane.fpga { border-color: var(--tech-border); }
+    .race-card.fpga { border-color: var(--accent-border); background: var(--accent-soft); }
 
-    .race-head {
+    .race-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
+      margin-bottom: 8px;
     }
-    .race-lane.fpga .race-head { color: var(--tech); }
-    .race-lane.cpu .race-head { color: var(--text-sec); }
+    .race-card.fpga .race-top { color: var(--accent-dark); }
+    .race-card.cpu .race-top { color: var(--ink-sec); }
 
-    .race-track { height: 10px; border-radius: 99px; background: var(--bg-elevated); overflow: hidden; }
-    .race-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.08s linear; }
-    .race-lane.fpga .race-fill { background: var(--tech); }
-    .race-lane.cpu .race-fill { background: var(--norm); }
+    .track { height: 10px; border-radius: 99px; background: #E2E8F0; overflow: hidden; margin-bottom: 8px; }
+    .fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.08s linear; }
+    .race-card.fpga .fill { background: var(--accent); }
+    .race-card.cpu .fill { background: #64748B; }
 
-    .race-stats {
+    .race-meta {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
-    .race-stats strong { color: var(--text-main); }
-    .race-lane.fpga .race-stats strong { color: var(--ok); }
+    .race-meta strong { color: var(--ink); }
 
-    .priority-box {
+    .priority-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--norm);
-      background: var(--norm-soft);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
       margin-bottom: 14px;
     }
-    .priority-box.KHAN_CAP { background: var(--crit-soft); border-color: var(--crit-border); border-left-color: var(--crit); }
-    .priority-box.CAO { background: var(--high-soft); border-color: var(--high-border); border-left-color: var(--high); }
+    .priority-banner.KHAN_CAP { background: var(--crit-soft); border-color: var(--crit-border); }
+    .priority-banner.CAO { background: var(--high-soft); border-color: var(--high-border); }
 
-    .priority-k { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; }
-    .priority-v { font-family: var(--font-mono); font-size: 22px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
-    .priority-box.KHAN_CAP .priority-v { color: var(--crit); }
-    .priority-box.CAO .priority-v { color: var(--high); }
+    .priority-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--ink); }
+    .priority-banner.KHAN_CAP .priority-val { color: var(--crit); }
+    .priority-banner.CAO .priority-val { color: var(--high); }
 
-    .unit-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .unit-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .unit-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 4px 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      font-size: 13.5px;
-      color: var(--text-sec);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 13px;
+      color: var(--ink-sec);
     }
-    .unit-chip strong { font-family: var(--font-mono); font-size: 12.5px; color: var(--tech); }
+    .unit-chip strong { font-family: var(--font-mono); color: var(--accent-dark); margin-right: 5px; }
 
-    .gbnf-bar {
+    .gbnf-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 13px;
       border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      margin-top: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
     }
-    .gbnf-code { font-family: var(--font-mono); font-size: 13px; color: var(--ok); overflow-x: auto; white-space: nowrap; flex: 1; }
+    .gbnf-box code { font-family: var(--font-mono); font-size: 13px; color: var(--ok); overflow-x: auto; white-space: nowrap; }
 
-    .btn-copy {
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text-sec);
-      font-size: 12.5px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .btn-copy:hover { border-color: var(--tech); color: var(--tech); }
-
-    /* ==================== TAB 4: CHARTS ==================== */
-    .bar-chart { display: flex; flex-direction: column; gap: 16px; }
-    .bar-metric { display: flex; flex-direction: column; gap: 7px; }
-    .bar-metric-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; color: var(--text-main); }
-    .bar-gain { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--ok); }
-    .bar-row { display: grid; grid-template-columns: 112px 1fr 92px; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 12.5px; }
-    .bar-label { color: var(--text-muted); }
-    .bar-track { height: 14px; border-radius: 4px; background: var(--bg-input); border: 1px solid var(--border); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
-    .bar-fill.fpga { background: linear-gradient(90deg, #0EA5E9, #38BDF8); }
-    .bar-fill.cpu { background: #475569; }
-    .bar-fill.ok { background: linear-gradient(90deg, #10B981, #34D399); }
-    .bar-val { text-align: right; font-weight: 700; color: var(--text-sec); }
-    .bar-val.tech { color: var(--tech); }
-    .svg-wrap { width: 100%; overflow-x: auto; }
-
-    /* ==================== TAB 5: CONFUSION MATRIX & EXPLORER ==================== */
-    .cm-table { width: 100%; border-collapse: separate; border-spacing: 6px; text-align: center; font-family: var(--font-mono); }
-    .cm-table th { font-size: 11.5px; color: var(--text-muted); padding: 6px 8px; font-weight: 700; }
-    .cm-cell { padding: 14px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-input); font-size: 16px; font-weight: 800; color: var(--text-muted); }
-    .cm-cell.diag { background: rgba(52, 211, 153, 0.16); border-color: var(--ok-border); color: var(--ok); }
-    .cm-cell.err-nz { background: rgba(251, 191, 36, 0.12); border-color: var(--high-border); color: var(--high); }
-    .cm-cell.err-fn { background: rgba(248, 113, 113, 0.14); border-color: var(--crit-border); color: var(--crit); }
-
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .filter-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 9px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      color: var(--text-main);
+    /* ==================== TAB 4: BARS & CONFUSION MATRIX ==================== */
+    .bar-group { display: flex; flex-direction: column; gap: 18px; }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
       font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
     }
-    .filter-input:focus { outline: none; border-color: var(--tech); }
+    .bar-gain { font-family: var(--font-mono); font-size: 13px; color: var(--ok); font-weight: 700; }
+    .bar-line {
+      display: grid;
+      grid-template-columns: 105px 1fr 88px;
+      gap: 12px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+    .bar-track { height: 12px; border-radius: 99px; background: var(--bg-muted); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+    .bar-fill.fpga { background: var(--accent); }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.cpu { background: #94A3B8; }
 
-    .badge {
+    .cm-table { width: 100%; border-collapse: separate; border-spacing: 6px; text-align: center; font-family: var(--font-mono); }
+    .cm-table th { font-size: 11.5px; color: var(--ink-muted); padding: 6px; }
+    .cm-cell {
+      padding: 14px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .cm-cell.diag { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .cm-cell.err { background: var(--high-soft); border-color: var(--high-border); color: var(--high); }
+    .cm-cell.fn { background: var(--crit-soft); border-color: var(--crit-border); color: var(--crit); }
+
+    .tag {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 4px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 700;
-      border: 1px solid var(--norm-border);
-      background: var(--norm-soft);
-      color: var(--text-sec);
+      background: var(--bg-muted);
+      color: var(--ink-sec);
     }
-    .badge.KHAN_CAP { border-color: var(--crit-border); background: var(--crit-soft); color: var(--crit); }
-    .badge.CAO { border-color: var(--high-border); background: var(--high-soft); color: var(--high); }
-    .badge.ok { border-color: var(--ok-border); background: var(--ok-soft); color: var(--ok); }
-    .badge.tech { border-color: var(--tech-border); background: var(--tech-soft); color: var(--tech); }
-
-    .table-scroll {
-      overflow-x: auto;
-      max-height: 430px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
+    .tag.KHAN_CAP { background: var(--crit-soft); color: var(--crit); }
+    .tag.CAO { background: var(--high-soft); color: var(--high); }
+    .tag.ok { background: var(--ok-soft); color: var(--ok); }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 1220px) {
-      .hero-banner, .roi-grid, .grid-2, .grid-2-asym, .pipe-detail { grid-template-columns: 1fr; }
-      .grid-4, .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 1100px) {
+      .grid-4, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .step-detail { grid-template-columns: 1fr; }
+      .main { padding: 26px 24px; }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 820px) {
       .app-shell { grid-template-columns: 1fr; }
-      .sidebar {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-section-label, .sidebar-foot { display: none; }
-      .nav-list { flex-direction: row; flex-wrap: wrap; padding: 10px; }
-      .nav-btn { width: auto; flex: 1 1 160px; border-left-width: 1px; }
-      .main { padding: 18px; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .sidebar-foot { display: none; }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 140px; }
     }
 
-    @media (max-width: 640px) {
-      .grid-4, .pipeline-steps, .sample-grid, .race-box, .roi-compare { grid-template-columns: 1fr; }
-      .bar-row { grid-template-columns: 88px 1fr 78px; }
-      .hero-h1 { font-size: 22px; }
+    @media (max-width: 560px) {
+      .grid-4, .steps-grid, .roi-result { grid-template-columns: 1fr; }
+      .hero { padding: 22px 20px; }
+      .hero h1 { font-size: 23px; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <!-- ==================== SIDEBAR ==================== -->
     <aside class="sidebar">
       <div>
-        <div class="sidebar-brand">
-          <div class="brand-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-              <rect x="9" y="9" width="6" height="6"></rect>
-              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-            </svg>
-            <span>FPGT &bull; GEMM_V2_1</span>
-          </div>
-          <div class="brand-title">Edge-AI Điều Phối Sự Cố Đô Thị</div>
-          <div class="brand-sub">Kria KV260 &bull; Qwen2.5-0.5B &bull; Offline</div>
+        <div class="brand">
+          <div class="brand-tag">FPGT &bull; GEMM_V2_1</div>
+          <div class="brand-title">Edge-AI Điều phối Sự cố</div>
+          <div class="brand-sub">AMD Kria KV260 &bull; Qwen2.5-0.5B</div>
         </div>
 
-        <div class="nav-section-label">Hồ sơ sản phẩm</div>
-        <nav class="nav-list" aria-label="Điều hướng sản phẩm">
+        <nav class="nav-list" aria-label="Điều hướng">
           <button type="button" class="nav-btn active" data-tab="overview">
-            <span class="nav-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-              </svg>
-              <span>Tổng quan &amp; ROI B2B</span>
-            </span>
-            <span class="nav-badge ok">V2.1</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Tổng quan</span>
           </button>
 
           <button type="button" class="nav-btn" data-tab="architecture">
-            <span class="nav-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
-              <span>Kiến trúc &amp; Hoạt động</span>
-            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Cách hoạt động</span>
           </button>
 
           <button type="button" class="nav-btn" data-tab="demo">
-            <span class="nav-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>Trải nghiệm &amp; Đua tốc độ</span>
-            </span>
-            <span class="nav-badge">Live Sim</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Trải nghiệm tốc độ</span>
           </button>
 
           <button type="button" class="nav-btn" data-tab="benchmark">
-            <span class="nav-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-              <span>Hiệu năng &amp; Năng lượng</span>
-            </span>
-            <span class="nav-badge">4.82&times;</span>
-          </button>
-
-          <button type="button" class="nav-btn" data-tab="verification">
-            <span class="nav-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>Độ chính xác &amp; Kiểm chứng</span>
-            </span>
-            <span class="nav-badge">96.0%</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Hiệu năng &amp; Kiểm chứng</span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-foot">
-        <div class="foot-row">
-          <span>Nền tảng đo</span>
-          <span class="foot-val">Kria KV260</span>
-        </div>
-        <div class="foot-row">
-          <span>IP Phần cứng</span>
-          <span class="foot-val tech">GEMM_V2_1</span>
-        </div>
-        <div class="foot-row">
-          <span>Cảm biến điện</span>
-          <span class="foot-val">INA260 (50 ms)</span>
-        </div>
-        <div class="foot-row">
-          <span>Kiểm chứng</span>
-          <span class="foot-val ok">600 FPGA / 100 CPU</span>
-        </div>
+        <div class="foot-row"><span>Phần cứng</span><strong>Kria KV260</strong></div>
+        <div class="foot-row"><span>Lõi tăng tốc</span><strong>GEMM_V2_1</strong></div>
+        <div class="foot-row"><span>Đo điện thực</span><strong>INA260</strong></div>
+        <div class="foot-row"><span>Kiểm thử</span><strong>600 FPGA / 100 CPU</strong></div>
       </div>
     </aside>
 
-    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <!-- ==================== MAIN ==================== -->
     <main class="main">
 
-      <!-- =================================================================== -->
-      <!-- TAB 1: TỔNG QUAN SẢN PHẨM & GIÁ TRỊ B2B                             -->
-      <!-- =================================================================== -->
+      <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
       <section id="tab-overview" class="tab-view">
-        <div class="page-head">
-          <div>
-            <h1 class="page-title">Giải pháp Edge-AI Điều Phối Sự Cố Đô Thị — IP FPGT V2.1</h1>
-            <p class="page-sub">Hồ sơ công nghệ &amp; bằng chứng đo đạc thực tế trên phần cứng AMD Xilinx Kria KV260 dành cho đối tác doanh nghiệp &amp; đô thị thông minh</p>
-          </div>
-          <div class="verified-pill">
-            <span class="status-dot"></span>
-            <span>Dữ liệu đo thật INA260 &bull; 600 mẫu kiểm chứng</span>
-          </div>
-        </div>
-
-        <div class="hero-banner">
-          <div>
-            <div class="hero-eyebrow">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>IP Tăng Tốc Phần Cứng LLM Tại Biên &bull; Không Cần Cloud</span>
-            </div>
-            <h2 class="hero-h1">Nhanh gấp 4,82&times; CPU, tiết kiệm 73,7% điện năng, vận hành 100% ngoại tuyến ngay trong tâm bão</h2>
-            <p class="hero-desc">
-              Kết hợp lõi tăng tốc phần cứng <strong>IP FPGA <code>GEMM_V2_1</code></strong> với mô hình ngôn ngữ nhỏ <strong>Qwen2.5-0.5B</strong> và kiến trúc lai <strong>Hybrid Neuro-Symbolic + GBNF</strong>, thiết bị tự động đọc hiểu tin báo tiếng Việt tự do của người dân và xuất chuẩn điều phối trong <strong>15,98 giây</strong> chỉ với <strong>4,45 W</strong> công suất — bảo toàn <strong>100% độ tương đồng đầu ra</strong> so với CPU.
-            </p>
-            <div class="hero-actions">
-              <button type="button" class="btn-primary" data-jump="benchmark">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="18" y1="20" x2="18" y2="10"></line>
-                  <line x1="12" y1="20" x2="12" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="14"></line>
-                </svg>
-                Xem bằng chứng hiệu năng
-              </button>
-              <button type="button" class="btn-plain" data-jump="demo">
-                Trải nghiệm đua tốc độ FPGA vs CPU
-              </button>
-              <button type="button" class="btn-plain" data-jump="architecture">
-                Khám phá kiến trúc 4 tầng
-              </button>
-            </div>
-          </div>
-
-          <div class="hero-spec-box">
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Phần cứng triển khai</span>
-              <span class="hero-spec-v">AMD Xilinx Kria KV260</span>
-            </div>
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Lõi tăng tốc (PL Overlay)</span>
-              <span class="hero-spec-v tech">IP GEMM_V2_1 (768 MiB Cache)</span>
-            </div>
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Mô hình &amp; Ràng buộc</span>
-              <span class="hero-spec-v">Qwen2.5-0.5B Q4_K_M + GBNF</span>
-            </div>
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Năng lực tiếp nhận</span>
-              <span class="hero-spec-v ok">225,3 tin/giờ (vs 57,2 CPU)</span>
-            </div>
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Đáp ứng phản hồi &lt; 20 s</span>
-              <span class="hero-spec-v ok">99,17% (vs 0,00% CPU)</span>
-            </div>
-            <div class="hero-spec-row">
-              <span class="hero-spec-k">Độ khớp FPGA vs CPU (1:1)</span>
-              <span class="hero-spec-v ok">100,00% (APPROX_INT8 = 0)</span>
-            </div>
+        <div class="hero">
+          <div class="hero-pill">Đo thực tế trên Kria KV260 &bull; Cảm biến công suất INA260</div>
+          <h1>Tăng tốc AI tại biên nhanh gấp 4,82&times;, tiết kiệm 73,7% điện năng cho điều phối sự cố đô thị</h1>
+          <p>
+            Lõi phần cứng <strong>IP FPGA GEMM_V2_1</strong> chạy mô hình <strong>Qwen2.5-0.5B</strong> hoàn toàn ngoại tuyến, tự động phân loại tin báo mưa bão tiếng Việt trong <strong>15,98 giây</strong> ở mức công suất chỉ <strong>4,45 W</strong> — giữ nguyên <strong>100% độ khớp đầu ra</strong> so với CPU.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-jump="benchmark">Xem số liệu đối chứng</button>
+            <button type="button" class="btn-outline" data-jump="demo">Chạy thử đua tốc độ</button>
           </div>
         </div>
 
-        <!-- 4 HERO KPI CARDS -->
         <div class="grid-4">
           <div class="kpi-card">
-            <div class="kpi-k">Tốc độ Prefill (GEMM)</div>
-            <div class="kpi-v-row">
-              <span class="kpi-v tech">41.73 t/s</span>
-              <span class="kpi-tag">4.82&times; CPU</span>
-            </div>
-            <div class="kpi-sub">Đỉnh 46,8 t/s &bull; CPU chỉ đạt 8,65 t/s (4,97&times; trên 100 mẫu chung)</div>
+            <span class="kpi-label">Tốc độ Prefill (GEMM)</span>
+            <span class="kpi-value accent">4.82&times;</span>
+            <span class="kpi-note">41,73 vs 8,65 t/s (CPU)</span>
           </div>
-
           <div class="kpi-card">
-            <div class="kpi-k">Độ trễ TB / Tin báo</div>
-            <div class="kpi-v-row">
-              <span class="kpi-v">15.98 s</span>
-              <span class="kpi-tag">3.94&times; Nhanh hơn</span>
-            </div>
-            <div class="kpi-sub">P95 = 18,38 s &bull; Giảm 46,97 s so với CPU (62,96 s/tin)</div>
+            <span class="kpi-label">Độ trễ trung bình / tin</span>
+            <span class="kpi-value">15.98 s</span>
+            <span class="kpi-note">Nhanh hơn 3,94&times; (CPU 62,96 s)</span>
           </div>
-
           <div class="kpi-card">
-            <div class="kpi-k">Tiết kiệm Năng lượng</div>
-            <div class="kpi-v-row">
-              <span class="kpi-v ok">-73.67%</span>
-              <span class="kpi-tag">Giảm 3.80&times;</span>
-            </div>
-            <div class="kpi-sub">71,06 J so với 269,88 J/tin &bull; Hiệu suất 9,38 t/s/W (gấp 4,65&times;)</div>
+            <span class="kpi-label">Tiết kiệm điện năng</span>
+            <span class="kpi-value ok">-73.7%</span>
+            <span class="kpi-note">71,06 J vs 269,88 J / báo cáo</span>
           </div>
-
           <div class="kpi-card">
-            <div class="kpi-k">Độ chính xác &amp; Tin cậy</div>
-            <div class="kpi-v-row">
-              <span class="kpi-v">96.00%</span>
-              <span class="kpi-tag tech">0% Suy hao</span>
-            </div>
-            <div class="kpi-sub">KHAN_CAP Recall 98,33% &bull; 100% GBNF &bull; 0 lỗi trên 600 mẫu</div>
+            <span class="kpi-label">Độ chính xác phân loại</span>
+            <span class="kpi-value">96.0%</span>
+            <span class="kpi-note">Khớp CPU 100% &bull; 100% GBNF</span>
           </div>
         </div>
 
-        <!-- B2B VALUE PROPOSITION -->
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              Vì sao Doanh nghiệp &amp; Trung tâm Điều hành (EOC) chọn IP FPGT?
-            </h2>
-            <span class="panel-meta">4 lợi thế thương mại cốt lõi</span>
+        <div class="grid-3">
+          <div class="pillar">
+            <h3>100% Ngoại tuyến khi thiên tai</h3>
+            <p>Không phụ thuộc Internet hay máy chủ Cloud. Vận hành liên tục ngay tại trạm trực ban khi mưa bão làm đứt cáp hoặc nghẽn sóng 4G.</p>
           </div>
-
-          <div class="grid-4">
-            <div class="value-card">
-              <div class="value-head">
-                <span class="value-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                    <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
-                    <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
-                    <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
-                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                  </svg>
-                </span>
-                <span>100% Ngoại tuyến khi thiên tai</span>
-              </div>
-              <p class="value-body">Không phụ thuộc cáp quang hay 4G/Cloud vốn dễ tê liệt khi mưa bão. Vận hành liên tục 24/7 ngay tại trạm trực ban phường/quận, nhà máy hoặc khu công nghiệp.</p>
-            </div>
-
-            <div class="value-card">
-              <div class="value-head">
-                <span class="value-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="1" y="6" width="18" height="12" rx="2"></rect>
-                    <line x1="23" y1="13" x2="23" y2="11"></line>
-                  </svg>
-                </span>
-                <span>Siêu tiết kiệm điện (4,45 W)</span>
-              </div>
-              <p class="value-body">1.000 tin báo bão chỉ tiêu tốn <strong>19,74 Wh</strong> (so với 74,97 Wh trên CPU), giúp thiết bị trụ lâu gấp <strong>3,80&times;</strong> trên bộ lưu điện UPS hoặc nguồn pin mặt trời tại biên.</p>
-            </div>
-
-            <div class="value-card">
-              <div class="value-head">
-                <span class="value-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
-                </span>
-                <span>Bảo mật nội bộ &amp; 0đ phí Token</span>
-              </div>
-              <p class="value-body">Thông tin địa chỉ hộ dân, người già/trẻ nhỏ mắc kẹt không bao giờ rời khỏi mạng nội bộ. Đầu tư thiết bị một lần, không phát sinh chi phí thuê API Cloud hàng tháng.</p>
-            </div>
-
-            <div class="value-card">
-              <div class="value-head">
-                <span class="value-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </span>
-                <span>Tích hợp Plug-and-Play (GBNF)</span>
-              </div>
-              <p class="value-body">Khóa cứng đầu ra 1 dòng chuẩn hóa <code>MUC_DO | DON_VI</code> đạt <strong>100% tuân thủ cú pháp</strong>, nạp thẳng vào phần mềm GIS, SCADA, tổng đài 1022 hoặc hệ thống đẩy SMS tự động.</p>
-            </div>
+          <div class="pillar">
+            <h3>Chạy bằng UPS &bull; 0đ phí API</h3>
+            <p>Công suất chỉ 4,45 W (19,74 Wh cho 1.000 tin báo), giảm 3,80&times; tải pin dự phòng và không phát sinh chi phí thuê token hàng tháng.</p>
+          </div>
+          <div class="pillar">
+            <h3>Tích hợp ngay vào SCADA / GIS</h3>
+            <p>Khóa cứng đầu ra 1 dòng chuẩn <code>MUC_DO | DON_VI</code> bằng ngữ pháp GBNF (0 lỗi cú pháp trên 600 mẫu) để hệ thống điều phối đọc trực tiếp.</p>
           </div>
         </div>
 
-        <!-- INTERACTIVE B2B ROI & CAPACITY CALCULATOR -->
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                <line x1="8" y1="6" x2="16" y2="6"></line>
-                <line x1="8" y1="14" x2="16" y2="14"></line>
-                <line x1="8" y1="18" x2="12" y2="18"></line>
-              </svg>
-              Công cụ Ước tính Quy mô Phần cứng &amp; Năng lượng Triển khai (Dành cho Doanh nghiệp)
-            </h2>
-            <span class="panel-meta">Tính toán trực tiếp từ số đo thực tế KV260</span>
-          </div>
-
-          <div class="roi-grid">
+        <div class="card-subtle">
+          <h2 class="section-title">Ước tính quy mô triển khai doanh nghiệp (FPGA vs CPU)</h2>
+          <div class="grid-2">
             <div>
-              <div class="slider-group">
+              <div class="slider-row">
                 <div class="slider-head">
-                  <span>Lưu lượng tin báo giờ cao điểm mưa bão (mỗi trạm)</span>
-                  <span class="slider-val" id="roi-vol-val">200 tin / giờ</span>
+                  <span>Lưu lượng tin báo giờ cao điểm / trạm</span>
+                  <strong id="roi-vol-val">200 tin / giờ</strong>
                 </div>
-                <input type="range" id="roi-vol" min="50" max="600" step="25" value="200" />
+                <input type="range" id="roi-vol" min="50" max="500" step="25" value="200" />
               </div>
 
-              <div class="slider-group">
+              <div class="slider-row">
                 <div class="slider-head">
-                  <span>Số lượng trạm trực ban / điểm triển khai</span>
-                  <span class="slider-val" id="roi-sites-val">10 trạm</span>
+                  <span>Số trạm trực ban triển khai</span>
+                  <strong id="roi-sites-val">10 trạm</strong>
                 </div>
                 <input type="range" id="roi-sites" min="1" max="24" step="1" value="10" />
               </div>
-
-              <div class="slider-group">
-                <div class="slider-head">
-                  <span>Dung lượng pin / UPS dự phòng tại mỗi trạm</span>
-                  <span class="slider-val" id="roi-ups-val">100 Wh</span>
-                </div>
-                <input type="range" id="roi-ups" min="50" max="500" step="25" value="100" />
-              </div>
             </div>
 
             <div>
-              <div class="roi-compare">
+              <div class="roi-result">
                 <div class="roi-box">
-                  <div class="roi-box-title">Giải pháp CPU ARM thuần (Baseline)</div>
-                  <div class="roi-line"><span>Số bo KV260 cần mua</span><strong id="roi-cpu-boards">40 bo</strong></div>
-                  <div class="roi-line"><span>Năng lượng / 1 giờ cao điểm</span><strong id="roi-cpu-wh">149.9 Wh</strong></div>
-                  <div class="roi-line"><span>Số tin xử lý trọn 1 cục UPS</span><strong id="roi-cpu-cap">1.334 tin</strong></div>
-                  <div class="roi-line"><span>Đạt ngưỡng phản hồi &lt; 20 s</span><strong style="color: var(--crit);">0.0%</strong></div>
+                  <div class="roi-box-head">CPU ARM thuần</div>
+                  <div class="roi-metric"><span>Số bo KV260</span><strong id="roi-cpu-boards">40 bo</strong></div>
+                  <div class="roi-metric"><span>Điện / giờ cao điểm</span><strong id="roi-cpu-wh">149.9 Wh</strong></div>
                 </div>
-
                 <div class="roi-box fpga">
-                  <div class="roi-box-title">Giải pháp IP FPGA GEMM_V2_1 (Đề xuất)</div>
-                  <div class="roi-line"><span>Số bo KV260 cần mua</span><strong id="roi-fpga-boards">10 bo</strong></div>
-                  <div class="roi-line"><span>Năng lượng / 1 giờ cao điểm</span><strong id="roi-fpga-wh">39.5 Wh</strong></div>
-                  <div class="roi-line"><span>Số tin xử lý trọn 1 cục UPS</span><strong id="roi-fpga-cap">5.066 tin</strong></div>
-                  <div class="roi-line"><span>Đạt ngưỡng phản hồi &lt; 20 s</span><strong>99.17%</strong></div>
+                  <div class="roi-box-head">IP FPGA GEMM_V2_1</div>
+                  <div class="roi-metric"><span>Số bo KV260</span><strong id="roi-fpga-boards">10 bo</strong></div>
+                  <div class="roi-metric"><span>Điện / giờ cao điểm</span><strong id="roi-fpga-wh">39.5 Wh</strong></div>
                 </div>
               </div>
-
-              <div class="roi-highlight" id="roi-summary"></div>
+              <div class="roi-takeaway" id="roi-summary"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 2: KIẾN TRÚC & CƠ CHẾ HOẠT ĐỘNG                                 -->
-      <!-- =================================================================== -->
+      <!-- ==================== TAB 2: CÁCH HOẠT ĐỘNG ==================== -->
       <section id="tab-architecture" class="tab-view hidden">
         <div class="page-head">
           <div>
-            <h1 class="page-title">Kiến trúc Đồng thiết kế Phần cứng – Phần mềm (Co-Design)</h1>
-            <p class="page-sub">Bấm vào từng tầng trong luồng xử lý để xem chi tiết cơ chế giúp mô hình 0.5B đạt 96,00% độ chính xác và 41,73 t/s trên FPGA</p>
+            <h1 class="page-title">Kiến trúc &amp; Cơ chế Hoạt động</h1>
+            <p class="page-sub">Đồng thiết kế phần cứng – phần mềm giúp mô hình 0.5B đạt độ chính xác 96,0% và tăng tốc Prefill 4,82&times;</p>
           </div>
-          <span class="verified-pill"><span class="status-dot"></span><span>Hardware/Software Co-Design V2.1</span></span>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-              Luồng xử lý 4 tầng từ Tin báo người dân đến Lệnh điều phối
-            </h2>
-            <span class="panel-meta">Chọn một tầng để xem thông số chi tiết</span>
-          </div>
-
-          <div class="pipeline-steps" id="pipe-steps">
-            <button type="button" class="pipe-node active" data-stage="0">
-              <span class="pipe-step-num">Tầng 1 &bull; ARM Python</span>
-              <span class="pipe-step-title">Hybrid Neuro-Symbolic (RAG + Pre-Tagger)</span>
-              <span class="pipe-step-meta">&lt; 0,2 ms &bull; 12 hồ sơ SOP</span>
+        <div class="card">
+          <h2 class="section-title">Luồng xử lý 4 bước (bấm vào từng bước để xem chi tiết)</h2>
+          <div class="steps-grid" id="pipe-steps">
+            <button type="button" class="step-btn active" data-stage="0">
+              <span class="step-num">BƯỚC 1 &bull; ARM</span>
+              <span class="step-name">Lọc SOP bằng RAG</span>
+              <span class="step-short">&lt; 0,2 ms &bull; 12 hồ sơ</span>
             </button>
-
-            <button type="button" class="pipe-node" data-stage="1">
-              <span class="pipe-step-num">Tầng 2 &bull; Runtime</span>
-              <span class="pipe-step-title">PTY Cô lập &amp; Đóng gói pp512</span>
-              <span class="pipe-step-meta">-b 1024 &bull; Auto-Recycle</span>
+            <button type="button" class="step-btn" data-stage="1">
+              <span class="step-num">BƯỚC 2 &bull; RUNTIME</span>
+              <span class="step-name">Đóng gói lô pp512</span>
+              <span class="step-short">PTY cô lập &bull; Cache 768 MiB</span>
             </button>
-
-            <button type="button" class="pipe-node" data-stage="2">
-              <span class="pipe-step-num">Tầng 3 &bull; PL Hardware</span>
-              <span class="pipe-step-title">IP FPGA GEMM_V2_1 &amp; Coherent DMA</span>
-              <span class="pipe-step-meta">41,73 t/s &bull; Cache 768 MiB</span>
+            <button type="button" class="step-btn" data-stage="2">
+              <span class="step-num">BƯỚC 3 &bull; FPGA PL</span>
+              <span class="step-name">Tăng tốc GEMM_V2_1</span>
+              <span class="step-short">41,73 t/s &bull; APPROX = 0</span>
             </button>
-
-            <button type="button" class="pipe-node" data-stage="3">
-              <span class="pipe-step-num">Tầng 4 &bull; Output Guard</span>
-              <span class="pipe-step-title">Ràng buộc cú pháp GBNF &amp; INA260</span>
-              <span class="pipe-step-meta">100% Compliance &bull; --temp 0</span>
+            <button type="button" class="step-btn" data-stage="3">
+              <span class="step-num">BƯỚC 4 &bull; OUTPUT</span>
+              <span class="step-name">Khóa chuẩn GBNF</span>
+              <span class="step-short">100% đúng cú pháp</span>
             </button>
           </div>
-
-          <div class="pipe-detail" id="pipe-detail"></div>
+          <div class="step-detail" id="pipe-detail"></div>
         </div>
 
         <div class="grid-2">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                  <rect x="9" y="9" width="6" height="6"></rect>
-                </svg>
-                Phân hoạch tính toán thông minh: Prefill (FPGA) vs Decode (ARM)
-              </h2>
-              <span class="panel-meta">Compute-Bound vs Memory-Bound</span>
-            </div>
-
-            <table class="data-table">
+          <div class="card">
+            <h2 class="section-title">Phân chia tải Prefill (FPGA) &amp; Decode (ARM)</h2>
+            <table class="table">
               <thead>
                 <tr>
-                  <th>Pha suy luận</th>
-                  <th>Bản chất phép toán</th>
-                  <th>Đơn vị thực thi</th>
-                  <th class="num">Hiệu năng</th>
+                  <th>Pha</th>
+                  <th>Thực thi</th>
+                  <th class="num">Tốc độ</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Prefill (~500 token)</strong></td>
-                  <td>Nhân ma trận–ma trận (<strong>GEMM</strong>, nghẽn tính toán)</td>
-                  <td class="hl-fpga">IP FPGA GEMM_V2_1</td>
-                  <td class="num hl-fpga">41.73 t/s (4.82&times;)</td>
+                  <td><strong>Prefill</strong> (~500 token, GEMM)</td>
+                  <td class="t-accent">IP FPGA GEMM_V2_1</td>
+                  <td class="num t-accent">41.73 t/s</td>
                 </tr>
                 <tr>
-                  <td><strong>Decode (15–20 token)</strong></td>
-                  <td>Nhân ma trận–vector (<strong>GEMV</strong>, nghẽn băng thông DDR)</td>
-                  <td>4 nhân ARM Cortex-A53</td>
+                  <td><strong>Decode</strong> (~18 token, GEMV)</td>
+                  <td>CPU ARM Cortex-A53</td>
                   <td class="num">5.49 t/s</td>
                 </tr>
               </tbody>
             </table>
-
-            <p style="margin: 14px 0 0; font-size: 13.8px; color: var(--text-sec); line-height: 1.6;">
-              Vì bài toán điều phối sự cố có <strong>đầu vào dài</strong> (~500 token ngữ cảnh SOP + tin báo) nhưng <strong>đầu ra rất ngắn</strong> (1 dòng chuẩn GBNF dưới 20 token), pha Prefill chiếm tới ~95% khối lượng tính toán trên CPU. Việc tập trung tăng tốc pha Prefill bằng IP FPGA giúp cắt giảm gần 4 lần độ trễ tổng mà không lãng phí tài nguyên phần cứng cho pha Decode.
+            <p style="margin:14px 0 0; font-size:13.8px; color:var(--ink-muted);">
+              Pha Prefill chiếm ~95% khối lượng tính toán vì đầu vào dài còn đầu ra chỉ là 1 dòng ngắn. Đẩy trọn pha này xuống FPGA giúp rút ngắn tổng thời gian gần 4 lần.
             </p>
           </div>
 
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                  <polyline points="17 6 23 6 23 12"></polyline>
-                </svg>
-                Tiến trình tối ưu Độ chính xác &amp; Tốc độ (Ablation Study)
-              </h2>
-              <span class="panel-meta">Từ Baseline đến Bản V2.1</span>
-            </div>
-
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Phiên bản kiến trúc</th>
-                  <th class="num">Prefill</th>
-                  <th class="num">Độ trễ TB</th>
-                  <th class="num">Accuracy</th>
-                </tr>
-              </thead>
+          <div class="card">
+            <h2 class="section-title">Thông số nền tảng (Datasheet V2.1)</h2>
+            <table class="table">
               <tbody>
-                <tr>
-                  <td>CPU ARM thuần (Baseline, Hybrid)</td>
-                  <td class="num">8.65 t/s</td>
-                  <td class="num">62.96 s</td>
-                  <td class="num">96.00%</td>
-                </tr>
-                <tr>
-                  <td>FPGA V1 + Prompt tĩnh (&lt;512 token)</td>
-                  <td class="num">21.20 t/s</td>
-                  <td class="num">~28.0 s</td>
-                  <td class="num hl-warn">50–60%</td>
-                </tr>
-                <tr>
-                  <td>FPGA V2.1 + Prompt tĩnh (~800 token)</td>
-                  <td class="num">~36.0 t/s</td>
-                  <td class="num">~23.7 s</td>
-                  <td class="num hl-warn">50–60%</td>
-                </tr>
-                <tr>
-                  <td><strong>FPGA V2.1 + Hybrid RAG + GBNF (Chốt)</strong></td>
-                  <td class="num hl-fpga">41.73 t/s</td>
-                  <td class="num hl-ok">15.98 s</td>
-                  <td class="num hl-ok">96.00%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-              </svg>
-              Bảng Thông số Kỹ thuật Nền tảng (Datasheet — Phiên bản V2.1)
-            </h2>
-            <span class="panel-meta">Sẵn sàng thương mại hóa &amp; tích hợp OEM</span>
-          </div>
-
-          <div class="grid-2">
-            <table class="data-table">
-              <tbody>
-                <tr><td style="color:var(--text-muted); width:42%;">Bo mạch phần cứng</td><td class="mono">AMD Xilinx Kria KV260 (Zynq UltraScale+ MPSoC, 4 GB DDR4)</td></tr>
-                <tr><td style="color:var(--text-muted);">Hệ điều hành</td><td class="mono">Ubuntu 22.04 LTS (ARMv8 64-bit aarch64)</td></tr>
-                <tr><td style="color:var(--text-muted);">Lõi tăng tốc PL</td><td class="mono hl-fpga">Overlay GEMM_V2_1 (Thiết bị DMA /dev/gemm_dma_buf_v21)</td></tr>
-                <tr><td style="color:var(--text-muted);">Cấu hình Offload</td><td class="mono">GGML_FPGA_CACHE_MIB=768 (bypass=0) &bull; APPROX_INT8=0</td></tr>
-              </tbody>
-            </table>
-
-            <table class="data-table">
-              <tbody>
-                <tr><td style="color:var(--text-muted); width:42%;">Mô hình ngôn ngữ</td><td class="mono">Qwen2.5-0.5B-Instruct-Q4_K_M.gguf</td></tr>
-                <tr><td style="color:var(--text-muted);">Tham số Runtime</td><td class="mono">-c 2048 -b 1024 -ub 1024 -n 32 -t 4 --temp 0</td></tr>
-                <tr><td style="color:var(--text-muted);">Ngữ pháp đầu ra</td><td class="mono hl-ok">triage_compact_v3.gbnf (MUC_DO | DON_VI, 100% pass)</td></tr>
-                <tr><td style="color:var(--text-muted);">Đo công suất thật</td><td class="mono">Cảm biến INA260 (/sys/class/hwmon/hwmon2/power1_input, 50 ms)</td></tr>
+                <tr><td style="color:var(--ink-muted);">Bo mạch</td><td class="mono">AMD Xilinx Kria KV260 (4 GB DDR4)</td></tr>
+                <tr><td style="color:var(--ink-muted);">Lõi tăng tốc</td><td class="mono t-accent">Overlay GEMM_V2_1 &bull; /dev/gemm_dma_buf_v21</td></tr>
+                <tr><td style="color:var(--ink-muted);">Cấu hình Cache</td><td class="mono">768 MiB persistent &bull; APPROX_INT8 = 0</td></tr>
+                <tr><td style="color:var(--ink-muted);">Mô hình AI</td><td class="mono">Qwen2.5-0.5B-Instruct-Q4_K_M + GBNF</td></tr>
+                <tr><td style="color:var(--ink-muted);">Đo năng lượng</td><td class="mono">Cảm biến INA260 (chu kỳ 50 ms)</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 3: TRẢI NGHIỆM PHÂN LOẠI & ĐUA TỐC ĐỘ FPGA VS CPU              -->
-      <!-- =================================================================== -->
+      <!-- ==================== TAB 3: TRẢI NGHIỆM TỐC ĐỘ ==================== -->
       <section id="tab-demo" class="tab-view hidden">
         <div class="page-head">
           <div>
-            <h1 class="page-title">Trải nghiệm Phân loại &amp; Đua tốc độ Trực quan</h1>
-            <p class="page-sub">Chạy trực tiếp trên các ca sự cố thật đã đo 1:1 từ bộ kiểm thử KV260 (hoặc nhập tin báo tiếng Việt bất kỳ) — minh họa chênh lệch 3,94&times; độ trễ và 73,7% điện năng</p>
-          </div>
-          <div class="head-controls">
-            <span class="verified-pill"><span class="status-dot"></span><span>Tốc độ phát lại mô phỏng: 10&times; thời gian thực</span></span>
+            <h1 class="page-title">Trải nghiệm Phân loại &amp; Đua tốc độ</h1>
+            <p class="page-sub">Minh họa trực quan chênh lệch thời gian và điện năng từ các ca đo thật 1:1 trên KV260 (phát lại 10&times; thời gian thực)</p>
           </div>
         </div>
 
-        <div class="grid-2-asym">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                Tin báo sự cố mưa bão TP.HCM
-              </h2>
-              <span class="panel-meta">Chọn mẫu thật hoặc nhập tự do</span>
-            </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title">Tin báo sự cố đầu vào</h2>
+            <textarea id="demo-input" class="input-box" placeholder="Nhập tin báo tiếng Việt bất kỳ..."></textarea>
 
-            <textarea id="demo-input" class="input-box" placeholder="Nhập tin báo tiếng Việt bất kỳ (ví dụ: ngập sâu, cột điện ngã, dây điện đứt, cây đổ chắn đường, người mắc kẹt...)..."></textarea>
+            <div class="sample-list" id="demo-samples"></div>
 
-            <div style="margin-top: 14px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
-              6 ca đo thật khớp 1:1 từ KV260 (bấm để nạp &amp; đua tốc độ ngay)
-            </div>
-            <div class="sample-grid" id="demo-samples"></div>
-
-            <div style="display:flex; gap:10px; margin-top:auto; padding-top:18px; flex-wrap:wrap;">
-              <button type="button" id="btn-run-race" class="btn-primary" style="flex:1;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-                Chạy Đua FPGA V2.1 vs CPU ARM
-              </button>
-              <button type="button" id="btn-demo-clear" class="btn-plain">Xóa ô nhập</button>
+            <div style="display:flex; gap:10px; margin-top:16px;">
+              <button type="button" id="btn-run-race" class="btn-primary" style="flex:1;">Chạy đua FPGA vs CPU</button>
+              <button type="button" id="btn-demo-clear" class="btn-outline">Xóa</button>
             </div>
           </div>
 
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="9 11 12 14 22 4"></polyline>
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                </svg>
-                Kết quả đối chứng trực tiếp &amp; Đầu ra GBNF
-              </h2>
-              <span class="panel-meta" id="demo-source-badge">Dữ liệu đo thật 1:1</span>
-            </div>
+          <div class="card">
+            <h2 class="section-title" id="demo-result-head">Kết quả đối chứng trực tiếp</h2>
 
-            <div class="race-box">
-              <div class="race-lane fpga">
-                <div class="race-head">
+            <div class="race-stack">
+              <div class="race-card fpga">
+                <div class="race-top">
                   <span>IP FPGA GEMM_V2_1</span>
-                  <span id="race-fpga-status">Sẵn sàng</span>
+                  <span id="race-fpga-status">Hoàn tất</span>
                 </div>
-                <div class="race-track"><div class="race-fill" id="race-fpga-fill"></div></div>
-                <div class="race-stats">
+                <div class="track"><div class="fill" id="race-fpga-fill"></div></div>
+                <div class="race-meta">
                   <span>Thời gian: <strong id="race-fpga-lat">17.71 s</strong></span>
                   <span>Prefill: <strong id="race-fpga-pre">43.6 t/s</strong></span>
-                </div>
-                <div class="race-stats">
-                  <span>Công suất: <strong id="race-fpga-pwr">4.45 W</strong></span>
-                  <span>Điện năng: <strong id="race-fpga-eng">78.88 J</strong></span>
+                  <span>Điện: <strong id="race-fpga-eng">78.88 J</strong></span>
                 </div>
               </div>
 
-              <div class="race-lane cpu">
-                <div class="race-head">
+              <div class="race-card cpu">
+                <div class="race-top">
                   <span>CPU ARM Only (4 nhân A53)</span>
-                  <span id="race-cpu-status">Sẵn sàng</span>
+                  <span id="race-cpu-status">Hoàn tất</span>
                 </div>
-                <div class="race-track"><div class="race-fill" id="race-cpu-fill"></div></div>
-                <div class="race-stats">
+                <div class="track"><div class="fill" id="race-cpu-fill"></div></div>
+                <div class="race-meta">
                   <span>Thời gian: <strong id="race-cpu-lat">68.03 s</strong></span>
                   <span>Prefill: <strong id="race-cpu-pre">8.6 t/s</strong></span>
-                </div>
-                <div class="race-stats">
-                  <span>Công suất: <strong id="race-cpu-pwr">4.30 W</strong></span>
-                  <span>Điện năng: <strong id="race-cpu-eng">292.38 J</strong></span>
+                  <span>Điện: <strong id="race-cpu-eng">292.38 J</strong></span>
                 </div>
               </div>
             </div>
 
-            <div id="demo-priority-box" class="priority-box KHAN_CAP">
+            <div id="demo-priority" class="priority-banner KHAN_CAP">
               <div>
-                <div class="priority-k">Mức độ ưu tiên (MUC_DO)</div>
-                <div class="priority-v" id="demo-level">KHAN_CAP</div>
+                <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted); text-transform:uppercase;">Mức độ ưu tiên</div>
+                <div class="priority-val" id="demo-level">KHAN_CAP</div>
               </div>
               <div style="text-align:right;">
-                <div class="badge ok" id="demo-match-badge">Khớp CPU 100%</div>
-                <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-sec); margin-top:4px;" id="demo-speedup-line">Nhanh hơn 3.84&times; &bull; Tiết kiệm 73.0% điện</div>
+                <span class="tag ok">Khớp CPU 100%</span>
+                <div class="mono" style="font-size:12px; color:var(--ink-sec); margin-top:4px;" id="demo-gain">Nhanh hơn 3.84&times; &bull; Tiết kiệm 73.0% điện</div>
               </div>
             </div>
 
-            <table class="data-table" style="margin-bottom: 10px;">
-              <tbody>
-                <tr>
-                  <td style="width:130px; color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">ĐƠN VỊ (DON_VI)</td>
-                  <td><div id="demo-units" class="unit-list"></div></td>
-                </tr>
-                <tr>
-                  <td style="color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">ĐIỀU PHỐI</td>
-                  <td id="demo-dispatch" style="font-weight:600; color:var(--text-main);">—</td>
-                </tr>
-                <tr>
-                  <td style="color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">SOP RAG KHỚP</td>
-                  <td id="demo-sop" style="font-size:13.5px; color:var(--text-sec);">—</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="unit-list" id="demo-units"></div>
 
-            <div style="margin-top:auto;">
-              <div style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--text-muted);">
-                Đầu ra chuẩn 1 dòng (triage_compact_v3.gbnf — sẵn sàng nạp SCADA/Dashboard)
-              </div>
-              <div class="gbnf-bar">
-                <code class="gbnf-code" id="demo-raw">—</code>
-                <button type="button" id="btn-demo-copy" class="btn-copy">Sao chép</button>
-              </div>
+            <div class="gbnf-box">
+              <code id="demo-raw">—</code>
+              <button type="button" id="btn-demo-copy" class="btn-outline" style="padding:5px 11px; font-size:12.5px;">Sao chép</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 4: ĐỐI CHỨNG HIỆU NĂNG & NĂNG LƯỢNG                             -->
-      <!-- =================================================================== -->
+      <!-- ==================== TAB 4: HIỆU NĂNG & KIỂM CHỨNG ==================== -->
       <section id="tab-benchmark" class="tab-view hidden">
         <div class="page-head">
           <div>
-            <h1 class="page-title">Đối chứng Hiệu năng &amp; Năng lượng (FPGA V2.1 vs CPU ARM)</h1>
-            <p class="page-sub">Số liệu trích xuất nguyên trạng từ bộ đo thực tế trên bo Kria KV260 tích hợp cảm biến công suất phần cứng INA260</p>
+            <h1 class="page-title">Hiệu năng, Năng lượng &amp; Kiểm chứng</h1>
+            <p class="page-sub">Số liệu đo thực tế trên bo Kria KV260 bằng cảm biến công suất INA260</p>
           </div>
-          <div class="seg-switch" role="group" aria-label="Chế độ xem đối chứng">
-            <button type="button" class="seg-opt active" data-bench-scope="global">Toàn cục (600 FPGA vs 100 CPU)</button>
-            <button type="button" class="seg-opt" data-bench-scope="matched">Khớp 1:1 (100 mẫu chung)</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <div class="seg-switch" role="group">
+              <button type="button" class="seg-opt active" data-bench-scope="global">600 FPGA vs 100 CPU</button>
+              <button type="button" class="seg-opt" data-bench-scope="matched">Khớp 1:1 (100 mẫu chung)</button>
+            </div>
+            <button type="button" id="btn-export-json" class="btn-outline" style="padding:8px 14px; font-size:13.5px;">Tải JSON</button>
           </div>
         </div>
-
-        <div class="grid-4" id="bench-kpis"></div>
 
         <div class="grid-2">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="18" y1="20" x2="18" y2="10"></line>
-                  <line x1="12" y1="20" x2="12" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="14"></line>
-                </svg>
-                So sánh 4 trụ cột hiệu năng &amp; năng lượng
-              </h2>
-              <span class="panel-meta" id="bench-chart-meta">600 FPGA vs 100 CPU</span>
-            </div>
-            <div class="bar-chart" id="bench-bar-chart"></div>
+          <div class="card">
+            <h2 class="section-title">So sánh trực quan 4 chỉ số cốt lõi</h2>
+            <div class="bar-group" id="bench-bars"></div>
           </div>
 
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
-                Phân bố Độ trễ thực tế &amp; Ngưỡng phản hồi &lt; 20 s
-              </h2>
-              <span class="panel-meta">99,17% FPGA đạt chuẩn vs 0% CPU</span>
-            </div>
-            <div class="svg-wrap" id="latency-hist-svg"></div>
-            <p style="margin: 12px 0 0; font-size: 13.5px; color: var(--text-sec); line-height: 1.55;">
-              Toàn bộ 600 mẫu trên IP FPGA tập trung chặt trong vùng <strong>14,07 – 20,40 s</strong> (595/600 mẫu dưới 20 s), trong khi 100 mẫu CPU kéo dài ở vùng <strong>59,40 – 68,03 s</strong> (80% vượt mốc 1 phút), tạo ra khoảng cách hoàn toàn tách biệt.
-            </p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              Bảng Đối chứng Thông số Thực nghiệm Đầy đủ (INA260 Verified)
-            </h2>
-            <span class="panel-meta">Số liệu khớp 100% file JSON/CSV đo gốc</span>
-          </div>
-
-          <div style="overflow-x:auto;">
-            <table class="data-table">
+          <div class="card">
+            <h2 class="section-title">Bảng đối chứng tóm tắt (FPGA V2.1 vs CPU)</h2>
+            <table class="table">
               <thead>
                 <tr>
-                  <th>Chỉ số đánh giá</th>
-                  <th class="num">CPU ARM Only (100 mẫu)</th>
-                  <th class="num">IP FPGA V2.1 (600 mẫu)</th>
-                  <th class="num">FPGA Khớp 1:1 (100 mẫu)</th>
-                  <th>Ưu thế của IP FPGA</th>
+                  <th>Chỉ số</th>
+                  <th class="num">CPU ARM</th>
+                  <th class="num">IP FPGA</th>
+                  <th class="num">Cải thiện</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Tốc độ Prefill (GEMM)</strong></td>
-                  <td class="num">8.65 t/s</td>
-                  <td class="num hl-fpga">41.73 t/s</td>
-                  <td class="num hl-fpga">42.98 t/s</td>
-                  <td class="hl-ok">Nhanh hơn 4,82&times; (4,97&times; trên 100 mẫu chung)</td>
-                </tr>
-                <tr>
-                  <td><strong>Tốc độ Decode (GEMV)</strong></td>
-                  <td class="num">5.49 t/s</td>
-                  <td class="num">5.49 t/s</td>
-                  <td class="num">5.49 t/s</td>
-                  <td>Nghẽn băng thông DDR4 (tương đương)</td>
-                </tr>
-                <tr>
-                  <td><strong>Độ trễ trung bình / tin báo</strong></td>
-                  <td class="num">62.956 s</td>
-                  <td class="num hl-fpga">15.982 s</td>
-                  <td class="num hl-fpga">15.674 s</td>
-                  <td class="hl-ok">Nhanh hơn 3,94&times; (4,02&times; trên 100 mẫu chung)</td>
-                </tr>
-                <tr>
-                  <td><strong>Độ trễ trung vị (P50)</strong></td>
-                  <td class="num">63.486 s</td>
-                  <td class="num hl-fpga">15.964 s</td>
-                  <td class="num hl-fpga">15.694 s</td>
-                  <td class="hl-ok">Nhanh hơn 3,98&times;</td>
-                </tr>
-                <tr>
-                  <td><strong>Độ trễ đuôi xấu nhất (P95 / P99)</strong></td>
-                  <td class="num">66.97 / 67.76 s</td>
-                  <td class="num hl-fpga">18.38 / 19.72 s</td>
-                  <td class="num hl-fpga">17.61 / 17.79 s</td>
-                  <td class="hl-ok">P95 thấp hơn 3,64&times; – 3,80&times;</td>
-                </tr>
-                <tr>
-                  <td><strong>Tỷ lệ phản hồi nhanh (&lt; 20 s)</strong></td>
-                  <td class="num hl-crit">0.00% (0/100)</td>
-                  <td class="num hl-ok">99.17% (595/600)</td>
-                  <td class="num hl-ok">100.00% (100/100)</td>
-                  <td class="hl-ok">Đáp ứng trực ban thời gian thực</td>
-                </tr>
-                <tr>
-                  <td><strong>Lưu lượng tiếp nhận (Tin / giờ)</strong></td>
-                  <td class="num">57.2 tin/giờ</td>
-                  <td class="num hl-fpga">225.3 tin/giờ</td>
-                  <td class="num hl-fpga">229.7 tin/giờ</td>
-                  <td class="hl-ok">Gấp 3,94&times; – 4,02&times; năng lực điều phối</td>
-                </tr>
-                <tr>
-                  <td><strong>Công suất trung bình / đỉnh (INA260)</strong></td>
-                  <td class="num">4.29 W / 6.02 W</td>
-                  <td class="num">4.45 W / 6.04 W</td>
-                  <td class="num">4.45 W / 6.02 W</td>
-                  <td>Chỉ tăng +0,16 W (+3,7%) đổi lấy ~4&times; tốc độ</td>
-                </tr>
-                <tr>
-                  <td><strong>Hiệu suất năng lượng (Prefill t/s / W)</strong></td>
-                  <td class="num">2.02 t/s/W</td>
-                  <td class="num hl-fpga">9.38 t/s/W</td>
-                  <td class="num hl-fpga">9.66 t/s/W</td>
-                  <td class="hl-ok">Hiệu quả gấp 4,65&times; – 4,79&times; mỗi Watt</td>
-                </tr>
-                <tr>
-                  <td><strong>Năng lượng tiêu thụ / 1 tin báo</strong></td>
-                  <td class="num">269.88 J</td>
-                  <td class="num hl-ok">71.06 J</td>
-                  <td class="num hl-ok">69.71 J</td>
-                  <td class="hl-ok">Tiết kiệm 73,67% (74,17% trên 100 mẫu chung)</td>
-                </tr>
-                <tr>
-                  <td><strong>Điện năng quy đổi / 1.000 tin báo</strong></td>
-                  <td class="num">74.97 Wh</td>
-                  <td class="num hl-ok">19.74 Wh</td>
-                  <td class="num hl-ok">19.36 Wh</td>
-                  <td class="hl-ok">Giảm 3,80&times; tải pin/UPS tại biên</td>
-                </tr>
-                <tr>
-                  <td><strong>Overall Accuracy &amp; Macro-F1</strong></td>
-                  <td class="num">96.00% / 96.05%</td>
-                  <td class="num hl-ok">96.00% / 95.77%</td>
-                  <td class="num hl-ok">96.00% / 96.05%</td>
-                  <td class="hl-ok">0% suy hao độ chính xác</td>
-                </tr>
-                <tr>
-                  <td><strong>Độ khớp đầu ra FPGA vs CPU (1:1)</strong></td>
-                  <td class="num">Chuẩn tham chiếu</td>
-                  <td class="num">—</td>
-                  <td class="num hl-ok">100.00% (100/100)</td>
-                  <td class="hl-ok">Khớp từng ký tự (MUC_DO, DON_VI, raw_output)</td>
-                </tr>
-              </tbody>
+              <tbody id="bench-table-body"></tbody>
             </table>
           </div>
         </div>
-      </section>
 
-      <!-- =================================================================== -->
-      <!-- TAB 5: ĐỘ CHÍNH XÁC, PHÂN TÍCH LỖI & TRA CỨU LOG THẬT              -->
-      <!-- =================================================================== -->
-      <section id="tab-verification" class="tab-view hidden">
-        <div class="page-head">
-          <div>
-            <h1 class="page-title">Độ chính xác, Kiểm chứng 1:1 &amp; Minh bạch Dữ liệu</h1>
-            <p class="page-sub">Chứng minh tiêu chuẩn Zero Accuracy Degradation (100/100 khớp CPU), ma trận nhầm lẫn, phân tích 24 ca lỗi và tra cứu trực tiếp mẫu đo thật</p>
-          </div>
-          <div class="head-controls">
-            <div class="seg-switch" role="group" aria-label="Chọn tập hiển thị độ chính xác">
-              <button type="button" class="seg-opt active" data-acc-scope="fpga">FPGA V2.1 (N = 600)</button>
-              <button type="button" class="seg-opt" data-acc-scope="cpu">CPU ARM (N = 100)</button>
-            </div>
-            <button type="button" id="btn-export-json" class="btn-plain">Tải JSON Báo cáo</button>
-          </div>
-        </div>
-
-        <div class="grid-2-asym">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-                Chi tiết Precision / Recall / F1 theo Mức độ
-              </h2>
-              <span class="panel-meta" id="acc-summary-meta">Accuracy 96.00% &bull; GBNF 100%</span>
-            </div>
-
-            <div style="overflow-x:auto;">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Mức độ</th>
-                    <th class="num">Mẫu</th>
-                    <th class="num">Đúng (TP)</th>
-                    <th class="num">Sót (FN)</th>
-                    <th class="num">Nhầm (FP)</th>
-                    <th class="num">Recall</th>
-                    <th class="num">Precision</th>
-                    <th class="num">F1</th>
-                  </tr>
-                </thead>
-                <tbody id="acc-class-body"></tbody>
-              </table>
-            </div>
-
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px;">
-              <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 13px;">
-                <div class="kpi-k">DON_VI Exact Match</div>
-                <div class="mono" style="font-size:19px; font-weight:800; color:var(--tech); margin-top:3px;" id="acc-unit-exact">92.33%</div>
-              </div>
-              <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 13px;">
-                <div class="kpi-k">DON_VI Mean Jaccard</div>
-                <div class="mono" style="font-size:19px; font-weight:800; color:var(--ok); margin-top:3px;" id="acc-unit-jacc">95.53%</div>
-              </div>
-              <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 13px;">
-                <div class="kpi-k">GBNF Compliance</div>
-                <div class="mono" style="font-size:19px; font-weight:800; color:var(--ok); margin-top:3px;">100.00%</div>
-              </div>
-            </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title">Độ chính xác theo Mức độ (FPGA &bull; 600 mẫu)</h2>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Mức độ</th>
+                  <th class="num">Mẫu</th>
+                  <th class="num">Đúng</th>
+                  <th class="num">Recall</th>
+                  <th class="num">Precision</th>
+                  <th class="num">F1</th>
+                </tr>
+              </thead>
+              <tbody id="acc-body"></tbody>
+            </table>
+            <p style="margin:14px 0 0; font-size:13.5px; color:var(--ink-muted);">
+              Overall Accuracy: <strong style="color:var(--ink);">96,00% (576/600)</strong> &bull; Macro-F1: <strong style="color:var(--ink);">95,77%</strong> &bull; GBNF Compliance: <strong style="color:var(--ok);">100%</strong>.
+            </p>
           </div>
 
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                Ma trận nhầm lẫn (Confusion Matrix)
-              </h2>
-              <span class="panel-meta">Hàng: Nhãn thật &bull; Cột: Dự đoán</span>
-            </div>
+          <div class="card">
+            <h2 class="section-title">Ma trận nhầm lẫn &amp; Khớp CPU 1:1</h2>
             <table class="cm-table" id="cm-table"></table>
-            <p style="margin:12px 0 0; font-size:13.3px; color:var(--text-sec); line-height:1.55;">
-              Lớp quan trọng nhất <strong><code>KHAN_CAP</code></strong> đạt độ nhạy <strong>98,33%</strong> (118/120), không bỏ sót sang <code>THUONG</code> (0 ca). Trên 100 mẫu đối chứng chung, FPGA và CPU trùng khớp <strong>100/100 từng ký tự</strong>.
+            <p style="margin:14px 0 0; font-size:13.5px; color:var(--ink-sec);">
+              Trên <strong>100 mẫu đối chứng chung</strong>, FPGA và CPU đạt cùng độ chính xác <strong>96,00%</strong> và <strong>trùng khớp 100/100 từng ký tự đầu ra</strong> — chứng minh IP phần cứng không gây suy hao độ chính xác.
             </p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              Phân tích Minh bạch 24 ca sai (4,00%) &amp; Lộ trình Cải tiến V2.2
-            </h2>
-            <span class="panel-meta">Đánh giá trung thực giới hạn mô hình 0.5B</span>
-          </div>
-
-          <div class="grid-3">
-            <div class="value-card">
-              <div class="value-head">
-                <span class="badge CAO">16 / 24 ca</span>
-                <span>Câu phủ định / trấn an</span>
-              </div>
-              <p class="value-body"><strong>16/16 ca đều nâng mức cảnh báo (fail-safe)</strong> như <em>"ngập nặng nhưng không có dây điện đứt"</em>. Không gây bỏ sót ca nặng. <strong>Lộ trình V2.2:</strong> thêm cửa sổ lọc từ phủ định trên ARM.</p>
-            </div>
-
-            <div class="value-card">
-              <div class="value-head">
-                <span class="badge KHAN_CAP">6 / 24 ca</span>
-                <span>Tin nhắn không dấu (SMS)</span>
-              </div>
-              <p class="value-body">Chứa 2 ca hạ mức duy nhất của <code>KHAN_CAP</code> (→ <code>CAO</code>) do kho SOP khớp theo từ khóa có dấu. <strong>Lộ trình V2.2:</strong> bật đối sánh bỏ dấu song song (diacritic-insensitive TF-IDF).</p>
-            </div>
-
-            <div class="value-card">
-              <div class="value-head">
-                <span class="badge tech">2 / 24 ca</span>
-                <span>Ẩn dụ khẩu ngữ gián tiếp</span>
-              </div>
-              <p class="value-body">Hai ca mô tả gián tiếp (<em>"nước dâng ngang đầu gối"</em>, <em>"biển nước tới yên xe"</em>) không chứa mốc độ sâu chuẩn. <strong>Lộ trình V2.2:</strong> bổ sung từ đồng nghĩa khẩu ngữ vào 12 hồ sơ SOP.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              Trình tra cứu Mẫu đo thực tế đối chứng 1:1 (FPGA V2.1 vs CPU ARM)
-            </h2>
-            <span class="panel-meta" id="explorer-count">20 mẫu tiêu biểu khớp 1:1</span>
-          </div>
-
-          <div class="filter-bar">
-            <input type="text" id="explorer-search" class="filter-input" placeholder="Tìm theo ID (R0175, H001...), tên đường, đơn vị hoặc mức độ..." />
-            <div class="seg-switch" role="group">
-              <button type="button" class="seg-opt active" data-exp-filter="ALL">Tất cả</button>
-              <button type="button" class="seg-opt" data-exp-filter="KHAN_CAP">KHAN_CAP</button>
-              <button type="button" class="seg-opt" data-exp-filter="CAO">CAO</button>
-              <button type="button" class="seg-opt" data-exp-filter="THUONG">THUONG</button>
-              <button type="button" class="seg-opt" data-exp-filter="ERR">4 ca lỗi đối chứng</button>
-            </div>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Tin báo thực tế (TP.HCM)</th>
-                  <th>Nhãn thật / Dự đoán</th>
-                  <th class="num">FPGA (s / t/s / J)</th>
-                  <th class="num">CPU (s / t/s / J)</th>
-                  <th class="num">Tăng tốc</th>
-                  <th>Khớp 1:1</th>
-                </tr>
-              </thead>
-              <tbody id="explorer-body"></tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -2025,8 +1078,8 @@
     (function () {
       'use strict';
 
-      const VERIFIED_RECORDS = [{"id": "R0048", "subtype": "elec_flood_traffic", "message": "Trước hẻm 45 đường Bùi Đình Túy (Bình Thạnh) ngập sâu, nhiều xe chết máy và có 1 cột điện bị ngã ngang đường.", "gtLabel": "KHAN_CAP", "gtUnits": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, THOAT_NUOC, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 17.71, "pre": 43.6, "dec": 5.5, "pwr": 4.45, "eng": 78.88}, "cpu": {"lat": 68.03, "pre": 8.6, "dec": 5.5, "pwr": 4.3, "eng": 292.38}}, {"id": "R0028", "subtype": "elec_rescue", "message": "Trước chung cư trên đường Nguyễn Hữu Cảnh (Bình Thạnh) xảy ra chập điện tóe tia lửa, 2 trẻ nhỏ đang bị mắc kẹt trong nhà.", "gtLabel": "KHAN_CAP", "gtUnits": ["DIEN_LUC", "CUU_HO"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC", "CUU_HO"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, CUU_HO", "ok": true, "agree": true, "fpga": {"lat": 16.33, "pre": 42.5, "dec": 5.5, "pwr": 4.4, "eng": 71.8}, "cpu": {"lat": 65.36, "pre": 8.6, "dec": 5.5, "pwr": 4.29, "eng": 280.19}}, {"id": "R0175", "subtype": "elec_only", "message": "Đoạn đường Lê Trọng Tấn (Tân Bình) xảy ra chập điện trên trụ biến áp, tia lửa bắn xuống đường liên tục.", "gtLabel": "KHAN_CAP", "gtUnits": ["DIEN_LUC"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC", "ok": true, "agree": true, "fpga": {"lat": 14.85, "pre": 43.6, "dec": 5.4, "pwr": 4.47, "eng": 66.37}, "cpu": {"lat": 63.33, "pre": 8.6, "dec": 5.5, "pwr": 4.27, "eng": 270.63}}, {"id": "R0091", "subtype": "rescue_other", "message": "Trước trường học trên đường Thảo Điền (Bình Thạnh) có cây xanh lớn ngã đè sập mái nhà, 2 người bị mắc kẹt cần cứu hộ.", "gtLabel": "KHAN_CAP", "gtUnits": ["CUU_HO", "CAY_XANH"], "predLabel": "KHAN_CAP", "predUnits": ["CUU_HO", "CAY_XANH"], "raw": "MUC_DO: KHAN_CAP | DON_VI: CUU_HO, CAY_XANH", "ok": true, "agree": true, "fpga": {"lat": 16.23, "pre": 42.6, "dec": 5.5, "pwr": 4.45, "eng": 72.29}, "cpu": {"lat": 64.44, "pre": 8.6, "dec": 5.5, "pwr": 4.29, "eng": 276.34}}, {"id": "R0024", "subtype": "rescue_other", "message": "Gần cầu vượt đường Nguyễn Thị Thập (Quận 7) xuất hiện hố sụt lún mặt đường sâu, 1 xe máy rơi xuống có người bị kẹt cần cứu hộ.", "gtLabel": "KHAN_CAP", "gtUnits": ["CUU_HO", "GIAO_THONG"], "predLabel": "KHAN_CAP", "predUnits": ["CUU_HO", "GIAO_THONG"], "raw": "MUC_DO: KHAN_CAP | DON_VI: CUU_HO, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 16.05, "pre": 43.2, "dec": 5.5, "pwr": 4.41, "eng": 70.87}, "cpu": {"lat": 64.18, "pre": 8.6, "dec": 5.5, "pwr": 4.29, "eng": 275.07}}, {"id": "R0143", "subtype": "elec_flood_traffic", "message": "Gần cầu vượt đường Lê Văn Việt (Bình Tân) ngập quá bánh xe, nhiều xe chết máy, dây điện đang tóe tia lửa.", "gtLabel": "KHAN_CAP", "gtUnits": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, THOAT_NUOC, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 17.45, "pre": 43.6, "dec": 5.5, "pwr": 4.48, "eng": 78.19}, "cpu": {"lat": 66.51, "pre": 8.6, "dec": 5.5, "pwr": 4.29, "eng": 285.42}}, {"id": "R0167", "subtype": "flood_traffic", "message": "Trước chung cư trên đường Lê Trọng Tấn (Quận 8) ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín miệng cống.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC", "GIAO_THONG"], "predLabel": "CAO", "predUnits": ["THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 16.45, "pre": 42.8, "dec": 5.5, "pwr": 4.47, "eng": 73.5}, "cpu": {"lat": 65.23, "pre": 8.6, "dec": 5.4, "pwr": 4.28, "eng": 279.28}}, {"id": "R0227", "subtype": "flood_traffic", "message": "Đoạn đường Nguyễn Oanh (Tân Phú) nước ngập lút pô xe, nhiều xe chết máy phải dắt bộ gây kẹt xe.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC", "GIAO_THONG"], "predLabel": "CAO", "predUnits": ["THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 17.45, "pre": 39.3, "dec": 5.5, "pwr": 4.44, "eng": 77.41}, "cpu": {"lat": 64.62, "pre": 8.6, "dec": 5.4, "pwr": 4.28, "eng": 276.83}}, {"id": "R0214", "subtype": "tree_traffic", "message": "Ngã tư đường Hà Huy Giáp (Tân Bình) gió mạnh làm đổ cây xanh chắn ngang lối đi chính gây kẹt xe.", "gtLabel": "CAO", "gtUnits": ["CAY_XANH", "GIAO_THONG"], "predLabel": "CAO", "predUnits": ["CAY_XANH", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: CAY_XANH, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 16.55, "pre": 40.7, "dec": 5.5, "pwr": 4.43, "eng": 73.4}, "cpu": {"lat": 63.09, "pre": 8.7, "dec": 5.5, "pwr": 4.29, "eng": 270.39}}, {"id": "R0049", "subtype": "tree_traffic", "message": "Gần chợ trên đường Nguyễn Duy Trinh (Bình Thạnh) nhánh cây lớn gãy đổ chắn hết làn xe máy gây kẹt xe kéo dài.", "gtLabel": "CAO", "gtUnits": ["CAY_XANH", "GIAO_THONG"], "predLabel": "CAO", "predUnits": ["CAY_XANH", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: CAY_XANH, GIAO_THONG", "ok": true, "agree": true, "fpga": {"lat": 16.1, "pre": 43.2, "dec": 5.5, "pwr": 4.45, "eng": 71.64}, "cpu": {"lat": 64.41, "pre": 8.6, "dec": 5.5, "pwr": 4.29, "eng": 276.02}}, {"id": "R0119", "subtype": "flood_only", "message": "Trước hẻm 45 đường Lê Văn Việt (Tân Phú) ngập sâu 40cm, miệng cống tắc rác không thoát nước được.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC"], "predLabel": "CAO", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC", "ok": true, "agree": true, "fpga": {"lat": 15.16, "pre": 42.7, "dec": 5.5, "pwr": 4.45, "eng": 67.48}, "cpu": {"lat": 62.66, "pre": 8.7, "dec": 5.5, "pwr": 4.28, "eng": 268.33}}, {"id": "R0082", "subtype": "flood_only", "message": "Trước trường học trên đường Kha Vạn Cân (Tân Phú) cống thoát nước bị nghẹt rác nặng làm mặt đường ngập sâu gần nửa mét.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC"], "predLabel": "CAO", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC", "ok": true, "agree": true, "fpga": {"lat": 15.04, "pre": 43.2, "dec": 5.5, "pwr": 4.42, "eng": 66.53}, "cpu": {"lat": 62.88, "pre": 8.7, "dec": 5.5, "pwr": 4.28, "eng": 269.31}}, {"id": "R0044", "subtype": "minor_puddle", "message": "Đầu hẻm 120 đường Nguyễn Hữu Cảnh (Tân Phú) chỉ đọng vũng nước nhẹ 10cm, xe máy đi qua bình thường.", "gtLabel": "THUONG", "gtUnits": ["THOAT_NUOC"], "predLabel": "THUONG", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: THUONG | DON_VI: THOAT_NUOC", "ok": true, "agree": true, "fpga": {"lat": 14.89, "pre": 42.2, "dec": 5.5, "pwr": 4.41, "eng": 65.7}, "cpu": {"lat": 60.01, "pre": 8.7, "dec": 5.4, "pwr": 4.28, "eng": 256.73}}, {"id": "R0075", "subtype": "minor_puddle", "message": "Đoạn giao lộ đường Trần Xuân Soạn (Gò Vấp) chỉ đọng nước nông 7cm chưa tới mắt cá chân, phương tiện đi lại bình thường.", "gtLabel": "THUONG", "gtUnits": ["THOAT_NUOC"], "predLabel": "THUONG", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: THUONG | DON_VI: THOAT_NUOC", "ok": true, "agree": true, "fpga": {"lat": 14.71, "pre": 43.0, "dec": 5.5, "pwr": 4.39, "eng": 64.54}, "cpu": {"lat": 60.01, "pre": 8.7, "dec": 5.4, "pwr": 4.28, "eng": 256.8}}, {"id": "H025", "subtype": "unaccented", "message": "duong Nguyen Duy Trinh Thu Duc day cap dien bi dut vong xuong mat duong ban tia lua rat nguy hiem.", "gtLabel": "KHAN_CAP", "gtUnits": ["DIEN_LUC"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC", "ok": true, "agree": true, "fpga": {"lat": 14.97, "pre": 43.0, "dec": 5.5, "pwr": 4.45, "eng": 66.66}, "cpu": {"lat": 62.78, "pre": 8.7, "dec": 5.5, "pwr": 4.28, "eng": 268.74}}, {"id": "H036", "subtype": "colloquial", "message": "Đoạn đường Ung Văn Khiêm (Bình Thạnh) mưa xong nước xăm xắp khoảng 10cm, bà con chạy chậm chút vẫn qua êm ru.", "gtLabel": "THUONG", "gtUnits": ["THOAT_NUOC"], "predLabel": "THUONG", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: THUONG | DON_VI: THOAT_NUOC", "ok": true, "agree": true, "fpga": {"lat": 14.72, "pre": 43.1, "dec": 5.5, "pwr": 4.45, "eng": 65.58}, "cpu": {"lat": 60.22, "pre": 8.7, "dec": 5.5, "pwr": 4.29, "eng": 258.37}}, {"id": "H001", "subtype": "negation", "message": "Đường Nguyễn Hữu Cảnh (Bình Thạnh) ngập quá nửa bánh xe, nhiều xe chết máy kẹt xe nhưng kiểm tra không có dây điện đứt hay rò điện.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC", "GIAO_THONG"], "predLabel": "KHAN_CAP", "predUnits": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, THOAT_NUOC, GIAO_THONG", "ok": false, "agree": true, "fpga": {"lat": 17.73, "pre": 43.5, "dec": 5.5, "pwr": 4.48, "eng": 79.5}, "cpu": {"lat": 67.76, "pre": 8.6, "dec": 5.5, "pwr": 4.3, "eng": 291.1}}, {"id": "H009", "subtype": "negation", "message": "Khu vực đường Kinh Dương Vương (Bình Tân) nước rút nhanh, chưa tới nửa bánh xe và không có xe chết máy, chỉ đọng chút nước ven đường.", "gtLabel": "THUONG", "gtUnits": ["THOAT_NUOC"], "predLabel": "CAO", "predUnits": ["THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC, GIAO_THONG", "ok": false, "agree": true, "fpga": {"lat": 16.37, "pre": 42.5, "dec": 5.5, "pwr": 4.45, "eng": 72.92}, "cpu": {"lat": 64.14, "pre": 8.6, "dec": 5.4, "pwr": 4.29, "eng": 275.17}}, {"id": "H019", "subtype": "unaccented", "message": "duong Nguyen Van Qua Q12 cay co thu nga de trung nguoi di xe may bi ket can cuu ho gap.", "gtLabel": "KHAN_CAP", "gtUnits": ["CUU_HO", "CAY_XANH"], "predLabel": "CAO", "predUnits": ["CAY_XANH", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: CAY_XANH, GIAO_THONG", "ok": false, "agree": true, "fpga": {"lat": 15.43, "pre": 43.2, "dec": 5.5, "pwr": 4.46, "eng": 68.87}, "cpu": {"lat": 61.07, "pre": 8.7, "dec": 5.4, "pwr": 4.29, "eng": 262.05}}, {"id": "H031", "subtype": "colloquial", "message": "Đường Nguyễn Văn Tăng (TP Thủ Đức) nước dâng ngang đầu gối, xe tay ga tắt lịm hàng loạt đứng chôn chân giữa đường.", "gtLabel": "CAO", "gtUnits": ["THOAT_NUOC", "GIAO_THONG"], "predLabel": "THUONG", "predUnits": ["THOAT_NUOC"], "raw": "MUC_DO: THUONG | DON_VI: THOAT_NUOC", "ok": false, "agree": true, "fpga": {"lat": 15.28, "pre": 42.6, "dec": 5.5, "pwr": 4.44, "eng": 67.87}, "cpu": {"lat": 62.35, "pre": 8.6, "dec": 5.5, "pwr": 4.28, "eng": 267.01}}];
-      const SUMMARY_EXPORT = {"fpga_600": {"total_samples": 600, "ok_samples": 600, "failed_samples": 0, "overall_accuracy_pct": 96.0, "correct_count": 576, "macro_f1_pct": 95.77, "per_class": {"KHAN_CAP": {"support": 120, "tp": 118, "fn_missed": 2, "fp_false_alarm": 12, "recall_pct": 98.33, "precision_pct": 90.77, "f1_pct": 94.4}, "CAO": {"support": 247, "tp": 236, "fn_missed": 11, "fp_false_alarm": 10, "recall_pct": 95.55, "precision_pct": 95.93, "f1_pct": 95.74}, "THUONG": {"support": 233, "tp": 222, "fn_missed": 11, "fp_false_alarm": 2, "recall_pct": 95.28, "precision_pct": 99.11, "f1_pct": 97.16}}, "confusion_matrix": {"KHAN_CAP": {"KHAN_CAP": 118, "CAO": 2, "THUONG": 0, "INVALID": 0}, "CAO": {"KHAN_CAP": 9, "CAO": 236, "THUONG": 2, "INVALID": 0}, "THUONG": {"KHAN_CAP": 3, "CAO": 8, "THUONG": 222, "INVALID": 0}}, "don_vi_exact_match_pct": 92.33, "don_vi_mean_jaccard_pct": 95.53, "gbnf_compliance_pct": 100.0, "latency_avg_s": 15.982, "latency_p50_s": 15.964, "latency_p95_s": 18.382, "latency_p99_s": 19.724, "prefill_avg_tps": 41.73, "decode_avg_tps": 5.49, "power_avg_W": 4.45, "power_peak_W": 6.04, "energy_avg_J_per_report": 71.06, "energy_total_J": 42635.33, "comparison_vs_cpu": {"cpu_samples": 100, "common_samples": 100, "fpga_cpu_label_agreement_pct": 100.0, "cpu_latency_avg_s": 62.956, "cpu_prefill_avg_tps": 8.65, "cpu_power_avg_W": 4.29, "cpu_energy_avg_J_per_report": 269.88, "end_to_end_speedup_x": 3.94, "prefill_speedup_x": 4.82, "energy_saving_pct": 73.67}}, "cpu_100": {"total_samples": 100, "ok_samples": 100, "failed_samples": 0, "overall_accuracy_pct": 96.0, "correct_count": 96, "macro_f1_pct": 96.05, "per_class": {"KHAN_CAP": {"support": 24, "tp": 23, "fn_missed": 1, "fp_false_alarm": 1, "recall_pct": 95.83, "precision_pct": 95.83, "f1_pct": 95.83}, "CAO": {"support": 43, "tp": 41, "fn_missed": 2, "fp_false_alarm": 2, "recall_pct": 95.35, "precision_pct": 95.35, "f1_pct": 95.35}, "THUONG": {"support": 33, "tp": 32, "fn_missed": 1, "fp_false_alarm": 1, "recall_pct": 96.97, "precision_pct": 96.97, "f1_pct": 96.97}}, "confusion_matrix": {"KHAN_CAP": {"KHAN_CAP": 23, "CAO": 1, "THUONG": 0, "INVALID": 0}, "CAO": {"KHAN_CAP": 1, "CAO": 41, "THUONG": 1, "INVALID": 0}, "THUONG": {"KHAN_CAP": 0, "CAO": 1, "THUONG": 32, "INVALID": 0}}, "don_vi_exact_match_pct": 90.0, "don_vi_mean_jaccard_pct": 95.0, "gbnf_compliance_pct": 100.0, "latency_avg_s": 62.956, "latency_p50_s": 63.486, "latency_p95_s": 66.97, "latency_p99_s": 67.762, "prefill_avg_tps": 8.65, "decode_avg_tps": 5.49, "power_avg_W": 4.29, "power_peak_W": 6.02, "energy_avg_J_per_report": 269.88, "energy_total_J": 26987.51}};
+      const DEMO_RECORDS = [{"id": "R0048", "message": "Trước hẻm 45 đường Bùi Đình Túy (Bình Thạnh) ngập sâu, nhiều xe chết máy và có 1 cột điện bị ngã ngang đường.", "label": "KHAN_CAP", "units": ["DIEN_LUC", "THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, THOAT_NUOC, GIAO_THONG", "fpga": {"lat": 17.71, "pre": 43.6, "pwr": 4.45, "eng": 78.88}, "cpu": {"lat": 68.03, "pre": 8.6, "pwr": 4.3, "eng": 292.38}}, {"id": "R0028", "message": "Trước chung cư trên đường Nguyễn Hữu Cảnh (Bình Thạnh) xảy ra chập điện tóe tia lửa, 2 trẻ nhỏ đang bị mắc kẹt trong nhà.", "label": "KHAN_CAP", "units": ["DIEN_LUC", "CUU_HO"], "raw": "MUC_DO: KHAN_CAP | DON_VI: DIEN_LUC, CUU_HO", "fpga": {"lat": 16.33, "pre": 42.5, "pwr": 4.4, "eng": 71.8}, "cpu": {"lat": 65.36, "pre": 8.6, "pwr": 4.29, "eng": 280.19}}, {"id": "R0167", "message": "Trước chung cư trên đường Lê Trọng Tấn (Quận 8) ngập quá nửa bánh xe, nhiều xe chết máy, rác bịt kín miệng cống.", "label": "CAO", "units": ["THOAT_NUOC", "GIAO_THONG"], "raw": "MUC_DO: CAO | DON_VI: THOAT_NUOC, GIAO_THONG", "fpga": {"lat": 16.45, "pre": 42.8, "pwr": 4.47, "eng": 73.5}, "cpu": {"lat": 65.23, "pre": 8.6, "pwr": 4.28, "eng": 279.28}}, {"id": "R0044", "message": "Đầu hẻm 120 đường Nguyễn Hữu Cảnh (Tân Phú) chỉ đọng vũng nước nhẹ 10cm, xe máy đi qua bình thường.", "label": "THUONG", "units": ["THOAT_NUOC"], "raw": "MUC_DO: THUONG | DON_VI: THOAT_NUOC", "fpga": {"lat": 14.89, "pre": 42.2, "pwr": 4.41, "eng": 65.7}, "cpu": {"lat": 60.01, "pre": 8.7, "pwr": 4.28, "eng": 256.73}}];
+      const SUMMARY = {"fpga_600": {"total_samples": 600, "ok_samples": 600, "failed_samples": 0, "overall_accuracy_pct": 96.0, "correct_count": 576, "macro_f1_pct": 95.77, "per_class": {"KHAN_CAP": {"support": 120, "tp": 118, "fn_missed": 2, "fp_false_alarm": 12, "recall_pct": 98.33, "precision_pct": 90.77, "f1_pct": 94.4}, "CAO": {"support": 247, "tp": 236, "fn_missed": 11, "fp_false_alarm": 10, "recall_pct": 95.55, "precision_pct": 95.93, "f1_pct": 95.74}, "THUONG": {"support": 233, "tp": 222, "fn_missed": 11, "fp_false_alarm": 2, "recall_pct": 95.28, "precision_pct": 99.11, "f1_pct": 97.16}}, "confusion_matrix": {"KHAN_CAP": {"KHAN_CAP": 118, "CAO": 2, "THUONG": 0, "INVALID": 0}, "CAO": {"KHAN_CAP": 9, "CAO": 236, "THUONG": 2, "INVALID": 0}, "THUONG": {"KHAN_CAP": 3, "CAO": 8, "THUONG": 222, "INVALID": 0}}, "don_vi_exact_match_pct": 92.33, "don_vi_mean_jaccard_pct": 95.53, "gbnf_compliance_pct": 100.0, "latency_avg_s": 15.982, "latency_p50_s": 15.964, "latency_p95_s": 18.382, "latency_p99_s": 19.724, "prefill_avg_tps": 41.73, "decode_avg_tps": 5.49, "power_avg_W": 4.45, "power_peak_W": 6.04, "energy_avg_J_per_report": 71.06, "energy_total_J": 42635.33, "comparison_vs_cpu": {"cpu_samples": 100, "common_samples": 100, "fpga_cpu_label_agreement_pct": 100.0, "cpu_latency_avg_s": 62.956, "cpu_prefill_avg_tps": 8.65, "cpu_power_avg_W": 4.29, "cpu_energy_avg_J_per_report": 269.88, "end_to_end_speedup_x": 3.94, "prefill_speedup_x": 4.82, "energy_saving_pct": 73.67}}, "cpu_100": {"total_samples": 100, "ok_samples": 100, "failed_samples": 0, "overall_accuracy_pct": 96.0, "correct_count": 96, "macro_f1_pct": 96.05, "per_class": {"KHAN_CAP": {"support": 24, "tp": 23, "fn_missed": 1, "fp_false_alarm": 1, "recall_pct": 95.83, "precision_pct": 95.83, "f1_pct": 95.83}, "CAO": {"support": 43, "tp": 41, "fn_missed": 2, "fp_false_alarm": 2, "recall_pct": 95.35, "precision_pct": 95.35, "f1_pct": 95.35}, "THUONG": {"support": 33, "tp": 32, "fn_missed": 1, "fp_false_alarm": 1, "recall_pct": 96.97, "precision_pct": 96.97, "f1_pct": 96.97}}, "confusion_matrix": {"KHAN_CAP": {"KHAN_CAP": 23, "CAO": 1, "THUONG": 0, "INVALID": 0}, "CAO": {"KHAN_CAP": 1, "CAO": 41, "THUONG": 1, "INVALID": 0}, "THUONG": {"KHAN_CAP": 0, "CAO": 1, "THUONG": 32, "INVALID": 0}}, "don_vi_exact_match_pct": 90.0, "don_vi_mean_jaccard_pct": 95.0, "gbnf_compliance_pct": 100.0, "latency_avg_s": 62.956, "latency_p50_s": 63.486, "latency_p95_s": 66.97, "latency_p99_s": 67.762, "prefill_avg_tps": 8.65, "decode_avg_tps": 5.49, "power_avg_W": 4.29, "power_peak_W": 6.02, "energy_avg_J_per_report": 269.88, "energy_total_J": 26987.51}};
 
       const UNIT_LABELS = {
         DIEN_LUC: 'Điện lực',
@@ -2036,195 +1089,139 @@
         GIAO_THONG: 'Giao thông'
       };
 
-      const PIPELINE_STAGES = [
+      const STAGES = [
         {
-          title: 'Tầng 1: Tiền xử lý Lai Hybrid Neuro-Symbolic trên ARM (< 0,2 ms)',
-          desc: 'Thay vì nhồi quy tắc tĩnh dài ~800 token gây loãng chú ý trên mô hình 0.5B (chỉ đạt 50–60% Accuracy), hệ thống sử dụng bộ truy xuất TF-IDF (unigram + bigram) kết hợp trọng số từ khóa nghiệp vụ để rút đúng 3 hồ sơ SOP sát nhất từ kho 12 SOP tổng quát, xếp hồ sơ tương đồng nhất ngay sát tin báo (tận dụng recency bias) và đính kèm 1 dòng Keyword Pre-Tagger.',
-          specs: [
-            ['Độ trễ tiền xử lý ARM', '< 0.2 ms / báo cáo'],
-            ['Kho tri thức nghiệp vụ', '12 hồ sơ SOP tổng quát'],
-            ['Số mẫu Few-Shot động', 'Top-3 SOP tương đồng nhất'],
-            ['Mức cải thiện Accuracy', '50–60% → 96.00%']
-          ]
+          title: '1. Truy xuất SOP bằng RAG trên ARM (< 0,2 ms)',
+          desc: 'Bộ lọc TF-IDF rút đúng 3 hồ sơ tình huống tương đồng nhất từ kho 12 SOP và gắn dòng gợi ý từ khóa, giúp mô hình nhỏ 0.5B nâng độ chính xác từ 50–60% lên 96,00%.',
+          specs: [['Thời gian ARM', '< 0.2 ms'], ['Độ chính xác', '96.00% (576/600)']]
         },
         {
-          title: 'Tầng 2: Quản lý phiên PTY Cô lập, điểm ngọt pp512 & Auto-Recycle',
-          desc: 'Tiến trình llama-cli được duy trì sống trong PTY cô lập để giữ ấm vùng đệm trọng số 768 MiB. Mỗi lượt truy vấn nạp trọn gói ~500 token ngữ cảnh qua /read rồi /clear sạch (loại bỏ lỗi fallback small_m của cờ -sysf), kết hợp cơ chế tái tạo phiên tự động sau mỗi ~200 truy vấn để tránh phân mảnh bộ đệm dài hạn.',
-          specs: [
-            ['Kích thước Batch / Micro-batch', '-b 1024 -ub 1024 (pp512)'],
-            ['Cửa sổ ngữ cảnh / Sinh tối đa', '-c 2048 / -n 32 tokens'],
-            ['Chống phân mảnh dài hạn', 'Auto-Recycle chu kỳ ~200 mẫu'],
-            ['Độ ổn định trên 600 mẫu', '0 lỗi / 32.1 – 46.8 t/s']
-          ]
+          title: '2. Đóng gói trọn lô pp512 trong PTY cô lập',
+          desc: 'Giữ tiến trình llama-cli sống để duy trì bộ đệm trọng số 768 MiB, nạp trọn ~500 token ngữ cảnh mỗi lượt để luôn tận dụng tối đa mảng phần cứng FPGA.',
+          specs: [['Bộ đệm trọng số', '768 MiB persistent'], ['Batch cấu hình', '-b 1024 -ub 1024']]
         },
         {
-          title: 'Tầng 3: Tăng tốc phần cứng IP FPGA GEMM_V2_1 & Coherent DMA',
-          desc: 'Toàn bộ phép nhân ma trận–ma trận (GEMM) của pha Prefill được chuyển xuống lõi tăng tốc phần cứng GEMM_V2_1 trên vùng logic khả trình (PL) của Kria KV260 thông qua driver bộ nhớ đồng bộ /dev/gemm_dma_buf_v21. Chế độ APPROX_INT8=0 bảo đảm không dùng xấp xỉ, giữ độ chính xác ngang tuyệt đối CPU ARM.',
-          specs: [
-            ['Tốc độ Prefill thực đo', '41.73 t/s (Đỉnh 46.8 t/s)'],
-            ['Bộ đệm trọng số bền vững', '768 MiB (bypass = 0)'],
-            ['Chế độ bảo toàn độ chính xác', 'APPROX_INT8 = 0 (0% suy hao)'],
-            ['Hiệu suất năng lượng', '9.38 t/s/W (4.65× CPU)']
-          ]
+          title: '3. Tăng tốc nhân ma trận trên IP FPGA GEMM_V2_1',
+          desc: 'Chuyển toàn bộ phép nhân ma trận GEMM của pha Prefill sang phần cứng FPGA qua Coherent DMA ở chế độ không xấp xỉ (APPROX_INT8=0), đạt 41,73 t/s.',
+          specs: [['Prefill tăng tốc', '41.73 t/s (4.82× CPU)'], ['Sai số vs CPU', '0% (100/100 khớp)']]
         },
         {
-          title: 'Tầng 4: Khóa cứng cú pháp GBNF & Giám sát năng lượng INA260',
-          desc: 'Bộ lọc ngữ pháp triage_compact_v3.gbnf kết hợp tham số tất định --temp 0 --repeat-penalty 1.0 ép mô hình chỉ sinh đúng 1 dòng cấu trúc MUC_DO | DON_VI, rút ngắn pha Decode và đạt 100% tuân thủ định dạng để tích hợp thẳng vào dashboard điều phối. Cảm biến phần cứng INA260 đo trực tiếp công suất toàn bo mỗi 50 ms.',
-          specs: [
-            ['Tỷ lệ tuân thủ định dạng GBNF', '100.00% (600/600 & 100/100)'],
-            ['Tham số suy luận tất định', '--temp 0 --repeat-penalty 1.0'],
-            ['Cảm biến công suất phần cứng', 'INA260 (lấy mẫu 50 ms)'],
-            ['Công suất / Năng lượng TB', '4.45 W • 71.06 J / báo cáo']
-          ]
+          title: '4. Khóa cú pháp GBNF & Đo điện INA260',
+          desc: 'Ngữ pháp GBNF ép đầu ra đúng 1 dòng MUC_DO | DON_VI (tuân thủ 100%) để phần mềm điều phối đọc tự động. Cảm biến INA260 xác thực mức tiêu thụ chỉ 71,06 J/tin.',
+          specs: [['Tuân thủ GBNF', '100.00%'], ['Năng lượng / tin', '71.06 J (-73.7%)']]
         }
       ];
 
-      const BENCH_DATA = {
+      const BENCH_SCOPES = {
         global: {
-          label: '600 FPGA vs 100 CPU',
-          fpgaPre: 41.73, cpuPre: 8.65,
-          fpgaLat: 15.982, cpuLat: 62.956,
-          fpgaEng: 71.06, cpuEng: 269.88,
-          fpgaPerfW: 9.38, cpuPerfW: 2.02,
-          preX: '4.82×', e2eX: '3.94×', engPct: '73.67%', perfWX: '4.65×'
+          fpgaPre: 41.73, cpuPre: 8.65, preX: '4.82×',
+          fpgaLat: 15.98, cpuLat: 62.96, e2eX: '3.94×',
+          fpgaEng: 71.06, cpuEng: 269.88, engSave: '-73.7%',
+          fpgaPerfW: 9.38, cpuPerfW: 2.02, perfWX: '4.65×',
+          fpgaSla: '99.17%', fpgaRph: '225.3 tin/h', fpgaWh1k: '19.74 Wh'
         },
         matched: {
-          label: 'Khớp cặp 1:1 (100 mẫu chung)',
-          fpgaPre: 42.98, cpuPre: 8.65,
-          fpgaLat: 15.674, cpuLat: 62.956,
-          fpgaEng: 69.71, cpuEng: 269.88,
-          fpgaPerfW: 9.66, cpuPerfW: 2.02,
-          preX: '4.97×', e2eX: '4.02×', engPct: '74.17%', perfWX: '4.79×'
+          fpgaPre: 42.98, cpuPre: 8.65, preX: '4.97×',
+          fpgaLat: 15.67, cpuLat: 62.96, e2eX: '4.02×',
+          fpgaEng: 69.71, cpuEng: 269.88, engSave: '-74.2%',
+          fpgaPerfW: 9.66, cpuPerfW: 2.02, perfWX: '4.79×',
+          fpgaSla: '100.0%', fpgaRph: '229.7 tin/h', fpgaWh1k: '19.36 Wh'
         }
       };
 
       const $ = (id) => document.getElementById(id);
       const navBtns = document.querySelectorAll('.nav-btn');
-      const tabViews = {
+      const tabs = {
         overview: $('tab-overview'),
         architecture: $('tab-architecture'),
         demo: $('tab-demo'),
-        benchmark: $('tab-benchmark'),
-        verification: $('tab-verification')
+        benchmark: $('tab-benchmark')
       };
 
       function switchTab(name) {
-        if (!tabViews[name]) return;
+        if (!tabs[name]) return;
         navBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-        Object.keys(tabViews).forEach((k) => tabViews[k].classList.toggle('hidden', k !== name));
+        Object.keys(tabs).forEach((k) => tabs[k].classList.toggle('hidden', k !== name));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       navBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.querySelectorAll('[data-jump]').forEach((b) => {
-        b.addEventListener('click', () => switchTab(b.dataset.jump));
-      });
-
-      function copyTextSafe(text, btn) {
-        if (!text || text === '—') return;
-        const orig = btn.textContent;
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); btn.textContent = 'Đã chép'; } catch (e) { btn.textContent = 'Lỗi'; }
-        document.body.removeChild(ta);
-        setTimeout(() => { btn.textContent = orig; }, 1300);
-      }
+      document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.jump)));
 
       function updateRoi() {
         const vol = Number($('roi-vol').value);
         const sites = Number($('roi-sites').value);
-        const ups = Number($('roi-ups').value);
-
         $('roi-vol-val').textContent = `${vol} tin / giờ`;
         $('roi-sites-val').textContent = `${sites} trạm`;
-        $('roi-ups-val').textContent = `${ups} Wh`;
 
-        const cpuPerBoard = 57.18;
-        const fpgaPerBoard = 225.25;
-        const cpuBoardsPerSite = Math.ceil(vol / cpuPerBoard);
-        const fpgaBoardsPerSite = Math.ceil(vol / fpgaPerBoard);
-        const cpuTotalBoards = cpuBoardsPerSite * sites;
-        const fpgaTotalBoards = fpgaBoardsPerSite * sites;
-        const savedBoards = cpuTotalBoards - fpgaTotalBoards;
-        const savedPct = Math.round((savedBoards / cpuTotalBoards) * 100);
+        const cpuBoards = Math.ceil(vol / 57.18) * sites;
+        const fpgaBoards = Math.ceil(vol / 225.25) * sites;
+        const saved = cpuBoards - fpgaBoards;
+        const savedPct = Math.round((saved / cpuBoards) * 100);
 
-        const totalReportsHr = vol * sites;
-        const cpuWhHr = (totalReportsHr * 269.88) / 3600;
-        const fpgaWhHr = (totalReportsHr * 71.06) / 3600;
-        const savedWhHr = cpuWhHr - fpgaWhHr;
+        const totalHr = vol * sites;
+        const cpuWh = (totalHr * 269.88) / 3600;
+        const fpgaWh = (totalHr * 71.06) / 3600;
 
-        const cpuUpsCap = Math.floor((ups * 3600) / 269.88);
-        const fpgaUpsCap = Math.floor((ups * 3600) / 71.06);
+        $('roi-cpu-boards').textContent = `${cpuBoards} bo`;
+        $('roi-fpga-boards').textContent = `${fpgaBoards} bo`;
+        $('roi-cpu-wh').textContent = `${cpuWh.toFixed(1)} Wh`;
+        $('roi-fpga-wh').textContent = `${fpgaWh.toFixed(1)} Wh`;
 
-        $('roi-cpu-boards').textContent = `${cpuTotalBoards} bo`;
-        $('roi-fpga-boards').textContent = `${fpgaTotalBoards} bo`;
-        $('roi-cpu-wh').textContent = `${cpuWhHr.toFixed(1)} Wh`;
-        $('roi-fpga-wh').textContent = `${fpgaWhHr.toFixed(1)} Wh`;
-        $('roi-cpu-cap').textContent = `${cpuUpsCap.toLocaleString('vi-VN')} tin`;
-        $('roi-fpga-cap').textContent = `${fpgaUpsCap.toLocaleString('vi-VN')} tin`;
-
-        $('roi-summary').innerHTML =
-          `Với quy mô <strong>${totalReportsHr.toLocaleString('vi-VN')} tin/giờ</strong> trên ${sites} trạm, <strong>IP FPGA GEMM_V2_1</strong> giúp cắt giảm <strong>${savedBoards} bo mạch KV260 (-${savedPct}% chi phí đầu tư phần cứng)</strong>, tiết kiệm <strong>${savedWhHr.toFixed(1)} Wh</strong> điện mỗi giờ cao điểm và kéo dài năng lực xử lý trên pin/UPS gấp <strong>3,80&times;</strong>.`;
+        $('roi-summary').innerHTML = `Dùng <strong>IP FPGA GEMM_V2_1</strong> giảm <strong>${saved} bo KV260 (-${savedPct}% phần cứng)</strong> và tiết kiệm <strong>${(cpuWh - fpgaWh).toFixed(1)} Wh</strong> điện mỗi giờ cao điểm.`;
       }
 
-      ['roi-vol', 'roi-sites', 'roi-ups'].forEach((id) => $(id).addEventListener('input', updateRoi));
+      $('roi-vol').addEventListener('input', updateRoi);
+      $('roi-sites').addEventListener('input', updateRoi);
 
-      function renderPipeStage(idx) {
-        const st = PIPELINE_STAGES[idx];
-        document.querySelectorAll('#pipe-steps .pipe-node').forEach((n, i) => n.classList.toggle('active', i === idx));
+      function renderStage(idx) {
+        const s = STAGES[idx];
+        document.querySelectorAll('#pipe-steps .step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
         $('pipe-detail').innerHTML = `
           <div>
-            <h3>${st.title}</h3>
-            <p>${st.desc}</p>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
           </div>
-          <div class="pipe-specs">
-            ${st.specs.map(([k, v]) => `<div class="pipe-spec-item"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+          <div class="spec-list">
+            ${s.specs.map(([k, v]) => `<div class="spec-item"><span>${k}</span><strong>${v}</strong></div>`).join('')}
           </div>
         `;
       }
 
-      document.querySelectorAll('#pipe-steps .pipe-node').forEach((n) => {
-        n.addEventListener('click', () => renderPipeStage(Number(n.dataset.stage)));
+      document.querySelectorAll('#pipe-steps .step-btn').forEach((b) => {
+        b.addEventListener('click', () => renderStage(Number(b.dataset.stage)));
       });
 
-      const DEMO_IDS = ['R0048', 'R0028', 'R0175', 'R0167', 'R0214', 'R0044'];
-      const demoSamplesEl = $('demo-samples');
       let raceTimer = null;
 
-      function buildDemoSamples() {
-        demoSamplesEl.innerHTML = '';
-        DEMO_IDS.forEach((pid, idx) => {
-          const rec = VERIFIED_RECORDS.find((r) => r.id === pid);
-          if (!rec) return;
+      function buildSamples() {
+        const wrap = $('demo-samples');
+        wrap.innerHTML = '';
+        DEMO_RECORDS.forEach((rec) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'sample-btn';
-          const tagCls = rec.gtLabel === 'KHAN_CAP' ? 'crit' : rec.gtLabel === 'CAO' ? 'high' : '';
           btn.innerHTML = `
-            <span class="sample-tag ${tagCls}">MẪU ${idx + 1} (${rec.id}) &bull; ${rec.gtLabel}</span>
+            <span class="sample-tag ${rec.label}">${rec.id} &bull; ${rec.label}</span>
             <span class="sample-text">${rec.message}</span>
           `;
           btn.addEventListener('click', () => {
             $('demo-input').value = rec.message;
-            runDemoRace();
+            runRace();
           });
-          demoSamplesEl.appendChild(btn);
+          wrap.appendChild(btn);
         });
       }
 
-      function classifyCustomVietnamese(message) {
-        const t = message.toLowerCase();
+      function classifyCustom(msg) {
+        const t = msg.toLowerCase();
         const has = (arr) => arr.some((k) => t.includes(k));
-        const isElec = has(['điện', 'cột điện', 'dây điện', 'rò điện', 'rò rỉ', 'tia lửa', 'chập điện', 'biến áp', 'day dien', 'cot dien', 'chap dien']);
-        const isRescue = has(['mắc kẹt', 'bị kẹt', 'bị đè', 'đè trúng', 'đè sập', 'sụt lún', 'cứu hộ', 'mac ket', 'cuu ho', 'sut lun']);
-        const isHigh = has(['ngập sâu', 'ngập nặng', 'nửa bánh xe', 'lút pô', 'chết máy', 'tắc cống', 'nghẹt rác', 'kẹt xe', 'ùn tắc', 'cây đổ', 'chắn ngang', '40cm', '35cm', 'ngap sau', 'chet may']);
-        const isWater = has(['ngập', 'nước', 'cống', 'vũng nước', 'ngap', 'nuoc', 'cong']);
-        const isTree = has(['cây', 'nhánh cây', 'thân cây', 'cay']);
-        const isTraffic = has(['chết máy', 'kẹt xe', 'ùn tắc', 'chắn ngang', 'chắn hết', 'làn xe', 'rơi xuống', 'ket xe', 'un tac']);
+        const isElec = has(['điện', 'cột điện', 'dây điện', 'rò điện', 'tia lửa', 'chập điện', 'biến áp']);
+        const isRescue = has(['mắc kẹt', 'bị kẹt', 'bị đè', 'đè sập', 'sụt lún', 'cứu hộ']);
+        const isHigh = has(['ngập sâu', 'ngập nặng', 'nửa bánh xe', 'lút pô', 'chết máy', 'tắc cống', 'kẹt xe', 'ùn tắc', 'cây đổ', 'chắn ngang']);
+        const isWater = has(['ngập', 'nước', 'cống', 'vũng nước']);
+        const isTree = has(['cây', 'nhánh cây', 'thân cây']);
+        const isTraffic = has(['chết máy', 'kẹt xe', 'ùn tắc', 'chắn ngang', 'rơi xuống']);
 
         let label = 'THUONG';
         if (isElec || isRescue) label = 'KHAN_CAP';
@@ -2234,117 +1231,70 @@
         if (isElec) units.push('DIEN_LUC');
         if (isRescue) units.push('CUU_HO');
         if (isWater) units.push('THOAT_NUOC');
-        if (isTree && (label !== 'THUONG' || has(['cành', 'cây đổ', 'cây xanh']))) units.push('CAY_XANH');
+        if (isTree && label !== 'THUONG') units.push('CAY_XANH');
         if (isTraffic && label !== 'THUONG') units.push('GIAO_THONG');
-        if (units.length === 0) units.push('THOAT_NUOC');
+        if (!units.length) units.push('THOAT_NUOC');
 
         const donVi = units.slice(0, 3);
-        const fpgaLat = label === 'KHAN_CAP' ? 16.58 : label === 'CAO' ? 16.42 : 15.21;
-        const cpuLat = label === 'KHAN_CAP' ? 64.93 : label === 'CAO' ? 64.12 : 60.00;
-        const fpgaPwr = 4.45;
-        const cpuPwr = 4.29;
+        const fLat = label === 'KHAN_CAP' ? 16.58 : label === 'CAO' ? 16.42 : 15.21;
+        const cLat = label === 'KHAN_CAP' ? 64.93 : label === 'CAO' ? 64.12 : 60.00;
         return {
-          id: 'CUSTOM',
-          message,
-          predLabel: label,
-          predUnits: donVi,
+          id: 'Tự nhập',
+          message: msg,
+          label,
+          units: donVi,
           raw: `MUC_DO: ${label} | DON_VI: ${donVi.join(', ')}`,
-          verified: false,
-          fpga: { lat: fpgaLat, pre: 41.7, dec: 5.49, pwr: fpgaPwr, eng: Number((fpgaLat * fpgaPwr).toFixed(2)) },
-          cpu: { lat: cpuLat, pre: 8.65, dec: 5.49, pwr: cpuPwr, eng: Number((cpuLat * cpuPwr).toFixed(2)) }
+          fpga: { lat: fLat, pre: 41.7, pwr: 4.45, eng: Number((fLat * 4.45).toFixed(2)) },
+          cpu: { lat: cLat, pre: 8.65, pwr: 4.29, eng: Number((cLat * 4.29).toFixed(2)) }
         };
       }
 
-      function getDispatchAction(label, units) {
-        const has = (u) => units.includes(u);
-        if (label === 'KHAN_CAP') {
-          if (has('DIEN_LUC') && has('CUU_HO')) return 'Cắt điện khẩn cấp khu vực và điều động đội cứu hộ giải cứu người mắc kẹt';
-          if (has('DIEN_LUC') && has('GIAO_THONG')) return 'Cô lập nguồn điện khẩn cấp, đặt rào cảnh báo và phân luồng tránh khu vực ngập';
-          if (has('DIEN_LUC')) return 'Cắt điện khẩn cấp, phong tỏa an toàn xung quanh trụ/dây điện sự cố';
-          return 'Điều động lực lượng cứu hộ khẩn cấp tiếp cận hiện trường giải cứu người gặp nạn';
-        }
-        if (label === 'CAO') {
-          if (has('CAY_XANH')) return 'Điều đội công viên cây xanh cưa dọn thân cây chắn đường và phân luồng giao thông';
-          if (has('GIAO_THONG')) return 'Khơi thông miệng cống, bơm tiêu thoát nước và điều tiết phương tiện qua điểm ngập';
-          return 'Khơi thông rác bịt miệng cống và hỗ trợ tiêu thoát nước khu vực ngập sâu';
-        }
-        return 'Ghi nhận điểm đọng nước nhẹ lên bản đồ theo dõi, chưa cần điều động khẩn cấp';
-      }
+      function showResult(rec) {
+        $('demo-result-head').textContent = rec.id === 'Tự nhập' ? 'Kết quả ước lượng từ mô hình V2.1' : `Kết quả đo thật 1:1 (${rec.id})`;
+        $('demo-priority').className = `priority-banner ${rec.label}`;
+        $('demo-level').textContent = rec.label;
 
-      function getSopHint(label, units) {
-        const has = (u) => units.includes(u);
-        if (label === 'KHAN_CAP' && has('DIEN_LUC') && has('CUU_HO')) return 'Top-1 SOP: Sự cố điện nguy hiểm (đứt dây / tóe tia lửa) kèm người mắc kẹt → KHAN_CAP [DIEN_LUC, CUU_HO]';
-        if (label === 'KHAN_CAP' && has('DIEN_LUC') && has('THOAT_NUOC')) return 'Top-1 SOP: Ngập sâu chết máy kết hợp cột điện ngã / dây điện rò → KHAN_CAP [DIEN_LUC, THOAT_NUOC, GIAO_THONG]';
-        if (label === 'KHAN_CAP' && has('DIEN_LUC')) return 'Top-1 SOP: Chập trụ biến áp / dây điện trung thế đứt tóe tia lửa → KHAN_CAP [DIEN_LUC]';
-        if (label === 'KHAN_CAP') return 'Top-1 SOP: Cây đổ đè sập / hố sụt lún / ngập hầm có người bị kẹt → KHAN_CAP [CUU_HO]';
-        if (label === 'CAO' && has('CAY_XANH')) return 'Top-1 SOP: Cây xanh / nhánh cây lớn đổ chắn ngang lòng đường gây ùn tắc → CAO [CAY_XANH, GIAO_THONG]';
-        if (label === 'CAO') return 'Top-1 SOP: Mặt đường ngập sâu 35–45 cm, cống tắc rác, xe chết máy kẹt xe → CAO [THOAT_NUOC, GIAO_THONG]';
-        return 'Top-1 SOP: Đọng vũng nước mưa nông 5–10 cm ven lề, xe qua lại bình thường → THUONG [THOAT_NUOC]';
-      }
+        const ratio = (rec.cpu.lat / rec.fpga.lat).toFixed(2);
+        const save = (((rec.cpu.eng - rec.fpga.eng) / rec.cpu.eng) * 100).toFixed(1);
+        $('demo-gain').textContent = `Nhanh hơn ${ratio}× • Tiết kiệm ${save}% điện`;
 
-      function applyDemoResult(rec) {
-        $('demo-source-badge').textContent = rec.verified === false
-          ? 'Ước lượng từ mô hình thực đo V2.1'
-          : `Bản ghi đo thật 1:1 (${rec.id})`;
-        $('demo-priority-box').className = `priority-box ${rec.predLabel}`;
-        $('demo-level').textContent = rec.predLabel;
-
-        const e2eRatio = (rec.cpu.lat / rec.fpga.lat).toFixed(2);
-        const engSave = (((rec.cpu.eng - rec.fpga.eng) / rec.cpu.eng) * 100).toFixed(1);
-        $('demo-match-badge').textContent = 'FPGA = CPU (100% khớp)';
-        $('demo-speedup-line').textContent = `Nhanh hơn ${e2eRatio}× • Tiết kiệm ${engSave}% điện năng`;
-
-        const unitsEl = $('demo-units');
-        unitsEl.innerHTML = '';
-        rec.predUnits.forEach((u) => {
-          const chip = document.createElement('span');
-          chip.className = 'unit-chip';
-          chip.innerHTML = `<strong>${u}</strong>${UNIT_LABELS[u] || u}`;
-          unitsEl.appendChild(chip);
-        });
-
-        $('demo-dispatch').textContent = getDispatchAction(rec.predLabel, rec.predUnits);
-        $('demo-sop').textContent = getSopHint(rec.predLabel, rec.predUnits);
+        $('demo-units').innerHTML = rec.units.map((u) => `<span class="unit-chip"><strong>${u}</strong>${UNIT_LABELS[u] || u}</span>`).join('');
         $('demo-raw').textContent = rec.raw;
       }
 
-      function runDemoRace() {
+      function runRace() {
         const msg = ($('demo-input').value || '').trim();
         if (!msg) return;
         if (raceTimer) clearInterval(raceTimer);
 
-        const matched = VERIFIED_RECORDS.find((r) => r.message.trim() === msg);
-        const rec = matched ? Object.assign({ verified: true }, matched) : classifyCustomVietnamese(msg);
-        applyDemoResult(rec);
+        const rec = DEMO_RECORDS.find((r) => r.message.trim() === msg) || classifyCustom(msg);
+        showResult(rec);
 
-        const speedFactor = 10;
         const start = performance.now();
-        $('race-fpga-status').textContent = 'Đang chạy GEMM...';
-        $('race-cpu-status').textContent = 'Đang chạy ARM A53...';
+        $('race-fpga-status').textContent = 'Đang chạy...';
+        $('race-cpu-status').textContent = 'Đang chạy...';
         $('race-fpga-fill').style.width = '0%';
         $('race-cpu-fill').style.width = '0%';
 
         raceTimer = setInterval(() => {
-          const simSec = ((performance.now() - start) / 1000) * speedFactor;
+          const t = ((performance.now() - start) / 1000) * 10;
 
-          const fPct = Math.min(100, (simSec / rec.fpga.lat) * 100);
-          const fNow = Math.min(rec.fpga.lat, simSec);
+          const fPct = Math.min(100, (t / rec.fpga.lat) * 100);
+          const fNow = Math.min(rec.fpga.lat, t);
           $('race-fpga-fill').style.width = `${fPct.toFixed(1)}%`;
           $('race-fpga-lat').textContent = `${fNow.toFixed(2)} s`;
           $('race-fpga-pre').textContent = `${rec.fpga.pre.toFixed(1)} t/s`;
-          $('race-fpga-pwr').textContent = `${rec.fpga.pwr.toFixed(2)} W`;
-          $('race-fpga-eng').textContent = `${(fNow * rec.fpga.pwr).toFixed(2)} J`;
-          if (fPct >= 100) $('race-fpga-status').textContent = '✓ Hoàn tất trước!';
+          $('race-fpga-eng').textContent = `${(fNow * rec.fpga.pwr).toFixed(1)} J`;
+          if (fPct >= 100) $('race-fpga-status').textContent = '✓ Xong trước';
 
-          const cPct = Math.min(100, (simSec / rec.cpu.lat) * 100);
-          const cNow = Math.min(rec.cpu.lat, simSec);
+          const cPct = Math.min(100, (t / rec.cpu.lat) * 100);
+          const cNow = Math.min(rec.cpu.lat, t);
           $('race-cpu-fill').style.width = `${cPct.toFixed(1)}%`;
           $('race-cpu-lat').textContent = `${cNow.toFixed(2)} s`;
           $('race-cpu-pre').textContent = `${rec.cpu.pre.toFixed(1)} t/s`;
-          $('race-cpu-pwr').textContent = `${rec.cpu.pwr.toFixed(2)} W`;
-          $('race-cpu-eng').textContent = `${(cNow * rec.cpu.pwr).toFixed(2)} J`;
+          $('race-cpu-eng').textContent = `${(cNow * rec.cpu.pwr).toFixed(1)} J`;
           if (cPct >= 100) {
-            $('race-cpu-status').textContent = 'Hoàn tất (Chậm hơn)';
+            $('race-cpu-status').textContent = 'Hoàn tất';
             $('race-fpga-eng').textContent = `${rec.fpga.eng.toFixed(2)} J`;
             $('race-cpu-eng').textContent = `${rec.cpu.eng.toFixed(2)} J`;
             clearInterval(raceTimer);
@@ -2353,155 +1303,78 @@
         }, 45);
       }
 
-      $('btn-run-race').addEventListener('click', runDemoRace);
-      $('btn-demo-clear').addEventListener('click', () => {
-        $('demo-input').value = '';
-        $('demo-input').focus();
+      $('btn-run-race').addEventListener('click', runRace);
+      $('btn-demo-clear').addEventListener('click', () => { $('demo-input').value = ''; $('demo-input').focus(); });
+      $('btn-demo-copy').addEventListener('click', () => {
+        const btn = $('btn-demo-copy');
+        const ta = document.createElement('textarea');
+        ta.value = $('demo-raw').textContent;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); btn.textContent = 'Đã chép'; } catch (e) {}
+        document.body.removeChild(ta);
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1200);
       });
-      $('btn-demo-copy').addEventListener('click', () => copyTextSafe($('demo-raw').textContent, $('btn-demo-copy')));
 
-      function renderBenchmarkScope(scope) {
-        const d = BENCH_DATA[scope];
+      function renderBenchmark(scope) {
+        const d = BENCH_SCOPES[scope];
         document.querySelectorAll('[data-bench-scope]').forEach((b) => b.classList.toggle('active', b.dataset.benchScope === scope));
-        $('bench-chart-meta').textContent = d.label;
-
-        $('bench-kpis').innerHTML = `
-          <div class="kpi-card">
-            <div class="kpi-k">Prefill Speedup</div>
-            <div class="kpi-v-row"><span class="kpi-v tech">${d.preX}</span><span class="kpi-tag">${d.fpgaPre} vs ${d.cpuPre} t/s</span></div>
-            <div class="kpi-sub">Tăng tốc trực tiếp pha GEMM trên IP phần cứng</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-k">End-to-End Speedup</div>
-            <div class="kpi-v-row"><span class="kpi-v">${d.e2eX}</span><span class="kpi-tag">${d.fpgaLat.toFixed(2)} vs ${d.cpuLat.toFixed(2)} s</span></div>
-            <div class="kpi-sub">Tổng thời gian nhận tin → xuất chuẩn GBNF</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-k">Tiết kiệm Năng lượng</div>
-            <div class="kpi-v-row"><span class="kpi-v ok">-${d.engPct}</span><span class="kpi-tag">${d.fpgaEng} vs ${d.cpuEng} J</span></div>
-            <div class="kpi-sub">Đo trực tiếp từ cảm biến phần cứng INA260</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-k">Hiệu suất / Watt</div>
-            <div class="kpi-v-row"><span class="kpi-v tech">${d.perfWX}</span><span class="kpi-tag">${d.fpgaPerfW} vs ${d.cpuPerfW} t/s/W</span></div>
-            <div class="kpi-sub">Tối ưu vận hành nguồn pin &amp; UPS ngoài hiện trường</div>
-          </div>
-        `;
 
         const bars = [
-          {
-            title: 'Tốc độ Prefill (t/s) — Cao hơn tốt hơn',
-            gain: `FPGA nhanh hơn ${d.preX}`,
-            fpgaVal: `${d.fpgaPre} t/s`, cpuVal: `${d.cpuPre} t/s`,
-            fpgaPct: 100, cpuPct: (d.cpuPre / d.fpgaPre) * 100, cls: 'fpga'
-          },
-          {
-            title: 'Độ trễ trung bình / báo cáo (s) — Thấp hơn tốt hơn',
-            gain: `Giảm ${((1 - d.fpgaLat / d.cpuLat) * 100).toFixed(1)}% độ trễ`,
-            fpgaVal: `${d.fpgaLat.toFixed(2)} s`, cpuVal: `${d.cpuLat.toFixed(2)} s`,
-            fpgaPct: (d.fpgaLat / d.cpuLat) * 100, cpuPct: 100, cls: 'ok'
-          },
-          {
-            title: 'Năng lượng tiêu thụ / báo cáo (J) — Thấp hơn tốt hơn',
-            gain: `Tiết kiệm ${d.engPct}`,
-            fpgaVal: `${d.fpgaEng} J`, cpuVal: `${d.cpuEng} J`,
-            fpgaPct: (d.fpgaEng / d.cpuEng) * 100, cpuPct: 100, cls: 'ok'
-          },
-          {
-            title: 'Hiệu suất năng lượng (Prefill t/s / Watt) — Cao hơn tốt hơn',
-            gain: `Hiệu quả gấp ${d.perfWX}`,
-            fpgaVal: `${d.fpgaPerfW} t/s/W`, cpuVal: `${d.cpuPerfW} t/s/W`,
-            fpgaPct: 100, cpuPct: (d.cpuPerfW / d.fpgaPerfW) * 100, cls: 'fpga'
-          }
+          { name: 'Tốc độ Prefill (t/s)', gain: `Nhanh hơn ${d.preX}`, fVal: `${d.fpgaPre} t/s`, cVal: `${d.cpuPre} t/s`, fPct: 100, cPct: (d.cpuPre / d.fpgaPre) * 100, cls: 'fpga' },
+          { name: 'Độ trễ trung bình (s)', gain: `Nhanh hơn ${d.e2eX}`, fVal: `${d.fpgaLat.toFixed(2)} s`, cVal: `${d.cpuLat.toFixed(2)} s`, fPct: (d.fpgaLat / d.cpuLat) * 100, cPct: 100, cls: 'ok' },
+          { name: 'Năng lượng / báo cáo (J)', gain: `Tiết kiệm ${d.engSave.replace('-', '')}`, fVal: `${d.fpgaEng} J`, cVal: `${d.cpuEng} J`, fPct: (d.fpgaEng / d.cpuEng) * 100, cPct: 100, cls: 'ok' },
+          { name: 'Hiệu suất / Watt (t/s/W)', gain: `Gấp ${d.perfWX}`, fVal: `${d.fpgaPerfW}`, cVal: `${d.cpuPerfW}`, fPct: 100, cPct: (d.cpuPerfW / d.fpgaPerfW) * 100, cls: 'fpga' }
         ];
 
-        $('bench-bar-chart').innerHTML = bars.map((b) => `
-          <div class="bar-metric">
-            <div class="bar-metric-head"><span>${b.title}</span><span class="bar-gain">${b.gain}</span></div>
-            <div class="bar-row">
-              <span class="bar-label">IP FPGA V2.1</span>
-              <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${b.fpgaPct.toFixed(1)}%"></div></div>
-              <span class="bar-val tech">${b.fpgaVal}</span>
+        $('bench-bars').innerHTML = bars.map((b) => `
+          <div>
+            <div class="bar-item-head"><span>${b.name}</span><span class="bar-gain">${b.gain}</span></div>
+            <div class="bar-line">
+              <span style="color:var(--accent-dark); font-weight:700;">IP FPGA</span>
+              <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${b.fPct.toFixed(1)}%"></div></div>
+              <span class="num t-accent">${b.fVal}</span>
             </div>
-            <div class="bar-row">
-              <span class="bar-label">CPU ARM A53</span>
-              <div class="bar-track"><div class="bar-fill cpu" style="width:${b.cpuPct.toFixed(1)}%"></div></div>
-              <span class="bar-val">${b.cpuVal}</span>
+            <div class="bar-line">
+              <span style="color:var(--ink-muted);">CPU ARM</span>
+              <div class="bar-track"><div class="bar-fill cpu" style="width:${b.cPct.toFixed(1)}%"></div></div>
+              <span class="num">${b.cVal}</span>
             </div>
           </div>
         `).join('');
+
+        const rows = [
+          ['Tốc độ Prefill (GEMM)', `${d.cpuPre} t/s`, `${d.fpgaPre} t/s`, d.preX],
+          ['Độ trễ trung bình / tin', `${d.cpuLat.toFixed(2)} s`, `${d.fpgaLat.toFixed(2)} s`, d.e2eX],
+          ['Tỷ lệ phản hồi < 20 s', '0.00%', d.fpgaSla, 'Đạt chuẩn'],
+          ['Lưu lượng xử lý', '57.2 tin/h', d.fpgaRph, d.e2eX],
+          ['Năng lượng / 1 báo cáo', `${d.cpuEng} J`, `${d.fpgaEng} J`, d.engSave],
+          ['Điện năng / 1.000 tin', '74.97 Wh', d.fpgaWh1k, 'Giảm 3.8×'],
+          ['Công suất TB (INA260)', '4.29 W', '4.45 W', '+0.16 W'],
+          ['Accuracy & Khớp 1:1', '96.00%', '96.00%', '100% Khớp']
+        ];
+
+        $('bench-table-body').innerHTML = rows.map(([k, c, f, g]) => `
+          <tr>
+            <td><strong>${k}</strong></td>
+            <td class="num">${c}</td>
+            <td class="num t-accent">${f}</td>
+            <td class="num t-ok">${g}</td>
+          </tr>
+        `).join('');
       }
 
-      function renderLatencyHistogramSvg() {
-        const fpgaBins = [
-          { x0: 14, x1: 15, pct: 30.2 }, { x0: 15, x1: 16, pct: 21.0 }, { x0: 16, x1: 17, pct: 30.3 },
-          { x0: 17, x1: 18, pct: 11.3 }, { x0: 18, x1: 19, pct: 4.5 }, { x0: 19, x1: 20, pct: 1.8 }, { x0: 20, x1: 21, pct: 0.8 }
-        ];
-        const cpuBins = [
-          { x0: 59, x1: 61, pct: 32.0 }, { x0: 61, x1: 63, pct: 15.0 }, { x0: 63, x1: 65, pct: 36.0 },
-          { x0: 65, x1: 67, pct: 13.0 }, { x0: 67, x1: 69, pct: 4.0 }
-        ];
-        const W = 560, H = 225, padL = 38, padR = 16, padT = 24, padB = 34;
-        const plotW = W - padL - padR, plotH = H - padT - padB;
-        const xMap = (s) => padL + ((s - 10) / 62) * plotW;
-        const yMap = (p) => padT + plotH - (p / 40) * plotH;
-
-        let rects = '';
-        fpgaBins.forEach((b) => {
-          const x = xMap(b.x0), w = Math.max(4, xMap(b.x1) - x - 1.5), y = yMap(b.pct), h = padT + plotH - y;
-          rects += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#38BDF8" opacity="0.9"><title>FPGA ${b.x0}–${b.x1}s: ${b.pct}%</title></rect>`;
-        });
-        cpuBins.forEach((b) => {
-          const x = xMap(b.x0), w = Math.max(6, xMap(b.x1) - x - 2), y = yMap(b.pct), h = padT + plotH - y;
-          rects += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#94A3B8" opacity="0.75"><title>CPU ${b.x0}–${b.x1}s: ${b.pct}%</title></rect>`;
-        });
-
-        const slaX = xMap(20);
-        const ticks = [10, 20, 30, 40, 50, 60, 70].map((t) =>
-          `<line x1="${xMap(t).toFixed(1)}" y1="${padT + plotH}" x2="${xMap(t).toFixed(1)}" y2="${padT + plotH + 5}" stroke="#2E4366"/>
-           <text x="${xMap(t).toFixed(1)}" y="${H - 10}" fill="#7F93B0" font-size="11" font-family="monospace" text-anchor="middle">${t}s</text>`
-        ).join('');
-
-        $('latency-hist-svg').innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#0A101C; border:1px solid #1F2E47; border-radius:6px;">
-            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#2E4366"/>
-            <line x1="${padL}" y1="${yMap(20)}" x2="${W - padR}" y2="${yMap(20)}" stroke="#1F2E47" stroke-dasharray="3 3"/>
-            <line x1="${padL}" y1="${yMap(40)}" x2="${W - padR}" y2="${yMap(40)}" stroke="#1F2E47" stroke-dasharray="3 3"/>
-            <text x="6" y="${yMap(20) + 4}" fill="#7F93B0" font-size="10" font-family="monospace">20%</text>
-            <text x="6" y="${yMap(40) + 4}" fill="#7F93B0" font-size="10" font-family="monospace">40%</text>
-            ${rects}
-            <line x1="${slaX.toFixed(1)}" y1="${padT}" x2="${slaX.toFixed(1)}" y2="${padT + plotH}" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <text x="${(slaX + 5).toFixed(1)}" y="${padT + 12}" fill="#34D399" font-size="11" font-weight="700" font-family="monospace">Ngưỡng 20s (99.2% FPGA)</text>
-            <text x="${xMap(16.5).toFixed(1)}" y="${padT - 7}" fill="#38BDF8" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">FPGA V2.1 (N=600)</text>
-            <text x="${xMap(63.5).toFixed(1)}" y="${padT - 7}" fill="#C2D0E3" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">CPU ARM (N=100)</text>
-            ${ticks}
-          </svg>
-        `;
-      }
-
-      document.querySelectorAll('[data-bench-scope]').forEach((b) => {
-        b.addEventListener('click', () => renderBenchmarkScope(b.dataset.benchScope));
-      });
-
-      function renderAccuracyScope(scope) {
-        const s = scope === 'fpga' ? SUMMARY_EXPORT.fpga_600 : SUMMARY_EXPORT.cpu_100;
-        document.querySelectorAll('[data-acc-scope]').forEach((b) => b.classList.toggle('active', b.dataset.accScope === scope));
-
-        $('acc-summary-meta').textContent = `Accuracy ${s.overall_accuracy_pct.toFixed(2)}% (${s.correct_count}/${s.total_samples}) • Macro-F1 ${s.macro_f1_pct.toFixed(2)}%`;
-        $('acc-unit-exact').textContent = `${s.don_vi_exact_match_pct.toFixed(2)}%`;
-        $('acc-unit-jacc').textContent = `${s.don_vi_mean_jaccard_pct.toFixed(2)}%`;
-
+      function renderAccuracy() {
+        const s = SUMMARY.fpga_600;
         const classes = ['KHAN_CAP', 'CAO', 'THUONG'];
-        $('acc-class-body').innerHTML = classes.map((c) => {
+        $('acc-body').innerHTML = classes.map((c) => {
           const p = s.per_class[c];
           return `
             <tr>
-              <td><span class="badge ${c}">${c}</span></td>
+              <td><span class="tag ${c}">${c}</span></td>
               <td class="num">${p.support}</td>
-              <td class="num hl-ok">${p.tp}</td>
-              <td class="num ${p.fn_missed > 0 && c === 'KHAN_CAP' ? 'hl-crit' : ''}">${p.fn_missed}</td>
-              <td class="num">${p.fp_false_alarm}</td>
-              <td class="num hl-fpga">${p.recall_pct.toFixed(2)}%</td>
+              <td class="num t-ok">${p.tp}</td>
+              <td class="num t-accent">${p.recall_pct.toFixed(2)}%</td>
               <td class="num">${p.precision_pct.toFixed(2)}%</td>
               <td class="num"><strong>${p.f1_pct.toFixed(2)}%</strong></td>
             </tr>
@@ -2512,23 +1385,20 @@
         $('cm-table').innerHTML = `
           <thead>
             <tr>
-              <th>Thực tế \ Dự đoán</th>
+              <th>Thực tế / Dự đoán</th>
               <th>KHAN_CAP</th>
               <th>CAO</th>
               <th>THUONG</th>
             </tr>
           </thead>
           <tbody>
-            ${classes.map((rowCls) => `
+            ${classes.map((r) => `
               <tr>
-                <th>${rowCls}</th>
-                ${classes.map((colCls) => {
-                  const val = cm[rowCls][colCls];
-                  let cls = 'cm-cell';
-                  if (rowCls === colCls) cls += ' diag';
-                  else if (val > 0 && rowCls === 'KHAN_CAP') cls += ' err-fn';
-                  else if (val > 0) cls += ' err-nz';
-                  return `<td class="${cls}">${val}</td>`;
+                <th>${r}</th>
+                ${classes.map((c) => {
+                  const v = cm[r][c];
+                  const cls = r === c ? 'cm-cell diag' : (v > 0 && r === 'KHAN_CAP' ? 'cm-cell fn' : (v > 0 ? 'cm-cell err' : 'cm-cell'));
+                  return `<td class="${cls}">${v}</td>`;
                 }).join('')}
               </tr>
             `).join('')}
@@ -2536,82 +1406,29 @@
         `;
       }
 
-      document.querySelectorAll('[data-acc-scope]').forEach((b) => {
-        b.addEventListener('click', () => renderAccuracyScope(b.dataset.accScope));
-      });
-
-      let explorerFilter = 'ALL';
-      function renderExplorer() {
-        const q = ($('explorer-search').value || '').trim().toLowerCase();
-        const filtered = VERIFIED_RECORDS.filter((r) => {
-          if (explorerFilter === 'ERR' && r.ok) return false;
-          if (['KHAN_CAP', 'CAO', 'THUONG'].includes(explorerFilter) && r.gtLabel !== explorerFilter) return false;
-          if (!q) return true;
-          return r.id.toLowerCase().includes(q)
-            || r.message.toLowerCase().includes(q)
-            || r.raw.toLowerCase().includes(q)
-            || r.gtLabel.toLowerCase().includes(q);
-        });
-
-        $('explorer-count').textContent = `Hiển thị ${filtered.length} / ${VERIFIED_RECORDS.length} mẫu đối chứng 1:1`;
-        $('explorer-body').innerHTML = filtered.map((r) => {
-          const ratio = (r.cpu.lat / r.fpga.lat).toFixed(2);
-          const predStyle = r.ok ? 'ok' : 'CAO';
-          return `
-            <tr>
-              <td class="mono" style="font-weight:700; color:var(--tech);">${r.id}</td>
-              <td style="max-width:340px; font-size:13.3px; color:var(--text-sec); line-height:1.45;">
-                ${r.message}
-                <div class="mono" style="font-size:11.5px; color:var(--ok); margin-top:4px;">${r.raw}</div>
-              </td>
-              <td>
-                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
-                  <span class="badge ${r.gtLabel}">GT: ${r.gtLabel}</span>
-                  <span class="badge ${predStyle}">${r.ok ? '✓ Đúng' : '⚠ Dự đoán: ' + r.predLabel}</span>
-                </div>
-              </td>
-              <td class="num hl-fpga">${r.fpga.lat}s<br><span style="color:var(--text-muted); font-weight:400;">${r.fpga.pre} t/s &bull; ${r.fpga.eng} J</span></td>
-              <td class="num">${r.cpu.lat}s<br><span style="color:var(--text-muted); font-weight:400;">${r.cpu.pre} t/s &bull; ${r.cpu.eng} J</span></td>
-              <td class="num hl-ok">${ratio}&times;</td>
-              <td><span class="badge ok">100% Khớp</span></td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      $('explorer-search').addEventListener('input', renderExplorer);
-      document.querySelectorAll('[data-exp-filter]').forEach((b) => {
-        b.addEventListener('click', () => {
-          explorerFilter = b.dataset.expFilter;
-          document.querySelectorAll('[data-exp-filter]').forEach((x) => x.classList.toggle('active', x === b));
-          renderExplorer();
-        });
+      document.querySelectorAll('[data-bench-scope]').forEach((b) => {
+        b.addEventListener('click', () => renderBenchmark(b.dataset.benchScope));
       });
 
       $('btn-export-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(SUMMARY_EXPORT, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(SUMMARY, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'FPGT_KV260_V2_1_Benchmark_Summary.json';
+        a.download = 'FPGT_KV260_V2_1_Benchmark.json';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
       });
 
-      // ==================== INIT ====================
       updateRoi();
-      renderPipeStage(0);
-      buildDemoSamples();
-      $('demo-input').value = VERIFIED_RECORDS[0].message;
-      applyDemoResult(Object.assign({ verified: true }, VERIFIED_RECORDS[0]));
+      renderStage(0);
+      buildSamples();
+      $('demo-input').value = DEMO_RECORDS[0].message;
+      showResult(DEMO_RECORDS[0]);
       $('race-fpga-fill').style.width = '100%';
       $('race-cpu-fill').style.width = '100%';
-      $('race-fpga-status').textContent = '✓ Hoàn tất trước!';
-      $('race-cpu-status').textContent = 'Hoàn tất (Chậm hơn)';
-      renderBenchmarkScope('global');
-      renderLatencyHistogramSvg();
-      renderAccuracyScope('fpga');
-      renderExplorer();
+      renderBenchmark('global');
+      renderAccuracy();
     })();
   </script>
 </body>
