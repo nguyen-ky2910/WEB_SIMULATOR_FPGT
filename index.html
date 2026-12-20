@@ -901,17 +901,395 @@
     }
     .lightbox-body img { max-height: 78vh; max-width: 100%; border-radius: 4px; }
 
+
+    /* ==================== CITIZEN & DISPATCH WORKSPACE ==================== */
+    .nav-pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: var(--md-code-font);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      line-height: 1;
+    }
+    .md-nav__item-btn .nav-pill-count {
+      float: right;
+      background: var(--md-accent-soft-2);
+      color: var(--md-primary-dark);
+      border: 1px solid var(--md-accent-border);
+    }
+    html[data-theme="dark"] .md-nav__item-btn .nav-pill-count { color: #7DD3FC; }
+
+    .demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 6px;
+      background: var(--md-accent-soft);
+      border: 1px solid var(--md-accent-border);
+      font-size: 0.86rem;
+      color: var(--md-fg-light);
+    }
+    .demo-banner strong { color: var(--md-primary-dark); }
+    html[data-theme="dark"] .demo-banner strong { color: #7DD3FC; }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--md-card);
+      border: 1px solid var(--md-border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      box-shadow: var(--md-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--md-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--md-border);
+    }
+
+    .preset-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .preset-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--md-border-strong);
+      background: var(--md-surface);
+      color: var(--md-fg-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+    .preset-chip:hover {
+      border-color: var(--md-primary);
+      background: var(--md-accent-soft);
+      color: var(--md-primary-dark);
+    }
+    html[data-theme="dark"] .preset-chip:hover { color: #7DD3FC; }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--md-fg-light);
+    }
+    .md-input, .md-textarea, .md-select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 6px;
+      border: 1.5px solid var(--md-border-strong);
+      background: var(--md-bg);
+      color: var(--md-fg);
+      font-family: var(--md-text-font);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .md-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .md-input:focus, .md-textarea:focus, .md-select:focus {
+      outline: none;
+      border-color: var(--md-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    html[data-theme="dark"] .md-input,
+    html[data-theme="dark"] .md-textarea,
+    html[data-theme="dark"] .md-select {
+      background: var(--md-surface);
+    }
+
+    /* Semantic Severity & Status Badges */
+    .sev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-family: var(--md-code-font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sev-KHAN_CAP { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+    .sev-CAO { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+    .sev-THUONG { background: var(--md-accent-soft-2); color: var(--md-primary-dark); border: 1px solid var(--md-accent-border); }
+    html[data-theme="dark"] .sev-KHAN_CAP { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); }
+    html[data-theme="dark"] .sev-CAO { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border-color: rgba(251, 191, 36, 0.42); }
+    html[data-theme="dark"] .sev-THUONG { color: #7DD3FC; }
+
+    .unit-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--md-code-font);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--md-surface);
+      border: 1px solid var(--md-border-strong);
+      color: var(--md-fg-light);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pending { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .status-dispatching { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+    .status-resolved { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    html[data-theme="dark"] .status-pending { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+    html[data-theme="dark"] .status-dispatching { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.35); }
+    html[data-theme="dark"] .status-resolved { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
+
+    .new-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--md-primary);
+      color: #FFFFFF;
+      font-family: var(--md-code-font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .gbnf-box {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--md-code-bg);
+      border: 1px solid var(--md-accent-border);
+      font-family: var(--md-code-font);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--md-code-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pipe-trace {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .trace-step {
+      padding: 8px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--md-border);
+      background: var(--md-surface);
+      font-family: var(--md-code-font);
+      font-size: 0.72rem;
+      color: var(--md-fg-lighter);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+    .trace-step.done {
+      border-color: var(--md-accent-border);
+      background: var(--md-accent-soft);
+      color: var(--md-primary-dark);
+    }
+    html[data-theme="dark"] .trace-step.done { color: #7DD3FC; }
+    .trace-step strong { font-size: 0.76rem; }
+
+    .safety-box {
+      padding: 12px 14px;
+      border-radius: 6px;
+      border-left: 4px solid var(--md-primary);
+      background: var(--md-accent-soft);
+      font-size: 0.88rem;
+      color: var(--md-fg-light);
+    }
+    .safety-box.urgent {
+      border-left-color: #DC2626;
+      background: #FEF2F2;
+    }
+    html[data-theme="dark"] .safety-box.urgent {
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .safety-box strong { display: block; margin-bottom: 4px; color: var(--md-fg); }
+
+    .sop-hit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      background: var(--md-surface);
+      border: 1px solid var(--md-border);
+      font-size: 0.82rem;
+    }
+    .sop-hit code { font-size: 0.75rem; }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tel-item {
+      padding: 8px 10px;
+      border-radius: 5px;
+      background: var(--md-surface);
+      border: 1px solid var(--md-border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tel-item span { font-size: 0.72rem; color: var(--md-fg-lighter); font-family: var(--md-code-font); text-transform: uppercase; }
+    .tel-item strong { font-size: 0.92rem; color: var(--md-primary-dark); font-family: var(--md-code-font); }
+    html[data-theme="dark"] .tel-item strong { color: #38BDF8; }
+
+    /* Dispatch Filters & Agency Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: var(--md-surface);
+      border: 1px solid var(--md-border);
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-controls .md-select,
+    .filter-controls .md-input {
+      width: auto;
+      min-width: 170px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+
+    .agency-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .agency-card {
+      background: var(--md-card);
+      border: 1px solid var(--md-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .agency-card:hover, .agency-card.active {
+      border-color: var(--md-primary);
+      background: var(--md-accent-soft);
+    }
+    .agency-card span { font-family: var(--md-code-font); font-size: 0.72rem; font-weight: 700; color: var(--md-fg-lighter); }
+    .agency-card strong { font-size: 0.86rem; color: var(--md-fg); }
+    .agency-card b { font-family: var(--md-code-font); font-size: 1.15rem; color: var(--md-primary-dark); }
+    html[data-theme="dark"] .agency-card b { color: #38BDF8; }
+
+    .dispatch-row-urgent {
+      background: rgba(239, 68, 68, 0.045);
+    }
+    html[data-theme="dark"] .dispatch-row-urgent {
+      background: rgba(239, 68, 68, 0.09);
+    }
+    .dispatch-row-flash {
+      animation: fadeSlide 0.35s ease;
+      box-shadow: inset 3px 0 0 var(--md-primary);
+    }
+
+    .act-btn {
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--md-primary);
+      background: var(--md-primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .act-btn:hover { background: var(--md-primary-dark); }
+    .act-btn--ok { background: #059669; border-color: #059669; }
+    .act-btn--ok:hover { background: #047857; }
+    .act-btn--ghost { background: transparent; color: var(--md-fg-light); border-color: var(--md-border-strong); }
+    .act-btn--ghost:hover { background: var(--md-surface); color: var(--md-fg); }
+
+    .kpi.kpi-urgent { border-top-color: #DC2626; }
+    .kpi.kpi-urgent .kpi-v { color: #DC2626; }
+    html[data-theme="dark"] .kpi.kpi-urgent .kpi-v { color: #F87171; }
+    .kpi.kpi-ok { border-top-color: #059669; }
+    .kpi.kpi-ok .kpi-v { color: #059669; }
+    html[data-theme="dark"] .kpi.kpi-ok .kpi-v { color: #34D399; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--md-fg-lighter);
+      font-size: 0.92rem;
+    }
+
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 980px) {
       .md-container { grid-template-columns: 1fr; padding: 22px 18px 44px; }
       .md-sidebar { display: none; }
-      .hero-grid, .grid-2, .grid-3, .step-detail { grid-template-columns: 1fr; }
+      .hero-grid, .grid-2, .grid-3, .step-detail, .demo-grid { grid-template-columns: 1fr; }
+      .agency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-4, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 580px) {
       html { font-size: 17px; }
       .md-header__sub, .md-header__sep { display: none; }
-      .grid-4, .steps { grid-template-columns: 1fr; }
+      .grid-4, .steps, .pipe-trace, .telemetry-strip, .agency-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -976,6 +1354,8 @@
       <button type="button" class="md-tabs__btn active" data-tab="overview" data-i18n="navOverview">Giới thiệu</button>
       <button type="button" class="md-tabs__btn" data-tab="architecture" data-i18n="navArch">Kiến trúc</button>
       <button type="button" class="md-tabs__btn" data-tab="benchmark" data-i18n="navBench">Hiệu năng</button>
+      <button type="button" class="md-tabs__btn" data-tab="citizen" data-i18n="navCitizen">Cổng Người dân</button>
+      <button type="button" class="md-tabs__btn" data-tab="dispatch"><span data-i18n="navDispatch">Cục Quản lý</span><span class="nav-pill-count" id="nav-badge-top">5</span></button>
     </div>
   </nav>
 
@@ -989,6 +1369,8 @@
         <li><button type="button" class="md-nav__item-btn active" data-tab="overview" data-i18n="navOverview">Giới thiệu</button></li>
         <li><button type="button" class="md-nav__item-btn" data-tab="architecture" data-i18n="navArch">Kiến trúc</button></li>
         <li><button type="button" class="md-nav__item-btn" data-tab="benchmark" data-i18n="navBench">Hiệu năng</button></li>
+        <li><button type="button" class="md-nav__item-btn" data-tab="citizen" data-i18n="navCitizen">Cổng Người dân</button></li>
+        <li><button type="button" class="md-nav__item-btn" data-tab="dispatch"><span data-i18n="navDispatch">Cục Quản lý</span><span class="nav-pill-count" id="nav-badge-side">5</span></button></li>
       </ul>
       <div class="md-sidebar__divider"></div>
       <div class="md-meta-list">
@@ -1014,8 +1396,9 @@
               Phân loại tự động tin báo ngập lụt, sự cố điện và cứu hộ hoàn toàn ngoại tuyến trên <strong>AMD Xilinx Kria KV260</strong> (<code>Qwen2.5-0.5B</code> + <code>IP GEMM_V2_1</code>) — đạt <span class="accent">4,82&times; tốc độ Prefill</span>, <span class="accent">tiết kiệm 73,67% điện năng</span> và <span class="accent">96,00% độ chính xác</span>.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="md-btn" data-jump="benchmark" data-i18n="navBench">Hiệu năng</button>
-              <button type="button" class="md-btn md-btn--outline" data-jump="architecture" data-i18n="navArch">Kiến trúc</button>
+              <button type="button" class="md-btn" data-jump="citizen" data-i18n="btnTryDemo">Thử Cổng Người dân</button>
+              <button type="button" class="md-btn md-btn--outline" data-jump="dispatch" data-i18n="navDispatch">Cục Quản lý</button>
+              <button type="button" class="md-btn md-btn--outline" data-jump="benchmark" data-i18n="navBench">Hiệu năng</button>
             </div>
           </div>
 
@@ -1372,6 +1755,151 @@
 
       </section>
 
+      <!-- =============================================================== -->
+      <!-- TAB 4: CITIZEN PORTAL (USER VIEW)                               -->
+      <!-- =============================================================== -->
+      <section id="tab-citizen" class="tab-view hidden">
+        <div class="page-head">
+          <h1 class="md-h1" style="margin:0;" data-i18n="citPageTitle">Cổng Tiếp nhận Sự cố — Người dân</h1>
+          <button type="button" class="md-btn md-btn--outline" data-jump="dispatch" style="padding:7px 14px; font-size:0.86rem;">
+            <span data-i18n="citGoDispatch">Xem bảng Cục Quản lý</span> &rarr;
+          </button>
+        </div>
+
+        <div class="demo-banner">
+          <span data-i18n-html="citBanner"><strong>Mô phỏng ngoại tuyến (KV260 GEMM_V2_1):</strong> Nhập tin báo sự cố tự do để hệ thống tự động phân loại theo 12 hồ sơ SOP, khóa cú pháp <code>MUC_DO | DON_VI</code> và đồng bộ tức thì sang tab <strong>Cục Quản lý</strong>.</span>
+          <span class="md-badge">GBNF: triage_compact_v3</span>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Left: Submission Form -->
+          <div class="panel-card">
+            <h2 class="panel-title">
+              <span data-i18n="citFormTitle">Gửi báo cáo sự cố mưa bão</span>
+              <span class="md-badge">User View</span>
+            </h2>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="citPresetLabel">Chọn nhanh tình huống mẫu:</span>
+              <div class="preset-wrap" id="citizen-presets"></div>
+            </div>
+
+            <form id="citizen-form" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="field-group">
+                <label class="field-label" for="cit-loc" data-i18n="citLocLabel">Vị trí / Tuyến đường (tùy chọn)</label>
+                <input type="text" id="cit-loc" class="md-input" placeholder="VD: Đường Huỳnh Tấn Phát, gần cầu Tân Thuận, Q.7" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="cit-text" data-i18n="citTextLabel">Nội dung mô tả sự cố *</label>
+                <textarea id="cit-text" class="md-textarea" required placeholder="Nhập tình hình ngập lụt, đứt dây điện, cây xanh ngã đổ hoặc cần cứu hộ..."></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button type="submit" id="cit-submit" class="md-btn" data-i18n="citSubmitBtn">Gửi báo cáo &amp; Phân loại</button>
+                <button type="button" id="cit-clear" class="md-btn md-btn--outline" data-i18n="citClearBtn">Xóa nội dung</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Live Triage Result -->
+          <div class="panel-card">
+            <h2 class="panel-title">
+              <span data-i18n="citResTitle">Kết quả phân loại &amp; Phản hồi tức thì</span>
+              <span class="mono" id="cit-ticket-code" style="font-size:0.8rem; color:var(--md-fg-lighter);">--</span>
+            </h2>
+
+            <div class="pipe-trace" id="cit-trace">
+              <div class="trace-step" data-tr="0"><strong>01 RAG SOP</strong><span data-i18n="tr0">Chờ tin báo</span></div>
+              <div class="trace-step" data-tr="1"><strong>02 pp512</strong><span data-i18n="tr1">Đóng gói lô</span></div>
+              <div class="trace-step" data-tr="2"><strong>03 GEMM_V2_1</strong><span data-i18n="tr2">FPGA PL</span></div>
+              <div class="trace-step" data-tr="3"><strong>04 GBNF</strong><span data-i18n="tr3">Khóa cú pháp</span></div>
+            </div>
+
+            <div id="cit-result-body"></div>
+          </div>
+        </div>
+
+        <!-- Citizen Recent Submissions History -->
+        <div id="cit-history-wrap" class="hidden">
+          <h2 class="md-h2"><span class="md-h2__left"><span class="md-badge">LOG</span><span data-i18n="citHistTitle">Tin báo bạn vừa gửi trong phiên này</span></span></h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th data-i18n="colId">Mã tin</th>
+                  <th data-i18n="colSev">Mức độ</th>
+                  <th data-i18n="colContent">Nội dung &amp; Vị trí</th>
+                  <th data-i18n="colUnits">Đơn vị / SOP</th>
+                  <th data-i18n="colStatus">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="cit-history-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: DISPATCH CENTER (ADMIN / MANAGEMENT VIEW)                -->
+      <!-- =============================================================== -->
+      <section id="tab-dispatch" class="tab-view hidden">
+        <div class="page-head">
+          <h1 class="md-h1" style="margin:0;" data-i18n="dspPageTitle">Bảng Điều phối Sự cố — Cục Quản lý</h1>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="md-btn" data-jump="citizen" style="padding:7px 14px; font-size:0.86rem;">
+              + <span data-i18n="dspNewBtn">Gửi tin mới (Người dân)</span>
+            </button>
+            <button type="button" id="dsp-reset" class="md-btn md-btn--outline" data-i18n="dspResetBtn" style="padding:7px 14px; font-size:0.86rem;">Đặt lại mẫu</button>
+          </div>
+        </div>
+
+        <!-- Live Dispatch KPIs -->
+        <div class="grid-4" id="dsp-kpis"></div>
+
+        <!-- Agency Load Breakdown -->
+        <div>
+          <h2 class="md-h2"><span class="md-h2__left"><span class="md-badge">01</span><span data-i18n="dspAgencyTitle">Phân bổ sự cố đang hoạt động theo Đơn vị</span></span></h2>
+          <div class="agency-grid" id="dsp-agencies"></div>
+        </div>
+
+        <!-- Filter & Queue Table -->
+        <div>
+          <h2 class="md-h2"><span class="md-h2__left"><span class="md-badge">02</span><span data-i18n="dspQueueTitle">Hàng đợi điều phối ưu tiên (tự đẩy KHAN_CAP lên đầu)</span></span></h2>
+
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <div class="seg-switch" id="dsp-sev-filter" role="group">
+              <button type="button" class="seg-opt active" data-fsev="ALL" data-i18n="fAll">Tất cả</button>
+              <button type="button" class="seg-opt" data-fsev="KHAN_CAP">KHAN_CAP</button>
+              <button type="button" class="seg-opt" data-fsev="CAO">CAO</button>
+              <button type="button" class="seg-opt" data-fsev="THUONG">THUONG</button>
+            </div>
+
+            <div class="filter-controls">
+              <select id="dsp-unit-filter" class="md-select" aria-label="Filter by unit"></select>
+              <select id="dsp-status-filter" class="md-select" aria-label="Filter by status"></select>
+              <input type="text" id="dsp-search" class="md-input" placeholder="Tìm mã tin, vị trí..." />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width:12%;" data-i18n="colId">Mã tin</th>
+                  <th style="width:12%;" data-i18n="colSev">Mức độ</th>
+                  <th style="width:35%;" data-i18n="colContent">Nội dung &amp; Vị trí</th>
+                  <th style="width:18%;" data-i18n="colUnits">Đơn vị / SOP</th>
+                  <th style="width:11%;" data-i18n="colStatus">Trạng thái</th>
+                  <th style="width:12%;" class="num" data-i18n="colAction">Điều phối</th>
+                </tr>
+              </thead>
+              <tbody id="dsp-queue-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </main>
 
   </div>
@@ -1401,6 +1929,39 @@
           navOverview: 'Giới thiệu',
           navArch: 'Kiến trúc',
           navBench: 'Hiệu năng',
+          navCitizen: 'Cổng Người dân',
+          navDispatch: 'Cục Quản lý',
+          btnTryDemo: 'Thử Cổng Người dân',
+          citPageTitle: 'Cổng Tiếp nhận Sự cố — Người dân',
+          citGoDispatch: 'Xem bảng Cục Quản lý',
+          citBanner: '<strong>Mô phỏng ngoại tuyến (KV260 GEMM_V2_1):</strong> Nhập tin báo sự cố tự do để hệ thống tự động phân loại theo 12 hồ sơ SOP, khóa cú pháp <code>MUC_DO | DON_VI</code> và đồng bộ tức thì sang tab <strong>Cục Quản lý</strong>.',
+          citFormTitle: 'Gửi báo cáo sự cố mưa bão',
+          citPresetLabel: 'Chọn nhanh tình huống mẫu:',
+          citLocLabel: 'Vị trí / Tuyến đường (tùy chọn)',
+          citLocPh: 'VD: Đường Huỳnh Tấn Phát, gần cầu Tân Thuận, Q.7',
+          citTextLabel: 'Nội dung mô tả sự cố *',
+          citTextPh: 'Nhập tình hình ngập lụt, đứt dây điện, cây xanh ngã đổ hoặc cần cứu hộ...',
+          citSubmitBtn: 'Gửi báo cáo & Phân loại',
+          citClearBtn: 'Xóa nội dung',
+          citResTitle: 'Kết quả phân loại & Phản hồi tức thì',
+          tr0: 'Chờ tin báo',
+          tr1: 'Đóng gói lô',
+          tr2: 'FPGA PL',
+          tr3: 'Khóa cú pháp',
+          citHistTitle: 'Tin báo bạn vừa gửi trong phiên này',
+          dspPageTitle: 'Bảng Điều phối Sự cố — Cục Quản lý',
+          dspNewBtn: 'Gửi tin mới (Người dân)',
+          dspResetBtn: 'Đặt lại mẫu',
+          dspAgencyTitle: 'Phân bổ sự cố đang hoạt động theo Đơn vị',
+          dspQueueTitle: 'Hàng đợi điều phối ưu tiên (tự đẩy KHAN_CAP lên đầu)',
+          fAll: 'Tất cả',
+          colId: 'Mã tin',
+          colSev: 'Mức độ',
+          colContent: 'Nội dung & Vị trí',
+          colUnits: 'Đơn vị / SOP',
+          colStatus: 'Trạng thái',
+          colAction: 'Điều phối',
+          dspSearchPh: 'Tìm mã tin, vị trí, nội dung...',
           lbClose: 'Đóng',
           lbDefault: 'Hình ảnh hiện trạng',
           heroTitle: 'Hệ thống <span class="accent">Edge-AI Điều phối Sự cố Mưa bão Đô thị</span> tăng tốc bằng IP FPGA GEMM_V2_1',
@@ -1494,6 +2055,56 @@
           tbl3Num: 'Bảng 3',
           tbl3Title: 'Ma trận nhầm lẫn',
           tbl3Cap: '24 ca sai (4%): 16 câu phủ định (100% nâng mức an toàn), 6 tin không dấu, 2 ẩn dụ. <code>KHAN_CAP</code> Recall đạt <span class="accent">98,33%</span>.',
+          demo: {
+            emptyTitle: 'Sẵn sàng tiếp nhận tin báo',
+            emptyDesc: 'Chọn một tình huống mẫu bên trái hoặc nhập trực tiếp nội dung sự cố rồi bấm <strong>Gửi báo cáo &amp; Phân loại</strong>.',
+            running: 'Đang chạy luồng RAG SOP &rarr; IP FPGA GEMM_V2_1...',
+            confirmed: 'Đã tiếp nhận &amp; đẩy lên Cục Quản lý',
+            gbnfLabel: 'Đầu ra chuẩn GBNF',
+            unitsLabel: 'Đơn vị được điều phối',
+            sopLabel: 'Top-3 hồ sơ SOP truy xuất (RAG)',
+            safetyTitle: 'Khuyến cáo an toàn sơ bộ cho người dân',
+            telLat: 'Độ trễ FPGA',
+            telPre: 'Prefill',
+            telEng: 'Năng lượng',
+            viewInDispatch: 'Xem ca này trên bảng Cục Quản lý →',
+            noLoc: 'Chưa ghi rõ tuyến đường',
+            stPending: 'Chờ tiếp nhận',
+            stDispatching: 'Đang điều phối',
+            stResolved: 'Đã xử lý',
+            actDispatch: 'Điều phối',
+            actResolve: 'Hoàn tất',
+            actReopen: 'Mở lại',
+            kpiTotal: 'Tổng tin tiếp nhận',
+            kpiTotalSub: 'Đồng bộ từ Cổng Người dân',
+            kpiUrgent: 'Ca KHAN_CAP chờ xử lý',
+            kpiUrgentSub: 'Ưu tiên phản ứng ngay',
+            kpiActive: 'Đang xử lý / Chờ duyệt',
+            kpiActiveSub: 'Chưa đóng hồ sơ',
+            kpiDone: 'Đã xử lý hoàn tất',
+            kpiDoneSub: 'Đóng hồ sơ trực ban',
+            allUnits: 'Tất cả đơn vị',
+            allStatus: 'Tất cả trạng thái',
+            noMatches: 'Không có tin báo nào khớp bộ lọc hiện tại.',
+            activeLbl: 'ca mở',
+            justNow: 'Vừa xong',
+            newTag: 'MỚI',
+            unitNames: {
+              DIEN_LUC: 'Điện lực',
+              CUU_HO: 'Cứu hộ CHCN',
+              THOAT_NUOC: 'Thoát nước',
+              CAY_XANH: 'Cây xanh',
+              GIAO_THONG: 'Giao thông'
+            },
+            presets: [
+              { label: 'Đứt dây điện ngập nước', loc: 'Ngã tư Nguyễn Hữu Cảnh – Ngô Tất Tố', text: 'Gió giật mạnh làm gãy cột điện, dây điện đứt rơi xuống mặt đường đang ngập nước và phát tia lửa, rất nguy hiểm cho người đi đường!' },
+              { label: 'Ngập sâu 50 cm, mắc kẹt', loc: 'Hẻm 412 Huỳnh Tấn Phát, Q.7', text: 'Nước mưa kết hợp triều cường dâng ngập sâu hơn 60 cm chảy xiết, có cụ già và trẻ nhỏ bị cô lập trong nhà cấp 4 cần xuồng cứu hộ gấp.' },
+              { label: 'Cây đổ chắn ngang đường', loc: 'Đường Võ Văn Ngân, TP. Thủ Đức', text: 'Một cây xanh cổ thụ bật gốc ngã chắn ngang hai làn đường gây kẹt xe nghiêm trọng, may mắn không có người bị thương.' },
+              { label: 'Ngập 35 cm, xe chết máy', loc: 'Đường Nguyễn Văn Quá, Q.12', text: 'Mưa lớn làm ngập khoảng 35–40 cm kéo dài 500 m, hàng loạt xe máy chết máy phải dắt bộ và ùn tắc giao thông.' },
+              { label: 'Trụ điện nghiêng mất điện', loc: 'Đường Kha Vạn Cân, TP. Thủ Đức', text: 'Trụ điện hạ thế bị nghiêng mạnh sau dông lốc, dây cáp võng thấp và cả khu phố bị mất điện.' },
+              { label: 'Cống đọng rác rút chậm', loc: 'Đường Lê Văn Việt, TP. Thủ Đức', text: 'Mưa vừa tạnh nhưng miệng cống trước hẻm bị rác lấp làm nước đọng vũng nhẹ khoảng 10 cm, thoát hơi chậm.' }
+            ]
+          },
           stages: [
             {
               title: 'Bước 1: Truy xuất SOP bằng RAG trên ARM (< 0,2 ms)',
@@ -1561,6 +2172,39 @@
           navOverview: 'Overview',
           navArch: 'Architecture',
           navBench: 'Benchmark',
+          navCitizen: 'Citizen Portal',
+          navDispatch: 'Dispatch Center',
+          btnTryDemo: 'Try Citizen Portal',
+          citPageTitle: 'Citizen Incident Reporting Portal',
+          citGoDispatch: 'Open Dispatch Center',
+          citBanner: '<strong>Offline Edge Simulation (KV260 GEMM_V2_1):</strong> Enter any storm incident report to trigger 12-SOP RAG retrieval, strict <code>MUC_DO | DON_VI</code> grammar locking, and instant sync to the <strong>Dispatch Center</strong>.',
+          citFormTitle: 'Submit Urban Storm Report',
+          citPresetLabel: 'Quick sample scenarios:',
+          citLocLabel: 'Location / Street (optional)',
+          citLocPh: 'e.g., Huynh Tan Phat St, near Tan Thuan Bridge, Dist. 7',
+          citTextLabel: 'Incident description *',
+          citTextPh: 'Describe flooding depth, downed power lines, fallen trees, or rescue needs...',
+          citSubmitBtn: 'Submit & Classify',
+          citClearBtn: 'Clear',
+          citResTitle: 'Triage Output & Instant Feedback',
+          tr0: 'Idle',
+          tr1: 'Batch pack',
+          tr2: 'FPGA PL',
+          tr3: 'Grammar lock',
+          citHistTitle: 'Reports submitted in this session',
+          dspPageTitle: 'Incident Dispatch Dashboard — Control Center',
+          dspNewBtn: 'New Report (Citizen)',
+          dspResetBtn: 'Reset Samples',
+          dspAgencyTitle: 'Active Incident Load by Agency',
+          dspQueueTitle: 'Priority Dispatch Queue (KHAN_CAP auto-pinned on top)',
+          fAll: 'All',
+          colId: 'Ticket',
+          colSev: 'Severity',
+          colContent: 'Report & Location',
+          colUnits: 'Agencies / SOP',
+          colStatus: 'Status',
+          colAction: 'Action',
+          dspSearchPh: 'Search ticket, street, keyword...',
           lbClose: 'Close',
           lbDefault: 'Field photo',
           heroTitle: 'Hardware-Accelerated <span class="accent">Edge-AI Urban Storm Incident Triage</span> with FPGA IP GEMM_V2_1',
@@ -1654,6 +2298,56 @@
           tbl3Num: 'Table 3',
           tbl3Title: 'Confusion Matrix',
           tbl3Cap: '24 errors (4%): 16 negated phrases (100% fail-safe escalated), 6 unaccented reports, 2 indirect metaphors. <code>KHAN_CAP</code> Recall: <span class="accent">98.33%</span>.',
+          demo: {
+            emptyTitle: 'Ready to receive storm reports',
+            emptyDesc: 'Pick a quick scenario on the left or type any incident description, then click <strong>Submit &amp; Classify</strong>.',
+            running: 'Running RAG SOP &rarr; FPGA IP GEMM_V2_1 pipeline...',
+            confirmed: 'Confirmed &amp; synced to Dispatch Center',
+            gbnfLabel: 'Strict GBNF Output',
+            unitsLabel: 'Dispatched Agencies',
+            sopLabel: 'Top-3 Retrieved SOP Profiles (RAG)',
+            safetyTitle: 'Immediate Citizen Safety Advisory',
+            telLat: 'FPGA Latency',
+            telPre: 'Prefill',
+            telEng: 'Energy',
+            viewInDispatch: 'Inspect ticket in Dispatch Center →',
+            noLoc: 'Street / address not specified',
+            stPending: 'Pending',
+            stDispatching: 'Dispatching',
+            stResolved: 'Resolved',
+            actDispatch: 'Dispatch',
+            actResolve: 'Resolve',
+            actReopen: 'Reopen',
+            kpiTotal: 'Total Reports',
+            kpiTotalSub: 'Synced from Citizen Portal',
+            kpiUrgent: 'Open KHAN_CAP',
+            kpiUrgentSub: 'Top emergency priority',
+            kpiActive: 'Pending / Dispatching',
+            kpiActiveSub: 'Active workload',
+            kpiDone: 'Resolved Cases',
+            kpiDoneSub: 'Closed dispatch tickets',
+            allUnits: 'All agencies',
+            allStatus: 'All statuses',
+            noMatches: 'No incident reports match the current filters.',
+            activeLbl: 'active',
+            justNow: 'Just now',
+            newTag: 'NEW',
+            unitNames: {
+              DIEN_LUC: 'Power Grid',
+              CUU_HO: 'Search & Rescue',
+              THOAT_NUOC: 'Drainage',
+              CAY_XANH: 'Urban Forestry',
+              GIAO_THONG: 'Traffic Control'
+            },
+            presets: [
+              { label: 'Downed live wire in flood', loc: 'Nguyen Huu Canh – Ngo Tat To Junction', text: 'Strong gusts snapped a utility pole; live power lines fell into standing floodwater with visible sparks, extreme electrocution hazard!' },
+              { label: '60 cm flood, trapped family', loc: 'Alley 412 Huynh Tan Phat St, Dist. 7', text: 'Heavy rain and high tide caused rapid 60 cm flooding; elderly residents and children are trapped inside a house and urgently need rescue.' },
+              { label: 'Fallen tree blocking road', loc: 'Vo Van Ngan St, Thu Duc City', text: 'A large street tree uprooted and blocked two traffic lanes causing heavy congestion; fortunately no injuries reported.' },
+              { label: '40 cm flood, stalled bikes', loc: 'Nguyen Van Qua St, Dist. 12', text: 'Downpour flooded the corridor 35–40 cm deep for 500 m; dozens of motorbikes stalled and traffic is backed up.' },
+              { label: 'Leaning pole & outage', loc: 'Kha Van Can St, Thu Duc City', text: 'A utility pole is leaning heavily after wind gusts with sagging cables and a neighborhood power outage.' },
+              { label: 'Clogged drain, slow runoff', loc: 'Le Van Viet St, Thu Duc City', text: 'Rain stopped but trash clogged the storm drain leaving a shallow 10 cm puddle draining slowly.' }
+            ]
+          },
           stages: [
             {
               title: 'Stage 1: RAG SOP Retrieval on ARM (< 0.2 ms)',
@@ -1727,8 +2421,8 @@
         fpgaSla: '99.17%', fpgaWh1k: '19.74 Wh'
       };
 
-      const TAB_ORDER = ['overview', 'architecture', 'benchmark'];
-      const TAB_LABELS_KEY = { overview: 'navOverview', architecture: 'navArch', benchmark: 'navBench' };
+      const TAB_ORDER = ['overview', 'architecture', 'benchmark', 'citizen', 'dispatch'];
+      const TAB_LABELS_KEY = { overview: 'navOverview', architecture: 'navArch', benchmark: 'navBench', citizen: 'navCitizen', dispatch: 'navDispatch' };
 
       let currentLang = 'vi';
       let currentTab = 'overview';
@@ -1744,7 +2438,7 @@
       } catch (_) {}
 
       const $ = (id) => document.getElementById(id);
-      const tabs = { overview: $('tab-overview'), architecture: $('tab-architecture'), benchmark: $('tab-benchmark') };
+      const tabs = { overview: $('tab-overview'), architecture: $('tab-architecture'), benchmark: $('tab-benchmark'), citizen: $('tab-citizen'), dispatch: $('tab-dispatch') };
 
       function applyTheme(theme) {
         currentTheme = theme;
@@ -2108,6 +2802,619 @@
         `;
       }
 
+
+      // ==================== 12-SOP RAG TRIAGE ENGINE & DISPATCH STORE ====================
+      const SOP_DB = [
+        {
+          id: 'SOP-01', sev: 'KHAN_CAP', units: ['DIEN_LUC', 'CUU_HO'],
+          nameVi: 'Đứt dây điện rơi xuống đường ngập / rò điện',
+          nameEn: 'Downed live wire in floodwater / electrocution risk',
+          adviceVi: 'Giữ khoảng cách tối thiểu 10 m, không lội vào vùng nước gần dây rơi, cảnh báo người xung quanh và chờ ngắt điện khẩn cấp.',
+          adviceEn: 'Stay at least 10 m away, never enter water near downed lines, warn bystanders, and await emergency power cutoff.',
+          kw: ['dut day dien', 'ro dien', 'giat dien', 'tia lua', 'cham chap', 'day dien roi', 'dien giat', 'live wire', 'downed wire', 'power line', 'spark', 'electrocution', 'gay cot dien']
+        },
+        {
+          id: 'SOP-02', sev: 'KHAN_CAP', units: ['CUU_HO', 'THOAT_NUOC'],
+          nameVi: 'Ngập sâu >50 cm, chảy xiết, có người mắc kẹt cần cứu hộ',
+          nameEn: 'Deep >50 cm rapid flood with trapped residents needing rescue',
+          adviceVi: 'Ngắt cầu dao điện trong nhà, di chuyển ngay lên tầng cao hoặc vị trí khô ráo, giữ điện thoại đủ pin để đội cứu hộ liên hệ.',
+          adviceEn: 'Switch off the main breaker, move to upper floors or higher ground immediately, and keep phones charged for rescue contact.',
+          kw: ['mac ket', 'co lap', 'cuu ho', 'xuong', 'cuu nan', 'ngap sau', '60 cm', '70 cm', '80 cm', '1 met', 'chay xiet', 'cuon troi', 'so tan', 'trapped', 'rescue', 'stranded', 'rapid flood', 'elderly', 'children']
+        },
+        {
+          id: 'SOP-03', sev: 'KHAN_CAP', units: ['CUU_HO', 'CAY_XANH'],
+          nameVi: 'Cây xanh ngã đè người / phương tiện / nhà dân gây thương tích',
+          nameEn: 'Fallen tree crushing person, vehicle, or home with injuries',
+          adviceVi: 'Không tự ý cưa kéo cây nếu có dây điện vướng kèm; giữ hiện trường thông thoáng cho xe cứu thương và lực lượng CHCN tiếp cận.',
+          adviceEn: 'Do not cut entangled branches near power cables; keep access clear for ambulance and rescue crews.',
+          kw: ['de nguoi', 'de xe', 'de nha', 'bi thuong', 'thuong tich', 'chet nguoi', 'cap cuu', 'crushed', 'injured', 'injury', 'trapped under tree']
+        },
+        {
+          id: 'SOP-04', sev: 'KHAN_CAP', units: ['DIEN_LUC', 'CUU_HO'],
+          nameVi: 'Cháy nổ trạm biến áp / trụ điện trung thế gãy đổ',
+          nameEn: 'Transformer fire/explosion or collapsed medium-voltage pole',
+          adviceVi: 'Tránh xa bán kính 15 m, không dùng nước dập cháy điện; sơ tán khỏi khu vực có khói và mùi khét.',
+          adviceEn: 'Keep at least 15 m away, never use water on electrical fires, and evacuate smoky areas immediately.',
+          kw: ['chay no', 'tram bien ap', 'no binh dien', 'chay cot dien', 'boc khoi', 'transformer', 'explosion', 'electrical fire', 'pole collapsed']
+        },
+        {
+          id: 'SOP-05', sev: 'CAO', units: ['THOAT_NUOC', 'GIAO_THONG'],
+          nameVi: 'Ngập 30–50 cm trục đường chính, xe chết máy, ùn tắc',
+          nameEn: '30–50 cm arterial road flooding with stalled vehicles & congestion',
+          adviceVi: 'Hạn chế đi qua đoạn đường ngập quá nửa bánh xe, chọn lộ trình thay thế để tránh thủy kích và ùn ứ.',
+          adviceEn: 'Avoid driving through water above wheel hubs and take detour routes to prevent engine stall and congestion.',
+          kw: ['xe chet may', 'chet may', 'ngap 35', 'ngap 40', 'ngap 45', 'ngap 50', 'ngap banh xe', 'dat bo', 'un tac', 'ket xe', 'trieu cuong', 'ngap nang', 'stalled', 'flooded', 'flooding', 'motorbike', 'congestion', '40 cm', '35 cm']
+        },
+        {
+          id: 'SOP-06', sev: 'CAO', units: ['CAY_XANH', 'GIAO_THONG'],
+          nameVi: 'Cây xanh ngã đổ chắn ngang làn đường (không thương vong)',
+          nameEn: 'Fallen tree blocking road lanes (no casualties)',
+          adviceVi: 'Không cố luồn lách qua tán cây đổ, bật đèn cảnh báo và di chuyển theo hướng phân luồng.',
+          adviceEn: 'Do not squeeze past fallen trunks; turn on hazard lights and follow traffic rerouting.',
+          kw: ['cay do', 'cay nga', 'bat goc', 'chan ngang', 'nhanh cay lon', 'gay canh lon', 'cay xanh', 'fallen tree', 'uprooted', 'blocking', 'blocked']
+        },
+        {
+          id: 'SOP-07', sev: 'CAO', units: ['DIEN_LUC'],
+          nameVi: 'Trụ điện nghiêng, dây cáp võng thấp hoặc mất điện khu vực',
+          nameEn: 'Leaning utility pole, sagging cables, or neighborhood outage',
+          adviceVi: 'Tránh chạm vào trụ kim loại và hàng rào gần khu vực cáp võng; ngắt thiết bị điện công suất lớn khi mất điện.',
+          adviceEn: 'Avoid touching metal poles or fences near sagging wires and unplug high-load appliances during outages.',
+          kw: ['tru dien nghieng', 'cot dien nghieng', 'mat dien', 'cup dien', 'day vong', 'cap vong', 'chop tat', 'leaning pole', 'power outage', 'sagging', 'blackout', 'dien']
+        },
+        {
+          id: 'SOP-08', sev: 'CAO', units: ['THOAT_NUOC'],
+          nameVi: 'Mất nắp hố ga / miệng cống xoáy nước nguy hiểm',
+          nameEn: 'Missing manhole cover or hazardous storm drain vortex',
+          adviceVi: 'Đặt vật cảnh báo từ xa nếu an toàn và tránh tuyệt đối việc lội nước gần mép đường nơi có dòng xoáy.',
+          adviceEn: 'Stay clear of roadside curbs and swirling water where manhole covers may be displaced.',
+          kw: ['nap ho ga', 'ho ga', 'xoay nuoc', 'mat nap cong', 'sap cong', 'manhole', 'vortex', 'open drain']
+        },
+        {
+          id: 'SOP-09', sev: 'CAO', units: ['GIAO_THONG'],
+          nameVi: 'Hỏng đèn tín hiệu giao thông / sụt lún mặt đường',
+          nameEn: 'Traffic light outage or storm road subsidence',
+          adviceVi: 'Giảm tốc độ khi qua giao lộ, nhường đường theo tín hiệu điều tiết và tránh khu vực mặt đường sụt lún.',
+          adviceEn: 'Slow down at intersections, follow manual traffic control, and stay away from road sinkholes.',
+          kw: ['den giao thong', 'den do', 'sut lun', 'sat lo', 'tai nan', 'traffic light', 'sinkhole', 'subsidence', 'landslide']
+        },
+        {
+          id: 'SOP-10', sev: 'THUONG', units: ['THOAT_NUOC'],
+          nameVi: 'Đọng nước nhẹ (<20 cm), miệng cống nghẹt rác rút chậm',
+          nameEn: 'Minor puddle (<20 cm) or trash-clogged drain draining slowly',
+          adviceVi: 'Di chuyển chậm tránh bắn nước; đơn vị thoát nước sẽ thu gom rác và khơi thông miệng thu nước.',
+          adviceEn: 'Drive slowly to avoid splashing; drainage crews will clear debris at the storm inlet.',
+          kw: ['dong nuoc', 'nghet rac', 'rut cham', 'vung nuoc', '10 cm', '15 cm', 'mua tanh', 'cong nghet', 'rac lap', 'puddle', 'clogged', 'slowly', 'trash', 'drain', 'ngap nhe']
+        },
+        {
+          id: 'SOP-11', sev: 'THUONG', units: ['CAY_XANH'],
+          nameVi: 'Cành cây nhỏ gãy rơi lề đường cần thu dọn',
+          nameEn: 'Small broken branches on sidewalk requiring cleanup',
+          adviceVi: 'Chú ý quan sát khi đi sát lề đường; đội cây xanh sẽ thu dọn trong ca xử lý định kỳ.',
+          adviceEn: 'Watch your step along the curb; forestry crews will clear branches during scheduled sweeps.',
+          kw: ['canh nho', 'la cay', 'le duong', 'thu don', 'canh kho', 'small branch', 'sidewalk', 'cleanup', 'debris']
+        },
+        {
+          id: 'SOP-12', sev: 'THUONG', units: ['GIAO_THONG'],
+          nameVi: 'Biển báo nghiêng nhẹ / đường trơn / ùn ứ nhẹ giờ cao điểm',
+          nameEn: 'Tilted road sign, slick pavement, or mild rain traffic delay',
+          adviceVi: 'Giữ khoảng cách an toàn khi mặt đường ướt trơn và tuân thủ biển báo hiện trường.',
+          adviceEn: 'Maintain extra braking distance on slick roads and follow posted advisories.',
+          kw: ['bien bao', 'tron truot', 'un u nhe', 'dong xe', 'road sign', 'slick', 'mild delay', 'slippery']
+        }
+      ];
+
+      function normVN(str) {
+        return (str || '')
+          .toLowerCase()
+          .replace(/đ/g, 'd')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\x22/g, '&quot;')
+          .replace(/\x27/g, '&#39;');
+      }
+
+      function classifyReport(rawText, rawLoc) {
+        const norm = normVN((rawText || '') + ' ' + (rawLoc || ''));
+        const hasNegNoInjury = /(khong co nguoi bi thuong|khong thuong vong|khong ai bi|may man khong|no injur|no casualt)/.test(norm);
+
+        const scored = SOP_DB.map((sop) => {
+          let score = 0;
+          sop.kw.forEach((k) => {
+            if (norm.includes(k)) {
+              score += k.includes(' ') ? 3.2 : 1.8;
+            }
+          });
+          if (sop.id === 'SOP-03' && hasNegNoInjury) score = Math.max(0, score - 5);
+          return { sop, score };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        let best = scored[0];
+        if (!best || best.score <= 0) {
+          let fallbackId = 'SOP-10';
+          if (/(dien|wire|power|volt)/.test(norm)) fallbackId = 'SOP-07';
+          else if (/(cay|tree|branch)/.test(norm)) fallbackId = 'SOP-06';
+          else if (/(cuu|ket|nguy hiem|khan|urgent|help|emergency)/.test(norm)) fallbackId = 'SOP-02';
+          else if (/(ngap|lu|nuoc|flood|water)/.test(norm)) fallbackId = 'SOP-05';
+          else if (/(xe|duong|traffic|road)/.test(norm)) fallbackId = 'SOP-12';
+          const fbSop = SOP_DB.find((s) => s.id === fallbackId) || SOP_DB[9];
+          best = { sop: fbSop, score: 2.0 };
+        }
+
+        const top3 = [];
+        top3.push({ sop: best.sop, sim: Math.min(98, Math.round(76 + best.score * 3.1)) });
+        scored.forEach((item) => {
+          if (top3.length < 3 && item.sop.id !== best.sop.id) {
+            const sim = item.score > 0 ? Math.min(91, Math.round(58 + item.score * 3.5)) : Math.max(32, 48 - top3.length * 7);
+            top3.push({ sop: item.sop, sim });
+          }
+        });
+
+        const clsStats = PER_CLASS[best.sop.sev] || PER_CLASS.CAO;
+        let hash = 0;
+        for (let i = 0; i < norm.length; i++) hash = ((hash << 5) - hash + norm.charCodeAt(i)) | 0;
+        const jitter = ((Math.abs(hash) % 100) / 100 - 0.5) * 0.9;
+        const fpgaLat = Number((clsStats.fpgaLat + jitter * clsStats.fpgaLatStd).toFixed(2));
+        const cpuLat = Number((clsStats.cpuLat + jitter * clsStats.cpuLatStd).toFixed(2));
+        const fpgaEng = Number((fpgaLat * 4.45).toFixed(1));
+        const prefillTps = Number((41.73 - jitter * 1.4).toFixed(2));
+
+        return {
+          sev: best.sop.sev,
+          units: best.sop.units.slice(),
+          gbnf: `${best.sop.sev} | ${best.sop.units.join(', ')}`,
+          sopId: best.sop.id,
+          top3,
+          fpgaLat,
+          cpuLat,
+          fpgaEng,
+          prefillTps
+        };
+      }
+
+      const SEED_TICKETS = [
+        {
+          id: 'FPGT-101', ts: '18:04', status: 'pending', isUser: false,
+          sev: 'KHAN_CAP', units: ['DIEN_LUC', 'CUU_HO'], sopId: 'SOP-01',
+          locVi: 'Ngã tư Nguyễn Hữu Cảnh – Ngô Tất Tố',
+          locEn: 'Nguyen Huu Canh – Ngo Tat To Junction',
+          textVi: 'Gãy trụ điện hạ thế, dây điện đứt rơi xuống mặt đường ngập nước phát tia lửa.',
+          textEn: 'Collapsed utility pole; severed power line sparking in flooded roadway.',
+          fpgaLat: 16.41, cpuLat: 64.88, fpgaEng: 73.0, prefillTps: 42.15
+        },
+        {
+          id: 'FPGT-102', ts: '18:08', status: 'pending', isUser: false,
+          sev: 'KHAN_CAP', units: ['CUU_HO', 'THOAT_NUOC'], sopId: 'SOP-02',
+          locVi: 'Hẻm 412 Huỳnh Tấn Phát, Q.7',
+          locEn: 'Alley 412 Huynh Tan Phat St, Dist. 7',
+          textVi: 'Triều cường dâng ngập sâu hơn 60 cm chảy xiết, gia đình có người lớn tuổi bị cô lập.',
+          textEn: 'High tide surge flooded 60 cm deep with fast current; elderly family stranded indoors.',
+          fpgaLat: 16.72, cpuLat: 65.10, fpgaEng: 74.4, prefillTps: 41.38
+        },
+        {
+          id: 'FPGT-103', ts: '18:11', status: 'dispatching', isUser: false,
+          sev: 'CAO', units: ['CAY_XANH', 'GIAO_THONG'], sopId: 'SOP-06',
+          locVi: 'Đường Võ Văn Ngân, TP. Thủ Đức',
+          locEn: 'Vo Van Ngan St, Thu Duc City',
+          textVi: 'Cây xanh lớn bật gốc đổ chắn ngang hai làn đường gây ùn tắc, không có người bị thương.',
+          textEn: 'Large tree uprooted blocking two lanes causing congestion; no injuries reported.',
+          fpgaLat: 16.25, cpuLat: 63.95, fpgaEng: 72.3, prefillTps: 41.90
+        },
+        {
+          id: 'FPGT-104', ts: '18:15', status: 'pending', isUser: false,
+          sev: 'CAO', units: ['THOAT_NUOC', 'GIAO_THONG'], sopId: 'SOP-05',
+          locVi: 'Đường Phan Huy Ích, Q. Gò Vấp',
+          locEn: 'Phan Huy Ich St, Go Vap Dist.',
+          textVi: 'Ngập sâu 40 cm dài hơn 400 m, nhiều xe máy chết máy phải dắt bộ.',
+          textEn: '40 cm flooding stretching 400 m; dozens of motorbikes stalled on the corridor.',
+          fpgaLat: 16.54, cpuLat: 64.22, fpgaEng: 73.6, prefillTps: 41.62
+        },
+        {
+          id: 'FPGT-105', ts: '17:52', status: 'dispatching', isUser: false,
+          sev: 'CAO', units: ['DIEN_LUC'], sopId: 'SOP-07',
+          locVi: 'Đường Kha Vạn Cân, TP. Thủ Đức',
+          locEn: 'Kha Van Can St, Thu Duc City',
+          textVi: 'Trụ điện nghiêng và mất điện cục bộ hai dãy nhà dọc tuyến đường.',
+          textEn: 'Utility pole leaning after gusts with localized power outage along two blocks.',
+          fpgaLat: 16.18, cpuLat: 63.84, fpgaEng: 72.0, prefillTps: 42.05
+        },
+        {
+          id: 'FPGT-106', ts: '17:35', status: 'resolved', isUser: false,
+          sev: 'THUONG', units: ['THOAT_NUOC'], sopId: 'SOP-10',
+          locVi: 'Đường Lê Văn Việt, TP. Thủ Đức',
+          locEn: 'Le Van Viet St, Thu Duc City',
+          textVi: 'Miệng cống nghẹt rác sau mưa gây đọng vũng nhẹ khoảng 10 cm, thoát chậm.',
+          textEn: 'Trash-clogged storm inlet leaving a shallow 10 cm puddle draining slowly.',
+          fpgaLat: 15.14, cpuLat: 59.92, fpgaEng: 67.4, prefillTps: 42.64
+        }
+      ];
+
+      const STORE_KEY = 'fpgt_dispatch_tickets_v1';
+      let tickets = [];
+      let lastCitizenResult = null;
+      let latestTicketId = null;
+      let filterSev = 'ALL';
+      let filterUnit = 'ALL';
+      let filterStatus = 'ALL';
+      let filterQuery = '';
+
+      function loadTickets() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) {
+              tickets = parsed;
+              return;
+            }
+          }
+        } catch (_) {}
+        tickets = SEED_TICKETS.map((t) => Object.assign({}, t, { units: t.units.slice() }));
+      }
+
+      function saveTickets() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(tickets)); } catch (_) {}
+      }
+
+      function nextTicketId() {
+        let maxNum = 106;
+        tickets.forEach((t) => {
+          const m = String(t.id).match(/(\d+)$/);
+          if (m) maxNum = Math.max(maxNum, Number(m[1]));
+        });
+        return 'FPGT-' + (maxNum + 1);
+      }
+
+      function formatNowHM() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function updateNavBadges() {
+        const openCount = tickets.filter((t) => t.status !== 'resolved').length;
+        ['nav-badge-top', 'nav-badge-side'].forEach((id) => {
+          const el = $(id);
+          if (el) el.textContent = String(openCount);
+        });
+      }
+
+      function renderCitizenPresets() {
+        const dm = I18N[currentLang].demo;
+        $('cit-loc').placeholder = I18N[currentLang].citLocPh;
+        $('cit-text').placeholder = I18N[currentLang].citTextPh;
+        $('citizen-presets').innerHTML = dm.presets.map((p, idx) =>
+          `<button type="button" class="preset-chip" data-preset="${idx}">${escapeHtml(p.label)}</button>`
+        ).join('');
+        $('citizen-presets').querySelectorAll('[data-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = I18N[currentLang].demo.presets[Number(btn.dataset.preset)];
+            if (!p) return;
+            $('cit-loc').value = p.loc;
+            $('cit-text').value = p.text;
+            $('cit-text').focus();
+          });
+        });
+      }
+
+      function setTraceState(doneCount) {
+        document.querySelectorAll('#cit-trace .trace-step').forEach((el, idx) => {
+          el.classList.toggle('done', idx < doneCount);
+        });
+      }
+
+      function renderCitizenResult() {
+        const dm = I18N[currentLang].demo;
+        const box = $('cit-result-body');
+        if (!lastCitizenResult) {
+          $('cit-ticket-code').textContent = '--';
+          setTraceState(0);
+          box.innerHTML = `<div class="empty-state"><strong style="display:block; margin-bottom:6px; color:var(--md-fg);">${dm.emptyTitle}</strong>${dm.emptyDesc}</div>`;
+          return;
+        }
+        const r = lastCitizenResult;
+        const sopObj = SOP_DB.find((s) => s.id === r.sopId) || SOP_DB[0];
+        const advice = currentLang === 'vi' ? sopObj.adviceVi : sopObj.adviceEn;
+        const isUrgent = r.sev === 'KHAN_CAP';
+        $('cit-ticket-code').textContent = `#${r.ticketId}`;
+        setTraceState(4);
+
+        const unitsHtml = r.units.map((u) => `<span class="unit-chip">${u} &bull; ${dm.unitNames[u] || u}</span>`).join(' ');
+        const sopHitsHtml = r.top3.map((hit) => {
+          const title = currentLang === 'vi' ? hit.sop.nameVi : hit.sop.nameEn;
+          return `<div class="sop-hit"><span><code>${hit.sop.id}</code> ${escapeHtml(title)}</span><strong class="mono accent">${hit.sim}%</strong></div>`;
+        }).join('');
+
+        box.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:12px; animation:fadeSlide 0.25s ease;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span class="sev-badge sev-${r.sev}">${r.sev}</span>
+              <span class="status-badge status-resolved">&#10003; ${dm.confirmed}</span>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:5px;">${dm.gbnfLabel}</div>
+              <div class="gbnf-box">
+                <span>${escapeHtml(r.gbnf)}</span>
+                <span class="md-badge">100% GBNF</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:5px;">${dm.unitsLabel}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">${unitsHtml}</div>
+            </div>
+
+            <div class="safety-box ${isUrgent ? 'urgent' : ''}">
+              <strong>${dm.safetyTitle}</strong>
+              ${escapeHtml(advice)}
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:5px;">${dm.sopLabel}</div>
+              <div style="display:flex; flex-direction:column; gap:6px;">${sopHitsHtml}</div>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="tel-item"><span>${dm.telLat}</span><strong>${r.fpgaLat} s</strong></div>
+              <div class="tel-item"><span>${dm.telPre}</span><strong>${r.prefillTps} t/s</strong></div>
+              <div class="tel-item"><span>${dm.telEng}</span><strong>${r.fpgaEng} J</strong></div>
+            </div>
+
+            <button type="button" id="btn-jump-ticket" class="md-btn" style="justify-content:center;">${dm.viewInDispatch}</button>
+          </div>
+        `;
+        $('btn-jump-ticket').addEventListener('click', () => {
+          filterSev = 'ALL';
+          filterUnit = 'ALL';
+          filterStatus = 'ALL';
+          filterQuery = '';
+          $('dsp-search').value = '';
+          syncFilterControls();
+          renderDispatch();
+          switchTab('dispatch');
+        });
+      }
+
+      function renderCitizenHistory() {
+        const dm = I18N[currentLang].demo;
+        const mine = tickets.filter((t) => t.isUser);
+        $('cit-history-wrap').classList.toggle('hidden', mine.length === 0);
+        if (!mine.length) return;
+        $('cit-history-tbl').innerHTML = mine.map((t) => {
+          const text = t.customText !== undefined ? t.customText : (currentLang === 'vi' ? t.textVi : t.textEn);
+          const loc = t.customLoc !== undefined ? (t.customLoc || dm.noLoc) : (currentLang === 'vi' ? t.locVi : t.locEn);
+          const stLbl = t.status === 'pending' ? dm.stPending : (t.status === 'dispatching' ? dm.stDispatching : dm.stResolved);
+          return `
+            <tr>
+              <td class="mono"><strong>${escapeHtml(t.id)}</strong><div style="font-size:0.74rem; color:var(--md-fg-lighter);">${escapeHtml(t.ts)}</div></td>
+              <td><span class="sev-badge sev-${t.sev}">${t.sev}</span></td>
+              <td><div>${escapeHtml(text)}</div><div style="font-size:0.8rem; color:var(--md-fg-lighter); margin-top:3px;">&#128205; ${escapeHtml(loc)}</div></td>
+              <td><div style="display:flex; flex-wrap:wrap; gap:4px;">${t.units.map((u) => `<span class="unit-chip">${dm.unitNames[u] || u}</span>`).join('')}</div></td>
+              <td><span class="status-badge status-${t.status}">${stLbl}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function syncFilterControls() {
+        const dm = I18N[currentLang].demo;
+        document.querySelectorAll('#dsp-sev-filter [data-fsev]').forEach((b) =>
+          b.classList.toggle('active', b.dataset.fsev === filterSev)
+        );
+        const unitOpts = [['ALL', dm.allUnits], ['DIEN_LUC', `DIEN_LUC — ${dm.unitNames.DIEN_LUC}`], ['CUU_HO', `CUU_HO — ${dm.unitNames.CUU_HO}`], ['THOAT_NUOC', `THOAT_NUOC — ${dm.unitNames.THOAT_NUOC}`], ['CAY_XANH', `CAY_XANH — ${dm.unitNames.CAY_XANH}`], ['GIAO_THONG', `GIAO_THONG — ${dm.unitNames.GIAO_THONG}`]];
+        $('dsp-unit-filter').innerHTML = unitOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        $('dsp-unit-filter').value = filterUnit;
+
+        const stOpts = [['ALL', dm.allStatus], ['pending', dm.stPending], ['dispatching', dm.stDispatching], ['resolved', dm.stResolved]];
+        $('dsp-status-filter').innerHTML = stOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        $('dsp-status-filter').value = filterStatus;
+
+        $('dsp-search').placeholder = I18N[currentLang].dspSearchPh;
+      }
+
+      function renderDispatch() {
+        const dm = I18N[currentLang].demo;
+        updateNavBadges();
+
+        const total = tickets.length;
+        const openUrgent = tickets.filter((t) => t.sev === 'KHAN_CAP' && t.status !== 'resolved').length;
+        const activeCount = tickets.filter((t) => t.status !== 'resolved').length;
+        const doneCount = tickets.filter((t) => t.status === 'resolved').length;
+
+        $('dsp-kpis').innerHTML = `
+          <div class="kpi"><span class="kpi-k">${dm.kpiTotal}</span><span class="kpi-v">${total}</span><span class="kpi-s">${dm.kpiTotalSub}</span></div>
+          <div class="kpi kpi-urgent"><span class="kpi-k">${dm.kpiUrgent}</span><span class="kpi-v">${openUrgent}</span><span class="kpi-s">${dm.kpiUrgentSub}</span></div>
+          <div class="kpi"><span class="kpi-k">${dm.kpiActive}</span><span class="kpi-v">${activeCount}</span><span class="kpi-s">${dm.kpiActiveSub}</span></div>
+          <div class="kpi kpi-ok"><span class="kpi-k">${dm.kpiDone}</span><span class="kpi-v">${doneCount}</span><span class="kpi-s">${dm.kpiDoneSub}</span></div>
+        `;
+
+        const unitCodes = ['DIEN_LUC', 'CUU_HO', 'THOAT_NUOC', 'CAY_XANH', 'GIAO_THONG'];
+        $('dsp-agencies').innerHTML = unitCodes.map((u) => {
+          const cnt = tickets.filter((t) => t.status !== 'resolved' && t.units.includes(u)).length;
+          return `
+            <button type="button" class="agency-card ${filterUnit === u ? 'active' : ''}" data-agency-pick="${u}">
+              <span>${u}</span>
+              <strong>${dm.unitNames[u]}</strong>
+              <div><b>${cnt}</b> <span style="font-weight:400;">${dm.activeLbl}</span></div>
+            </button>
+          `;
+        }).join('');
+        $('dsp-agencies').querySelectorAll('[data-agency-pick]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const u = card.dataset.agencyPick;
+            filterUnit = (filterUnit === u) ? 'ALL' : u;
+            $('dsp-unit-filter').value = filterUnit;
+            renderDispatch();
+          });
+        });
+
+        const sevRank = { KHAN_CAP: 0, CAO: 1, THUONG: 2 };
+        const stRank = { pending: 0, dispatching: 1, resolved: 2 };
+        const qNorm = normVN(filterQuery);
+
+        const filtered = tickets.filter((t) => {
+          if (filterSev !== 'ALL' && t.sev !== filterSev) return false;
+          if (filterUnit !== 'ALL' && !t.units.includes(filterUnit)) return false;
+          if (filterStatus !== 'ALL' && t.status !== filterStatus) return false;
+          if (qNorm) {
+            const text = t.customText !== undefined ? t.customText : (t.textVi + ' ' + t.textEn);
+            const loc = t.customLoc !== undefined ? t.customLoc : (t.locVi + ' ' + t.locEn);
+            const hay = normVN(`${t.id} ${t.sev} ${t.units.join(' ')} ${t.sopId} ${loc} ${text}`);
+            if (!hay.includes(qNorm)) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          const aRes = a.status === 'resolved' ? 1 : 0;
+          const bRes = b.status === 'resolved' ? 1 : 0;
+          if (aRes !== bRes) return aRes - bRes;
+          if (sevRank[a.sev] !== sevRank[b.sev]) return sevRank[a.sev] - sevRank[b.sev];
+          if (stRank[a.status] !== stRank[b.status]) return stRank[a.status] - stRank[b.status];
+          const na = Number(String(a.id).replace(/\D/g, '')) || 0;
+          const nb = Number(String(b.id).replace(/\D/g, '')) || 0;
+          return nb - na;
+        });
+
+        if (!filtered.length) {
+          $('dsp-queue-tbl').innerHTML = `<tr><td colspan="6" class="empty-state">${dm.noMatches}</td></tr>`;
+          return;
+        }
+
+        $('dsp-queue-tbl').innerHTML = filtered.map((t) => {
+          const text = t.customText !== undefined ? t.customText : (currentLang === 'vi' ? t.textVi : t.textEn);
+          const loc = t.customLoc !== undefined ? (t.customLoc || dm.noLoc) : (currentLang === 'vi' ? t.locVi : t.locEn);
+          const stLbl = t.status === 'pending' ? dm.stPending : (t.status === 'dispatching' ? dm.stDispatching : dm.stResolved);
+          const isNew = t.id === latestTicketId;
+          const rowCls = [
+            (t.sev === 'KHAN_CAP' && t.status !== 'resolved') ? 'dispatch-row-urgent' : '',
+            isNew ? 'dispatch-row-flash' : ''
+          ].filter(Boolean).join(' ');
+
+          let actBtn = '';
+          if (t.status === 'pending') {
+            actBtn = `<button type="button" class="act-btn" data-act-id="${escapeHtml(t.id)}" data-next="dispatching">${dm.actDispatch}</button>`;
+          } else if (t.status === 'dispatching') {
+            actBtn = `<button type="button" class="act-btn act-btn--ok" data-act-id="${escapeHtml(t.id)}" data-next="resolved">${dm.actResolve}</button>`;
+          } else {
+            actBtn = `<button type="button" class="act-btn act-btn--ghost" data-act-id="${escapeHtml(t.id)}" data-next="pending">${dm.actReopen}</button>`;
+          }
+
+          return `
+            <tr class="${rowCls}">
+              <td class="mono">
+                <strong>${escapeHtml(t.id)}</strong>${isNew ? `<span class="new-pill">${dm.newTag}</span>` : ''}
+                <div style="font-size:0.74rem; color:var(--md-fg-lighter);">${escapeHtml(t.ts)} &bull; ${t.fpgaLat}s</div>
+              </td>
+              <td><span class="sev-badge sev-${t.sev}">${t.sev}</span></td>
+              <td>
+                <div style="font-weight:500;">${escapeHtml(text)}</div>
+                <div style="font-size:0.8rem; color:var(--md-fg-lighter); margin-top:4px;">&#128205; ${escapeHtml(loc)}</div>
+              </td>
+              <td>
+                <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:5px;">
+                  ${t.units.map((u) => `<span class="unit-chip">${dm.unitNames[u] || u}</span>`).join('')}
+                </div>
+                <div class="mono" style="font-size:0.73rem; color:var(--md-fg-lighter);">${escapeHtml(t.sopId)} &bull; ${t.fpgaEng} J</div>
+              </td>
+              <td><span class="status-badge status-${t.status}">${stLbl}</span></td>
+              <td class="num">${actBtn}</td>
+            </tr>
+          `;
+        }).join('');
+
+        $('dsp-queue-tbl').querySelectorAll('[data-act-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const t = tickets.find((x) => x.id === btn.dataset.actId);
+            if (!t) return;
+            t.status = btn.dataset.next;
+            saveTickets();
+            renderDispatch();
+            renderCitizenHistory();
+          });
+        });
+      }
+
+      $('citizen-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = $('cit-text').value.trim();
+        const loc = $('cit-loc').value.trim();
+        if (!text) return;
+
+        const dm = I18N[currentLang].demo;
+        $('cit-submit').disabled = true;
+        $('cit-result-body').innerHTML = `<div class="empty-state"><strong class="accent">${dm.running}</strong></div>`;
+        setTraceState(1);
+        setTimeout(() => setTraceState(2), 140);
+        setTimeout(() => setTraceState(3), 290);
+        setTimeout(() => {
+          const res = classifyReport(text, loc);
+          const newId = nextTicketId();
+          const ticket = {
+            id: newId,
+            ts: formatNowHM(),
+            status: 'pending',
+            isUser: true,
+            sev: res.sev,
+            units: res.units,
+            sopId: res.sopId,
+            customLoc: loc,
+            customText: text,
+            fpgaLat: res.fpgaLat,
+            cpuLat: res.cpuLat,
+            fpgaEng: res.fpgaEng,
+            prefillTps: res.prefillTps
+          };
+          tickets.unshift(ticket);
+          saveTickets();
+          latestTicketId = newId;
+          lastCitizenResult = Object.assign({ ticketId: newId }, res);
+          $('cit-submit').disabled = false;
+          renderCitizenResult();
+          renderCitizenHistory();
+          renderDispatch();
+        }, 460);
+      });
+
+      $('cit-clear').addEventListener('click', () => {
+        $('cit-loc').value = '';
+        $('cit-text').value = '';
+        $('cit-text').focus();
+      });
+
+      document.querySelectorAll('#dsp-sev-filter [data-fsev]').forEach((b) => {
+        b.addEventListener('click', () => {
+          filterSev = b.dataset.fsev;
+          document.querySelectorAll('#dsp-sev-filter [data-fsev]').forEach((x) => x.classList.toggle('active', x.dataset.fsev === filterSev));
+          renderDispatch();
+        });
+      });
+      $('dsp-unit-filter').addEventListener('change', (e) => { filterUnit = e.target.value; renderDispatch(); });
+      $('dsp-status-filter').addEventListener('change', (e) => { filterStatus = e.target.value; renderDispatch(); });
+      $('dsp-search').addEventListener('input', (e) => { filterQuery = e.target.value; renderDispatch(); });
+      $('dsp-reset').addEventListener('click', () => {
+        tickets = SEED_TICKETS.map((t) => Object.assign({}, t, { units: t.units.slice() }));
+        saveTickets();
+        latestTicketId = null;
+        lastCitizenResult = null;
+        filterSev = 'ALL'; filterUnit = 'ALL'; filterStatus = 'ALL'; filterQuery = '';
+        $('dsp-search').value = '';
+        syncFilterControls();
+        renderCitizenResult();
+        renderCitizenHistory();
+        renderDispatch();
+      });
+
+      loadTickets();
+
       function applyLang(lang) {
         if (lang !== 'vi' && lang !== 'en') return;
         currentLang = lang;
@@ -2138,6 +3445,11 @@
         renderHist();
         renderClass(currentClsMetric);
         renderAcc();
+        renderCitizenPresets();
+        renderCitizenResult();
+        renderCitizenHistory();
+        syncFilterControls();
+        renderDispatch();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
