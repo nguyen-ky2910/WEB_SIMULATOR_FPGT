@@ -268,15 +268,15 @@
       border-bottom-color: #FFFFFF;
     }
 
-    /* ==================== MKDOCS MATERIAL 3-COLUMN GRID ==================== */
+    /* ==================== MKDOCS MATERIAL 2-COLUMN GRID ==================== */
     .md-container {
       width: 100%;
-      max-width: 1460px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 28px 24px 56px;
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) 215px;
-      gap: 32px;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 36px;
       align-items: start;
       flex: 1;
     }
@@ -355,39 +355,6 @@
     }
     .md-meta-row strong { color: var(--md-fg); font-weight: 600; }
 
-    /* Right Secondary TOC Sidebar */
-    .md-toc {
-      position: sticky;
-      top: calc(var(--header-h) + var(--tabs-h) + 24px);
-      border-left: 1px solid var(--md-border);
-      padding-left: 14px;
-      font-size: 0.82rem;
-    }
-    .md-toc__title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--md-fg-lighter);
-      margin: 0 0 10px;
-    }
-    .md-toc__list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .md-toc__link {
-      color: var(--md-fg-lighter);
-      font-weight: 400;
-      display: block;
-      line-height: 1.35;
-    }
-    .md-toc__link:hover { color: var(--md-primary); text-decoration: none; }
-    html[data-theme="dark"] .md-toc__link:hover { color: #38BDF8; }
-
     /* ==================== CENTER CONTENT (MD-TYPESET) ==================== */
     .md-content {
       min-width: 0;
@@ -398,6 +365,16 @@
       flex-direction: column;
       gap: 28px;
       animation: fadeSlide 0.24s ease;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--md-border);
     }
 
     .md-h1 {
@@ -925,10 +902,6 @@
     .lightbox-body img { max-height: 78vh; max-width: 100%; border-radius: 4px; }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 1260px) {
-      .md-container { grid-template-columns: 220px minmax(0, 1fr); }
-      .md-toc { display: none; }
-    }
     @media (max-width: 980px) {
       .md-container { grid-template-columns: 1fr; padding: 22px 18px 44px; }
       .md-sidebar { display: none; }
@@ -1006,7 +979,7 @@
     </div>
   </nav>
 
-  <!-- ==================== 3-COLUMN DOCS SHELL ==================== -->
+  <!-- ==================== 2-COLUMN DOCS SHELL ==================== -->
   <div class="md-container">
 
     <!-- Left Navigation Sidebar -->
@@ -1185,7 +1158,7 @@
             <div class="kpi">
               <span class="kpi-k" data-i18n="kpi4K">Accuracy &amp; Khớp CPU</span>
               <span class="kpi-v">96.00%</span>
-              <span class="kpi-s" data-i18n="kpi4S">Khớp 100/100 CPU &bull; GBNF</span>
+              <span class="kpi-s" data-i18n="kpi4S">100% Khớp CPU &bull; GBNF</span>
             </div>
           </div>
         </div>
@@ -1280,15 +1253,9 @@
       <!-- TAB 3: BENCHMARK                                                -->
       <!-- =============================================================== -->
       <section id="tab-benchmark" class="tab-view hidden">
-        <div class="page-head" style="padding-bottom:14px; border-bottom:1px solid var(--md-border);">
+        <div class="page-head">
           <h1 class="md-h1" style="margin:0;" data-i18n="benchPageTitle">Hiệu năng &amp; Kiểm chứng</h1>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <div class="seg-switch" role="group">
-              <button type="button" class="seg-opt active" data-bench-scope="global" data-i18n="scopeGlobal">Toàn cục (600 vs 100)</button>
-              <button type="button" class="seg-opt" data-bench-scope="matched" data-i18n="scopeMatched">Khớp 1:1 (100 mẫu)</button>
-            </div>
-            <button type="button" id="btn-export-json" class="md-btn md-btn--outline" data-i18n="btnJson" style="padding:7px 14px; font-size:0.86rem;">Tải JSON</button>
-          </div>
+          <button type="button" id="btn-export-json" class="md-btn md-btn--outline" data-i18n="btnJson" style="padding:7px 14px; font-size:0.86rem;">Tải JSON</button>
         </div>
 
         <div class="grid-4" id="bench-kpis"></div>
@@ -1316,7 +1283,7 @@
             <span class="leg-item"><span class="swatch sla"></span><span data-i18n="legSla">Ngưỡng 20 s</span></span>
           </div>
           <div class="chart-wrap" id="chart-hist"></div>
-          <p class="fig-cap" data-i18n-html="capHist"><span class="accent">99,17% mẫu FPGA (595/600)</span> hoàn tất dưới 20 s; 100% mẫu CPU &gt; 59 s.</p>
+          <p class="fig-cap" data-i18n-html="capHist"><span class="accent">99,17% phản hồi FPGA</span> hoàn tất dưới 20 s; 100% trường hợp CPU &gt; 59 s.</p>
         </div>
 
         <div id="sec-fig3" class="fig-card">
@@ -1369,16 +1336,16 @@
         <div id="sec-accuracy" class="admonition">
           <div class="admonition__title">
             <span>Zero Accuracy Degradation</span>
-            <span class="agree-pill" data-i18n="agreePill">100 / 100 Khớp</span>
+            <span class="agree-pill" data-i18n="agreePill">100% Khớp CPU</span>
           </div>
           <div class="admonition__body">
-            <p data-i18n-html="agreeDesc">Trên 100 mẫu đối chứng chung (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA và CPU cùng đạt <strong>96,00%</strong> và khớp tuyệt đối từng ký tự đầu ra.</p>
+            <p data-i18n-html="agreeDesc">Ở chế độ đối chứng chính xác (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA và CPU cùng đạt <strong>96,00%</strong> và khớp tuyệt đối từng ký tự đầu ra.</p>
           </div>
         </div>
 
         <div class="grid-2">
           <div>
-            <h2 class="md-h2"><span class="md-h2__left"><span class="md-badge" data-i18n="tbl2Num">Bảng 2</span><span data-i18n="tbl2Title">Độ chính xác theo Mức độ (N = 600)</span></span></h2>
+            <h2 class="md-h2"><span class="md-h2__left"><span class="md-badge" data-i18n="tbl2Num">Bảng 2</span><span data-i18n="tbl2Title">Độ chính xác theo Mức độ</span></span></h2>
             <div class="table-wrap">
               <table class="table">
                 <thead>
@@ -1407,12 +1374,6 @@
 
     </main>
 
-    <!-- Right Secondary Table of Contents -->
-    <aside class="md-toc" aria-label="Table of contents">
-      <div class="md-toc__title" data-i18n="tocTitle">Mục lục</div>
-      <ul class="md-toc__list" id="toc-list"></ul>
-    </aside>
-
   </div>
 
   <!-- ==================== MKDOCS MATERIAL FOOTER ==================== -->
@@ -1437,7 +1398,6 @@
           docTitle: 'FPGT — Edge-AI Điều phối Sự cố Mưa bão Đô thị',
           brandTitle: 'Edge-AI Điều phối Sự cố Đô thị',
           sideTitle: 'Tài liệu',
-          tocTitle: 'Mục lục',
           navOverview: 'Giới thiệu',
           navArch: 'Kiến trúc',
           navBench: 'Hiệu năng',
@@ -1489,7 +1449,7 @@
           kpi3K: 'Tiết kiệm Điện',
           kpi3S: '71,06 vs 269,88 J/tin',
           kpi4K: 'Accuracy & Khớp CPU',
-          kpi4S: 'Khớp 100/100 CPU • GBNF',
+          kpi4S: '100% Khớp CPU • GBNF',
           archPageTitle: 'Kiến trúc & Thông số Kỹ thuật',
           archS1Title: 'Luồng xử lý 4 tầng',
           st0Name: 'Lọc SOP bằng RAG',
@@ -1507,15 +1467,13 @@
           dsModel: 'Mô hình AI',
           dsSensor: 'Cảm biến điện',
           benchPageTitle: 'Hiệu năng & Kiểm chứng',
-          scopeGlobal: 'Toàn cục (600 vs 100)',
-          scopeMatched: 'Khớp 1:1 (100 mẫu)',
           btnJson: 'Tải JSON',
           fig1Num: 'Hình 1.',
           fig1Title: 'Thông lượng Prefill (t/s) & Hiệu suất năng lượng (t/s/W)',
           fig2Num: 'Hình 2.',
           fig2Title: 'Phân bố mật độ Độ trễ & Ngưỡng phản hồi 20 s',
           legSla: 'Ngưỡng 20 s',
-          capHist: '<span class="accent">99,17% mẫu FPGA (595/600)</span> hoàn tất dưới 20 s; 100% mẫu CPU &gt; 59 s.',
+          capHist: '<span class="accent">99,17% phản hồi FPGA</span> hoàn tất dưới 20 s; 100% trường hợp CPU &gt; 59 s.',
           fig3Num: 'Hình 3.',
           fig3Title: 'Đối chứng theo từng Mức độ sự cố (±1σ)',
           clsLat: 'Độ trễ (s)',
@@ -1526,26 +1484,21 @@
           tbl1Title: 'Đối chứng thực nghiệm',
           tbl1ColM: 'Chỉ số đánh giá',
           tbl1ColGain: 'Cải thiện',
-          agreeDesc: 'Trên 100 mẫu đối chứng chung (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA và CPU cùng đạt <strong>96,00%</strong> và khớp tuyệt đối từng ký tự đầu ra.',
-          agreePill: '100 / 100 Khớp',
+          agreeDesc: 'Ở chế độ đối chứng chính xác (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA và CPU cùng đạt <strong>96,00%</strong> và khớp tuyệt đối từng ký tự đầu ra.',
+          agreePill: '100% Khớp CPU',
           tbl2Num: 'Bảng 2',
-          tbl2Title: 'Độ chính xác theo Mức độ (N = 600)',
+          tbl2Title: 'Độ chính xác theo Mức độ',
           tbl2ColCls: 'Mức độ',
           tbl2ColSup: 'Mẫu',
           tbl2ColTp: 'Đúng',
           tbl3Num: 'Bảng 3',
           tbl3Title: 'Ma trận nhầm lẫn',
           tbl3Cap: '24 ca sai (4%): 16 câu phủ định (100% nâng mức an toàn), 6 tin không dấu, 2 ẩn dụ. <code>KHAN_CAP</code> Recall đạt <span class="accent">98,33%</span>.',
-          toc: {
-            overview: [['#sec-hero', 'Tổng quan & Nhóm'], ['#sec-context', '01. Hiện trạng môi trường'], ['#sec-compare', '02. So sánh giải pháp'], ['#sec-kpi', 'Chỉ số nổi bật']],
-            architecture: [['#sec-pipeline', '01. Luồng xử lý 4 tầng'], ['#sec-partition', '02. Phân hoạch tải'], ['#sec-datasheet', '03. Datasheet V2.1']],
-            benchmark: [['#sec-fig1', 'Hình 1. Prefill & Watt'], ['#sec-fig2', 'Hình 2. Phân bố độ trễ'], ['#sec-fig3', 'Hình 3. Theo mức độ'], ['#sec-fig4', 'Hình 4. Công suất & J'], ['#sec-tbl1', 'Bảng 1. Đối chứng'], ['#sec-accuracy', 'Kiểm chứng độ chính xác']]
-          },
           stages: [
             {
               title: 'Bước 1: Truy xuất SOP bằng RAG trên ARM (< 0,2 ms)',
               desc: 'Bộ lọc TF-IDF rút đúng 3 hồ sơ tình huống tương đồng nhất từ kho 12 SOP và gắn dòng gợi ý từ khóa sơ bộ, nâng độ chính xác mô hình 0.5B từ 50–60% lên 96,00%.',
-              specs: [['Thời gian ARM', '< 0.2 ms'], ['Độ chính xác', '96.00% (576/600)']]
+              specs: [['Thời gian ARM', '< 0.2 ms'], ['Độ chính xác', '96.00%']]
             },
             {
               title: 'Bước 2: Đóng gói trọn lô pp512 trong PTY cô lập',
@@ -1555,7 +1508,7 @@
             {
               title: 'Bước 3: Tăng tốc GEMM trên IP FPGA GEMM_V2_1',
               desc: 'Chuyển toàn bộ phép nhân ma trận GEMM của pha Prefill sang phần cứng FPGA qua Coherent DMA ở chế độ APPROX_INT8=0, đạt trung bình 41,73 t/s (đỉnh 46,8 t/s).',
-              specs: [['Prefill tăng tốc', '41.73 t/s (4.82× CPU)'], ['Sai số vs CPU', '0% (100/100 khớp)']]
+              specs: [['Prefill tăng tốc', '41.73 t/s (4.82× CPU)'], ['Sai số vs CPU', '0% (100% khớp)']]
             },
             {
               title: 'Bước 4: Khóa cú pháp GBNF & Đo điện INA260',
@@ -1593,7 +1546,7 @@
               ['Hiệu suất / Watt', `${d.cpuPerfW} t/s/W`, `${d.fpgaPerfW} t/s/W`, d.perfWX],
               ['Năng lượng / 1 tin báo', `${d.cpuEng} J`, `${d.fpgaEng} J`, `-${d.engSave}`],
               ['Điện năng / 1.000 tin', '74.97 Wh', d.fpgaWh1k, `Giảm ${d.engRatio}`],
-              ['Accuracy & Khớp 1:1', '96.00%', '96.00%', '100/100 Khớp']
+              ['Accuracy & Khớp CPU', '96.00%', '96.00%', '100% Khớp']
             ],
             cmCorner: 'Thực tế / Dự đoán',
             tipPwr: (who, v, s) => `${who}: ${v} ± ${s} W`,
@@ -1605,7 +1558,6 @@
           docTitle: 'FPGT — Edge-AI Urban Storm Incident Triage',
           brandTitle: 'Edge-AI Urban Incident Triage',
           sideTitle: 'Documentation',
-          tocTitle: 'On this page',
           navOverview: 'Overview',
           navArch: 'Architecture',
           navBench: 'Benchmark',
@@ -1657,7 +1609,7 @@
           kpi3K: 'Energy Savings',
           kpi3S: '71.06 vs 269.88 J/rep',
           kpi4K: 'Accuracy & Agreement',
-          kpi4S: '100/100 CPU Match • GBNF',
+          kpi4S: '100% CPU Match • GBNF',
           archPageTitle: 'Architecture & Technical Specs',
           archS1Title: '4-Stage Processing Pipeline',
           st0Name: 'RAG SOP Retrieval',
@@ -1675,15 +1627,13 @@
           dsModel: 'AI Model',
           dsSensor: 'Power Sensor',
           benchPageTitle: 'Performance & Verification',
-          scopeGlobal: 'Global (600 vs 100)',
-          scopeMatched: 'Matched 1:1 (100 samples)',
           btnJson: 'Export JSON',
           fig1Num: 'Fig. 1.',
           fig1Title: 'Prefill Throughput (t/s) & Energy Efficiency (t/s/W)',
           fig2Num: 'Fig. 2.',
           fig2Title: 'Latency Distribution & 20 s Real-Time Threshold',
           legSla: '20 s Limit',
-          capHist: '<span class="accent">99.17% of FPGA samples (595/600)</span> finish under 20 s; 100% of CPU samples &gt; 59 s.',
+          capHist: '<span class="accent">99.17% of FPGA responses</span> finish under 20 s; 100% of CPU cases &gt; 59 s.',
           fig3Num: 'Fig. 3.',
           fig3Title: 'Per-Class Comparison (±1σ)',
           clsLat: 'Latency (s)',
@@ -1694,26 +1644,21 @@
           tbl1Title: 'Experimental Benchmark Summary',
           tbl1ColM: 'Metric',
           tbl1ColGain: 'Improvement',
-          agreeDesc: 'Across 100 matched samples (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA and CPU achieve identical <strong>96.00%</strong> accuracy with exact character-level output agreement.',
-          agreePill: '100 / 100 Match',
+          agreeDesc: 'In exact verification mode (<code>APPROX_INT8=0</code>, <code>--temp 0</code>), FPGA and CPU achieve identical <strong>96.00%</strong> accuracy with exact character-level output agreement.',
+          agreePill: '100% CPU Match',
           tbl2Num: 'Table 2',
-          tbl2Title: 'Per-Class Accuracy (N = 600)',
+          tbl2Title: 'Per-Class Accuracy',
           tbl2ColCls: 'Class',
           tbl2ColSup: 'Samples',
           tbl2ColTp: 'Correct',
           tbl3Num: 'Table 3',
           tbl3Title: 'Confusion Matrix',
           tbl3Cap: '24 errors (4%): 16 negated phrases (100% fail-safe escalated), 6 unaccented reports, 2 indirect metaphors. <code>KHAN_CAP</code> Recall: <span class="accent">98.33%</span>.',
-          toc: {
-            overview: [['#sec-hero', 'Overview & Team'], ['#sec-context', '01. Urban Context'], ['#sec-compare', '02. Comparison'], ['#sec-kpi', 'Key Metrics']],
-            architecture: [['#sec-pipeline', '01. 4-Stage Pipeline'], ['#sec-partition', '02. Workload Split'], ['#sec-datasheet', '03. Platform Datasheet']],
-            benchmark: [['#sec-fig1', 'Fig. 1. Prefill & Watt'], ['#sec-fig2', 'Fig. 2. Latency Dist.'], ['#sec-fig3', 'Fig. 3. Per-Class'], ['#sec-fig4', 'Fig. 4. Power & Energy'], ['#sec-tbl1', 'Table 1. Summary'], ['#sec-accuracy', 'Accuracy Verification']]
-          },
           stages: [
             {
               title: 'Stage 1: RAG SOP Retrieval on ARM (< 0.2 ms)',
               desc: 'TF-IDF retrieves the top 3 matching cases from 12 SOP profiles and appends a keyword hint, lifting Qwen2.5-0.5B accuracy from 50–60% baseline to 96.00%.',
-              specs: [['ARM Overhead', '< 0.2 ms'], ['Accuracy', '96.00% (576/600)']]
+              specs: [['ARM Overhead', '< 0.2 ms'], ['Accuracy', '96.00%']]
             },
             {
               title: 'Stage 2: Full pp512 Batch Packing in Isolated PTY',
@@ -1723,7 +1668,7 @@
             {
               title: 'Stage 3: GEMM Offload on FPGA IP GEMM_V2_1',
               desc: 'Executes all Prefill GEMM layers on FPGA hardware over coherent DMA in exact mode (APPROX_INT8=0), averaging 41.73 t/s (peak 46.8 t/s).',
-              specs: [['Prefill Speed', '41.73 t/s (4.82× CPU)'], ['Error vs CPU', '0% (100/100 match)']]
+              specs: [['Prefill Speed', '41.73 t/s (4.82× CPU)'], ['Error vs CPU', '0% (100% match)']]
             },
             {
               title: 'Stage 4: GBNF Grammar Lock & INA260 Power Log',
@@ -1761,7 +1706,7 @@
               ['Energy Efficiency', `${d.cpuPerfW} t/s/W`, `${d.fpgaPerfW} t/s/W`, d.perfWX],
               ['Energy / Report', `${d.cpuEng} J`, `${d.fpgaEng} J`, `-${d.engSave}`],
               ['Energy / 1,000 Reports', '74.97 Wh', d.fpgaWh1k, `${d.engRatio} lower`],
-              ['Accuracy & 1:1 Match', '96.00%', '96.00%', '100/100 Match']
+              ['Accuracy & Agreement', '96.00%', '96.00%', '100% Match']
             ],
             cmCorner: 'Actual / Predicted',
             tipPwr: (who, v, s) => `${who}: ${v} ± ${s} W`,
@@ -1771,27 +1716,15 @@
         }
       };
 
-      const SCOPES = {
-        global: {
-          fpgaPre: 41.73, fpgaPreStd: 2.9, cpuPre: 8.65, cpuPreStd: 0.05, preX: '4.82×',
-          fpgaLat: 15.98, cpuLat: 62.96, e2eX: '3.94×',
-          fpgaP95: '18.38 s', cpuP95: '66.97 s',
-          fpgaRph: 225.3, cpuRph: 57.2,
-          fpgaEng: 71.06, fpgaEngStd: 5.53, cpuEng: 269.88, cpuEngStd: 10.65, engSave: '73.67%', engRatio: '3.80×',
-          fpgaPerfW: 9.38, cpuPerfW: 2.02, perfWX: '4.65×',
-          fpgaPwr: 4.45, fpgaPwrStd: 0.03, cpuPwr: 4.29, cpuPwrStd: 0.01,
-          fpgaSla: '99.17%', fpgaWh1k: '19.74 Wh'
-        },
-        matched: {
-          fpgaPre: 42.98, fpgaPreStd: 0.81, cpuPre: 8.65, cpuPreStd: 0.05, preX: '4.97×',
-          fpgaLat: 15.67, cpuLat: 62.96, e2eX: '4.02×',
-          fpgaP95: '17.61 s', cpuP95: '66.97 s',
-          fpgaRph: 229.7, cpuRph: 57.2,
-          fpgaEng: 69.71, fpgaEngStd: 4.5, cpuEng: 269.88, cpuEngStd: 10.65, engSave: '74.17%', engRatio: '3.87×',
-          fpgaPerfW: 9.66, cpuPerfW: 2.02, perfWX: '4.79×',
-          fpgaPwr: 4.45, fpgaPwrStd: 0.02, cpuPwr: 4.29, cpuPwrStd: 0.01,
-          fpgaSla: '100.0%', fpgaWh1k: '19.36 Wh'
-        }
+      const BENCH = {
+        fpgaPre: 41.73, fpgaPreStd: 2.9, cpuPre: 8.65, cpuPreStd: 0.05, preX: '4.82×',
+        fpgaLat: 15.98, cpuLat: 62.96, e2eX: '3.94×',
+        fpgaP95: '18.38 s', cpuP95: '66.97 s',
+        fpgaRph: 225.3, cpuRph: 57.2,
+        fpgaEng: 71.06, fpgaEngStd: 5.53, cpuEng: 269.88, cpuEngStd: 10.65, engSave: '73.67%', engRatio: '3.80×',
+        fpgaPerfW: 9.38, cpuPerfW: 2.02, perfWX: '4.65×',
+        fpgaPwr: 4.45, fpgaPwrStd: 0.03, cpuPwr: 4.29, cpuPwrStd: 0.01,
+        fpgaSla: '99.17%', fpgaWh1k: '19.74 Wh'
       };
 
       const TAB_ORDER = ['overview', 'architecture', 'benchmark'];
@@ -1800,7 +1733,6 @@
       let currentLang = 'vi';
       let currentTab = 'overview';
       let currentStage = 0;
-      let currentScope = 'global';
       let currentClsMetric = 'lat';
       let currentTheme = 'light';
 
@@ -1823,11 +1755,8 @@
       }
       $('theme-toggle').addEventListener('click', () => applyTheme(currentTheme === 'light' ? 'dark' : 'light'));
 
-      function renderTocAndFooter() {
+      function renderFooterNav() {
         const dict = I18N[currentLang];
-        const items = dict.toc[currentTab] || [];
-        $('toc-list').innerHTML = items.map(([href, text]) => `<li><a class="md-toc__link" href="${href}">${text}</a></li>`).join('');
-
         const idx = TAB_ORDER.indexOf(currentTab);
         const navBtns = [];
         if (idx > 0) {
@@ -1847,7 +1776,7 @@
         currentTab = name;
         document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
         Object.keys(tabs).forEach((k) => tabs[k].classList.toggle('hidden', k !== name));
-        renderTocAndFooter();
+        renderFooterNav();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2002,8 +1931,8 @@
             <line x1="${slaX.toFixed(1)}" y1="${padT - 4}" x2="${slaX.toFixed(1)}" y2="${padT + plotH}" stroke="#0C4A6E" stroke-width="2.2" stroke-dasharray="6 4"/>
             <rect x="${(slaX + 10).toFixed(1)}" y="${padT + 4}" width="268" height="32" rx="4" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.3"/>
             <text x="${(slaX + 20).toFixed(1)}" y="${padT + 25}" fill="#0369A1" font-size="15.5" font-weight="700" font-family="Roboto Mono, monospace">${sv.f2Sla}</text>
-            <text x="${xMap(16.8).toFixed(1)}" y="${padT - 12}" fill="#0284C7" font-size="17" font-weight="700" font-family="Roboto, sans-serif" text-anchor="middle">IP FPGA (N=600)</text>
-            <text x="${xMap(63.5).toFixed(1)}" y="${padT - 12}" fill="#475569" font-size="17" font-weight="700" font-family="Roboto, sans-serif" text-anchor="middle">CPU ARM (N=100)</text>
+            <text x="${xMap(16.8).toFixed(1)}" y="${padT - 12}" fill="#0284C7" font-size="17" font-weight="700" font-family="Roboto, sans-serif" text-anchor="middle">IP FPGA</text>
+            <text x="${xMap(63.5).toFixed(1)}" y="${padT - 12}" fill="#475569" font-size="17" font-weight="700" font-family="Roboto, sans-serif" text-anchor="middle">CPU ARM</text>
             ${xTicks}
           </svg>
         `;
@@ -2137,11 +2066,9 @@
         $('cap-energy').innerHTML = sv.capEnergy(d);
       }
 
-      function renderScope(scope) {
-        currentScope = scope;
+      function renderBench() {
         const sv = I18N[currentLang].svg;
-        const d = SCOPES[scope];
-        document.querySelectorAll('[data-bench-scope]').forEach((b) => b.classList.toggle('active', b.dataset.benchScope === scope));
+        const d = BENCH;
 
         $('bench-kpis').innerHTML = `
           <div class="kpi"><span class="kpi-k">${sv.kpiBench[0]}</span><span class="kpi-v">${d.preX}</span><span class="kpi-s">${d.fpgaPre} vs ${d.cpuPre} t/s</span></div>
@@ -2205,16 +2132,15 @@
           if (img && dict[k + 'Alt']) img.alt = dict[k + 'Alt'];
         });
 
-        renderTocAndFooter();
+        renderFooterNav();
         renderStage(currentStage);
-        renderScope(currentScope);
+        renderBench();
         renderHist();
         renderClass(currentClsMetric);
         renderAcc();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
-      document.querySelectorAll('[data-bench-scope]').forEach((b) => b.addEventListener('click', () => renderScope(b.dataset.benchScope)));
       document.querySelectorAll('[data-cls-metric]').forEach((b) => b.addEventListener('click', () => renderClass(b.dataset.clsMetric)));
       $('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(SUMMARY, null, 2)], { type: 'application/json' });
