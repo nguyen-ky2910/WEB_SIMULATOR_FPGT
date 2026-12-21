@@ -1563,10 +1563,10 @@
           <table class="table">
             <thead>
               <tr>
-                <th style="width:24%;">Approach</th>
-                <th style="width:28%;">Key Limitation</th>
-                <th style="width:16%;">Offline</th>
-                <th style="width:32%;">Performance</th>
+                <th style="width:23%;">Approach</th>
+                <th style="width:25%;">Key Limitation</th>
+                <th style="width:22%;">Offline &amp; Perf/W</th>
+                <th style="width:30%;">Performance</th>
               </tr>
             </thead>
             <tbody>
@@ -1601,13 +1601,13 @@
                   <div style="font-size:0.84rem; color:var(--fpgt-muted); margin-top:3px;">KV260 ARM Cortex-A53</div>
                 </td>
                 <td>Too slow for live dispatch; 80% of reports exceed 1 min.</td>
-                <td>Yes (4.29 W)</td>
+                <td class="mono" style="font-size:0.9rem;">Yes (2.02 t/s/W)</td>
                 <td class="mono" style="font-size:0.9rem;">8.65 t/s &bull; 62.96 s &bull; 269.88 J (0% &lt; 20 s)</td>
               </tr>
               <tr class="hl">
                 <td><strong class="t-accent">FPGT (FPGA GEMM_V2_1)</strong></td>
                 <td><strong>Fast, offline, low-power, and strict output format.</strong></td>
-                <td><strong class="t-accent">Yes (4.45 W)</strong></td>
+                <td class="mono" style="font-size:0.92rem;"><strong class="t-accent">Yes (9.38 t/s/W &bull; 4.65&times;)</strong></td>
                 <td class="mono" style="font-size:0.92rem;"><strong class="t-accent">41.73 t/s (4.82&times;) &bull; 15.98 s &bull; 71.06 J (-73.7%)</strong></td>
               </tr>
             </tbody>
