@@ -1439,10 +1439,10 @@
       <div class="hero-grid">
         <div class="hero-box">
           <div>
-            <div class="kicker"><span class="cyan-dot"></span><span>SMART CITY EDGE AI &bull; FPGA IP GEMM_V2_1</span></div>
-            <h1 class="h1">Offline <span class="accent">Edge-AI Storm Triage</span> Accelerated by FPGA IP GEMM_V2_1</h1>
+            <div class="kicker"><span class="cyan-dot"></span><span>SMART CITY EDGE AI &bull; FPGA &bull; FPGT_IP</span></div>
+            <h1 class="h1">Offline <span class="accent">Edge-AI Storm Triage</span> Accelerated by FPGT_IP</h1>
             <p class="lead">
-              Automatically sorts flood, power, and rescue reports offline on <strong>AMD Kria KV260</strong> (<code>Qwen2.5-0.5B</code> + <code>GEMM_V2_1</code>) — delivering <span class="accent">4.82&times; faster Prefill</span>, <span class="accent">73.67% lower energy</span>, and <span class="accent">96.00% accuracy</span>.
+              Automatically sorts flood, power, and rescue reports offline on <strong>AMD Kria KV260</strong> (<code>Qwen2.5-0.5B</code> + <code>FPGT_IP</code>) — delivering <span class="accent">4.82&times; faster Prefill</span>, <span class="accent">73.67% lower energy</span>, and <span class="accent">96.00% accuracy</span>.
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1466,7 +1466,7 @@
             </div>
           </div>
           <div class="hw-mini-strip">
-            <div class="hw-mini-item"><span>Accelerator</span><strong style="color:#F97316;">GEMM_V2_1</strong></div>
+            <div class="hw-mini-item"><span>Accelerator</span><strong style="color:#F97316;">FPGT_IP</strong></div>
             <div class="hw-mini-item"><span>Model / Power</span><strong>Qwen-0.5B &bull; 4.45W</strong></div>
           </div>
         </div>
@@ -1605,7 +1605,7 @@
                 <td class="mono" style="font-size:0.9rem;">8.65 t/s &bull; 62.96 s &bull; 269.88 J (0% &lt; 20 s)</td>
               </tr>
               <tr class="hl">
-                <td><strong class="t-accent">FPGT (FPGA GEMM_V2_1)</strong></td>
+                <td><strong class="t-accent">FPGT_IP (KV260 FPGA)</strong></td>
                 <td><strong>Fast, offline, low-power, and strict output format.</strong></td>
                 <td class="mono" style="font-size:0.92rem;"><strong class="t-accent">Yes (9.38 t/s/W &bull; 4.65&times;)</strong></td>
                 <td class="mono" style="font-size:0.92rem;"><strong class="t-accent">41.73 t/s (4.82&times;) &bull; 15.98 s &bull; 71.06 J (-73.7%)</strong></td>
@@ -1623,7 +1623,7 @@
     <section id="tab-architecture" class="tab-view hidden">
       <div class="page-head">
         <h1 class="h1" style="margin:0;">Architecture &amp; Specs</h1>
-        <span class="badge--dark badge">Platform V2.1 &bull; Kria KV260</span>
+        <span class="badge--dark badge">FPGT_IP &bull; Kria KV260</span>
       </div>
 
       <!-- Dark Semiconductor Hardware Bar -->
@@ -1634,7 +1634,7 @@
         </div>
         <div class="dark-spec-cell">
           <span>FPGA IP Core</span>
-          <strong style="color:#F97316;"><span class="cyan-dot"></span>GEMM_V2_1</strong>
+          <strong style="color:#F97316;"><span class="cyan-dot"></span>FPGT_IP</strong>
         </div>
         <div class="dark-spec-cell">
           <span>Prefill Speed</span>
@@ -1671,7 +1671,7 @@
           </button>
           <button type="button" class="step-btn" data-stage="2">
             <span class="step-k">03 &bull; FPGA PL</span>
-            <span class="step-n">IP GEMM_V2_1</span>
+            <span class="step-n">FPGT_IP</span>
             <span class="step-m">41.73 t/s &bull; Exact Mode</span>
           </button>
           <button type="button" class="step-btn" data-stage="3">
@@ -1706,7 +1706,7 @@
                 <tr class="hl">
                   <td><strong>Prefill</strong> (~500 tok)</td>
                   <td>GEMM (Compute)</td>
-                  <td class="t-accent">IP GEMM_V2_1</td>
+                  <td class="t-accent">FPGT_IP</td>
                   <td class="num t-accent">41.73 t/s</td>
                 </tr>
                 <tr>
@@ -1738,7 +1738,7 @@
               </thead>
               <tbody>
                 <tr><td class="t-muted">Board</td><td class="mono">AMD Xilinx Kria KV260 (4 GB DDR4)</td></tr>
-                <tr><td class="t-muted">PL Overlay</td><td class="mono t-accent">GEMM_V2_1 &bull; /dev/gemm_dma_buf_v21</td></tr>
+                <tr><td class="t-muted">PL Overlay</td><td class="mono t-accent">FPGT_IP &bull; /dev/gemm_dma_buf_v21</td></tr>
                 <tr><td class="t-muted">DMA Setup</td><td class="mono">768 MiB Cache &bull; APPROX_INT8 = 0</td></tr>
                 <tr><td class="t-muted">AI Model</td><td class="mono">Qwen2.5-0.5B-Q4_K_M + GBNF</td></tr>
                 <tr><td class="t-muted">Power Sensor</td><td class="mono">INA260 (hwmon2/power1_input, 50 ms)</td></tr>
@@ -1769,7 +1769,7 @@
               <button type="button" class="zoom-btn" data-zoom-chart="chart-speedup" data-zoom-title="Fig. 1. Prefill Speed & Perf / Watt">Enlarge</button>
             </div>
             <div class="legend">
-              <span class="leg-item"><span class="swatch fpga"></span>IP FPGA GEMM_V2_1 (&plusmn;1&sigma;)</span>
+              <span class="leg-item"><span class="swatch fpga"></span>FPGT_IP (FPGA &plusmn;1&sigma;)</span>
               <span class="leg-item"><span class="swatch cpu"></span>CPU ARM Cortex-A53</span>
             </div>
             <div class="chart-wrap" id="chart-speedup"></div>
@@ -1784,7 +1784,7 @@
               <button type="button" class="zoom-btn" data-zoom-chart="chart-hist" data-zoom-title="Fig. 2. Latency Distribution & 20 s Limit">Enlarge</button>
             </div>
             <div class="legend">
-              <span class="leg-item"><span class="swatch fpga"></span>IP FPGA (14.1–20.4 s)</span>
+              <span class="leg-item"><span class="swatch fpga"></span>FPGT_IP (14.1–20.4 s)</span>
               <span class="leg-item"><span class="swatch cpu"></span>CPU ARM (59.4–68.0 s)</span>
               <span class="leg-item"><span class="swatch sla"></span><span>20 s Limit</span></span>
             </div>
@@ -1806,7 +1806,7 @@
               </div>
             </div>
             <div class="legend">
-              <span class="leg-item"><span class="swatch fpga"></span>IP FPGA GEMM_V2_1</span>
+              <span class="leg-item"><span class="swatch fpga"></span>FPGT_IP (FPGA)</span>
               <span class="leg-item"><span class="swatch cpu"></span>CPU ARM Cortex-A53</span>
             </div>
             <div class="chart-wrap" id="chart-class"></div>
@@ -1821,7 +1821,7 @@
               <button type="button" class="zoom-btn" data-zoom-chart="chart-energy" data-zoom-title="Fig. 4. Power (W) vs. Energy / Report (J)">Enlarge</button>
             </div>
             <div class="legend">
-              <span class="leg-item"><span class="swatch fpga"></span>IP FPGA GEMM_V2_1</span>
+              <span class="leg-item"><span class="swatch fpga"></span>FPGT_IP (FPGA)</span>
               <span class="leg-item"><span class="swatch cpu"></span>CPU ARM Cortex-A53</span>
             </div>
             <div class="chart-wrap" id="chart-energy"></div>
@@ -1845,7 +1845,7 @@
                 <tr>
                   <th>Metric</th>
                   <th class="num">CPU ARM</th>
-                  <th class="num">IP FPGA V2.1</th>
+                  <th class="num">FPGT_IP</th>
                   <th class="num">Gain</th>
                 </tr>
               </thead>
@@ -1915,7 +1915,7 @@
       </div>
 
       <div class="demo-banner">
-        <span style="display:inline-flex; align-items:center; gap:9px;"><span class="cyan-dot"></span><span><strong>Offline Demo (KV260 GEMM_V2_1):</strong> Submit any storm report to test 12-SOP triage, strict <code>SEVERITY | AGENCY</code> formatting, and live sync to the <strong>Dispatch Center</strong>.</span></span>
+        <span style="display:inline-flex; align-items:center; gap:9px;"><span class="cyan-dot"></span><span><strong>Offline Demo (KV260 FPGT_IP):</strong> Submit any storm report to test 12-SOP triage, strict <code>SEVERITY | AGENCY</code> formatting, and live sync to the <strong>Dispatch Center</strong>.</span></span>
         <span class="badge">GBNF: triage_compact_v3</span>
       </div>
 
@@ -1962,7 +1962,7 @@
           <div class="pipe-trace" id="cit-trace">
             <div class="trace-step" data-tr="0"><strong>01 RAG SOP</strong><span>Ready</span></div>
             <div class="trace-step" data-tr="1"><strong>02 pp512</strong><span>Batch</span></div>
-            <div class="trace-step" data-tr="2"><strong>03 GEMM_V2_1</strong><span>FPGA PL</span></div>
+            <div class="trace-step" data-tr="2"><strong>03 FPGT_IP</strong><span>FPGA PL</span></div>
             <div class="trace-step" data-tr="3"><strong>04 GBNF</strong><span>Format lock</span></div>
           </div>
 
@@ -2082,7 +2082,7 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="footer__inner">
-      <div class="footer__copy"><span class="cyan-dot"></span><span>FPGT &bull; Smart City Edge AI &bull; Kria KV260 &bull; IP GEMM_V2_1</span></div>
+      <div class="footer__copy"><span class="cyan-dot"></span><span>FPGT &bull; Smart City Edge AI &bull; Kria KV260 &bull; FPGT_IP</span></div>
       <div class="footer__nav" id="footer-nav"></div>
     </div>
   </footer>
@@ -2119,7 +2119,7 @@
           specs: [['Weight Cache', '768 MiB persistent'], ['Batch Size', '-b 1024 -ub 1024']]
         },
         {
-          title: 'Stage 3: GEMM Offload on FPGA IP GEMM_V2_1',
+          title: 'Stage 3: GEMM Offload on FPGT_IP (FPGA)',
           desc: 'Runs all Prefill matrix multiplications on FPGA hardware over coherent DMA in exact mode (APPROX_INT8=0), averaging 41.73 t/s.',
           specs: [['Prefill Speed', '41.73 t/s (4.82× CPU)'], ['CPU Drift', '0% (Exact Match)']]
         },
@@ -2302,12 +2302,12 @@
             <text x="210" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#111827">(a) Prefill (t/s)</text>
             ${lTicks}
             <line x1="68" y1="${topY}" x2="68" y2="${baseY}" stroke="#111827" stroke-width="1.8"/>
-            <rect class="bar-y" x="108" y="${fPreY.toFixed(1)}" width="76" height="${(baseY - fPreY).toFixed(1)}" rx="4" fill="#EA580C" stroke="#C2410C" stroke-width="1.5" data-tip="IP FPGA Prefill: ${d.fpgaPre} ± ${d.fpgaPreStd} t/s (${d.preX})"/>
+            <rect class="bar-y" x="108" y="${fPreY.toFixed(1)}" width="76" height="${(baseY - fPreY).toFixed(1)}" rx="4" fill="#EA580C" stroke="#C2410C" stroke-width="1.5" data-tip="FPGT_IP Prefill: ${d.fpgaPre} ± ${d.fpgaPreStd} t/s (${d.preX})"/>
             <line x1="146" y1="${fPreET.toFixed(1)}" x2="146" y2="${fPreEB.toFixed(1)}" stroke="#111827" stroke-width="2.2"/>
             <line x1="136" y1="${fPreET.toFixed(1)}" x2="156" y2="${fPreET.toFixed(1)}" stroke="#111827" stroke-width="2.2"/>
             <line x1="136" y1="${fPreEB.toFixed(1)}" x2="156" y2="${fPreEB.toFixed(1)}" stroke="#111827" stroke-width="2.2"/>
             <text x="146" y="${(fPreET - 9).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#EA580C">${d.fpgaPre} (${d.preX})</text>
-            <text x="146" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">IP FPGA</text>
+            <text x="146" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">FPGT_IP</text>
 
             <rect class="bar-y" style="animation-delay:0.08s" x="228" y="${cPreY.toFixed(1)}" width="76" height="${(baseY - cPreY).toFixed(1)}" rx="4" fill="url(#cpuHatch)" stroke="#6B7280" stroke-width="1.6" data-tip="CPU ARM Prefill: ${d.cpuPre} ± ${d.cpuPreStd} t/s"/>
             <text x="266" y="${(cPreY - 9).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="600" fill="#374151">${d.cpuPre}</text>
@@ -2318,9 +2318,9 @@
             <text x="593" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#111827">(b) Efficiency (t/s/W)</text>
             ${rTicks}
             <line x1="452" y1="${topY}" x2="452" y2="${baseY}" stroke="#111827" stroke-width="1.8"/>
-            <rect class="bar-y" style="animation-delay:0.1s" x="492" y="${fEffY.toFixed(1)}" width="76" height="${(baseY - fEffY).toFixed(1)}" rx="4" fill="#EA580C" stroke="#C2410C" stroke-width="1.5" data-tip="IP FPGA: ${d.fpgaPerfW} t/s/W (${d.perfWX})"/>
+            <rect class="bar-y" style="animation-delay:0.1s" x="492" y="${fEffY.toFixed(1)}" width="76" height="${(baseY - fEffY).toFixed(1)}" rx="4" fill="#EA580C" stroke="#C2410C" stroke-width="1.5" data-tip="FPGT_IP: ${d.fpgaPerfW} t/s/W (${d.perfWX})"/>
             <text x="530" y="${(fEffY - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#EA580C">${d.fpgaPerfW} (${d.perfWX})</text>
-            <text x="530" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">IP FPGA</text>
+            <text x="530" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">FPGT_IP</text>
 
             <rect class="bar-y" style="animation-delay:0.16s" x="612" y="${cEffY.toFixed(1)}" width="76" height="${(baseY - cEffY).toFixed(1)}" rx="4" fill="url(#cpuHatch)" stroke="#6B7280" stroke-width="1.6" data-tip="CPU ARM: ${d.cpuPerfW} t/s/W"/>
             <text x="650" y="${(cEffY - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="600" fill="#374151">${d.cpuPerfW}</text>
@@ -2369,7 +2369,7 @@
             <rect x="${(slaX + 10).toFixed(1)}" y="${padT + 4}" width="212" height="32" rx="5" fill="#111827"/>
             <circle cx="${(slaX + 24).toFixed(1)}" cy="${padT + 20}" r="4" fill="#38BDF8"/>
             <text x="${(slaX + 36).toFixed(1)}" y="${padT + 26}" fill="#FFFFFF" font-size="15.5" font-weight="700" font-family="JetBrains Mono, monospace">20s (99.17% FPGA)</text>
-            <text x="${xMap(16.8).toFixed(1)}" y="${padT - 12}" fill="#EA580C" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">IP FPGA</text>
+            <text x="${xMap(16.8).toFixed(1)}" y="${padT - 12}" fill="#EA580C" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">FPGT_IP</text>
             <text x="${xMap(63.5).toFixed(1)}" y="${padT - 12}" fill="#6B7280" font-size="18" font-weight="700" font-family="Inter, sans-serif" text-anchor="middle">CPU ARM</text>
             ${xTicks}
           </svg>
@@ -2472,7 +2472,7 @@
             <line x1="68" y1="${topY}" x2="68" y2="${baseY}" stroke="#111827" stroke-width="1.8"/>
             <rect class="bar-y" x="108" y="${pFY.toFixed(1)}" width="76" height="${(baseY - pFY).toFixed(1)}" rx="4" fill="#EA580C" stroke="#C2410C" stroke-width="1.5" data-tip="FPGA: ${d.fpgaPwr} ± ${d.fpgaPwrStd} W"/>
             <text x="146" y="${(pFY - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#EA580C">${d.fpgaPwr} W</text>
-            <text x="146" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">IP FPGA</text>
+            <text x="146" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">FPGT_IP</text>
 
             <rect class="bar-y" style="animation-delay:0.08s" x="228" y="${pCY.toFixed(1)}" width="76" height="${(baseY - pCY).toFixed(1)}" rx="4" fill="url(#cpuHatch)" stroke="#6B7280" stroke-width="1.6" data-tip="CPU: ${d.cpuPwr} ± ${d.cpuPwrStd} W"/>
             <text x="266" y="${(pCY - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="600" fill="#374151">${d.cpuPwr} W</text>
@@ -2489,7 +2489,7 @@
             <line x1="520" y1="${eFEB.toFixed(1)}" x2="540" y2="${eFEB.toFixed(1)}" stroke="#111827" stroke-width="2.2"/>
             <text x="530" y="${(eFET - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#EA580C">${d.fpgaEng} J</text>
             <text x="530" y="${(eFET - 30).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="800" fill="#111827">(-${d.engSave})</text>
-            <text x="530" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">IP FPGA</text>
+            <text x="530" y="${baseY + 28}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#111827">FPGT_IP</text>
 
             <rect class="bar-y" style="animation-delay:0.16s" x="612" y="${eCY.toFixed(1)}" width="76" height="${(baseY - eCY).toFixed(1)}" rx="4" fill="url(#cpuHatch)" stroke="#6B7280" stroke-width="1.6" data-tip="CPU: ${d.cpuEng} ± ${d.cpuEngStd} J"/>
             <line x1="650" y1="${eCET.toFixed(1)}" x2="650" y2="${eCEB.toFixed(1)}" stroke="#374151" stroke-width="2"/>
@@ -3058,7 +3058,7 @@
         if (!text) return;
 
         $('cit-submit').disabled = true;
-        $('cit-result-body').innerHTML = `<div class="empty-state"><strong class="accent">Running RAG SOP &rarr; FPGA IP GEMM_V2_1...</strong></div>`;
+        $('cit-result-body').innerHTML = `<div class="empty-state"><strong class="accent">Running RAG SOP &rarr; FPGT_IP...</strong></div>`;
         setTraceState(1);
         setTimeout(() => setTraceState(2), 140);
         setTimeout(() => setTraceState(3), 290);
@@ -3125,7 +3125,7 @@
         const blob = new Blob([JSON.stringify(SUMMARY, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'FPGT_KV260_V2_1_Benchmark.json';
+        a.download = 'FPGT_IP_KV260_Benchmark.json';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
       });
 
