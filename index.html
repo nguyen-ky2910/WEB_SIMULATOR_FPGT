@@ -1272,6 +1272,221 @@
       font-size: 0.98rem;
     }
 
+
+    /* ==================== LIVE FPGA VS CPU LATENCY RACE ==================== */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes stripeMove {
+      from { background-position: 0 0; }
+      to { background-position: 28px 0; }
+    }
+
+    .race-box {
+      background: #111827;
+      color: #F9FAFB;
+      border: 1px solid #1F2937;
+      border-left: 4px solid var(--fpgt-orange);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      animation: fadeSlide 0.2s ease;
+    }
+    .race-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #263248;
+    }
+    .race-head__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--fpgt-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #F9FAFB;
+    }
+    .race-dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--fpgt-ai-cyan);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+      animation: pulseGlow 1.1s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+    .race-dot-live.done {
+      background: #10B981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+      animation: none;
+    }
+    .race-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .race-skip-btn {
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: 1px solid #4B5563;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F3F4F6;
+      font-family: var(--fpgt-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .race-skip-btn:hover {
+      border-color: var(--fpgt-orange);
+      background: var(--fpgt-orange);
+      color: #FFFFFF;
+    }
+
+    .race-lane {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .race-lane__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+    .race-lane__name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .race-phase {
+      font-family: var(--fpgt-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #D1D5DB;
+    }
+    .race-phase--fpga {
+      background: rgba(234, 88, 12, 0.24);
+      color: #FDBA74;
+    }
+    .race-phase--done {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+    }
+    .race-lane__stats {
+      font-family: var(--fpgt-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #E5E7EB;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .race-lane__stats .r-orange { color: #FB923C; }
+    .race-lane__stats .r-muted { color: #9CA3AF; font-weight: 600; }
+
+    .race-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #1F2937;
+      border: 1px solid #374151;
+      overflow: hidden;
+      position: relative;
+    }
+    .race-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+    .race-fill--fpga {
+      background: linear-gradient(90deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+    }
+    .race-fill--cpu {
+      background: repeating-linear-gradient(
+        -45deg,
+        #6B7280,
+        #6B7280 7px,
+        #4B5563 7px,
+        #4B5563 14px
+      );
+      background-size: 28px 28px;
+    }
+    .race-fill--cpu.running {
+      animation: stripeMove 0.9s linear infinite;
+    }
+
+    .race-verdict {
+      margin-top: 2px;
+      padding: 8px 11px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--fpgt-mono);
+      font-size: 0.8rem;
+      color: #E5E7EB;
+      line-height: 1.45;
+    }
+    .race-verdict strong { color: #FB923C; }
+    .race-verdict.win {
+      background: rgba(234, 88, 12, 0.16);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    .sim-speed-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+    }
+    .sim-speed-lbl {
+      font-family: var(--fpgt-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--fpgt-muted);
+      text-transform: uppercase;
+    }
+    .trace-step.active {
+      border-color: var(--fpgt-ai-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--fpgt-black);
+    }
+    html[data-theme="dark"] .trace-step.active { color: #E0F2FE; }
+    .trace-step.active strong { color: #0284C7; }
+    html[data-theme="dark"] .trace-step.active strong { color: #38BDF8; }
+
+    .wait-card {
+      border: 1px dashed var(--fpgt-orange-border);
+      background: var(--fpgt-orange-soft);
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: center;
+      flex: 1;
+    }
+    .wait-card strong { color: var(--fpgt-black); font-size: 0.98rem; }
+    .wait-card span { color: var(--fpgt-text); font-size: 0.9rem; }
+
     /* ==================== FOOTER ==================== */
     .footer {
       border-top: 1px solid var(--fpgt-border);
@@ -1948,6 +2163,13 @@
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <button type="submit" id="cit-submit" class="btn">Submit &amp; Classify</button>
               <button type="button" id="cit-clear" class="btn btn--outline">Clear</button>
+              <div class="sim-speed-bar" title="Toggle between real KV260 latency (1x) or accelerated preview (4x)">
+                <span class="sim-speed-lbl">Sim:</span>
+                <div class="seg-switch" id="cit-speed-switch" role="group" aria-label="Simulation speed">
+                  <button type="button" class="seg-opt active" data-sim-speed="1" style="padding:4px 9px; font-size:0.78rem;">1&times; Real-Time</button>
+                  <button type="button" class="seg-opt" data-sim-speed="4" style="padding:4px 9px; font-size:0.78rem;">4&times; Fast</button>
+                </div>
+              </div>
             </div>
           </form>
         </div>
@@ -1964,6 +2186,44 @@
             <div class="trace-step" data-tr="1"><strong>02 pp512</strong><span>Batch</span></div>
             <div class="trace-step" data-tr="2"><strong>03 FPGT_IP</strong><span>FPGA PL</span></div>
             <div class="trace-step" data-tr="3"><strong>04 GBNF</strong><span>Format lock</span></div>
+          </div>
+
+          <!-- Live Side-by-Side Latency Race (FPGT_IP vs CPU ARM) -->
+          <div id="cit-race-wrap" class="race-box hidden">
+            <div class="race-head">
+              <span class="race-head__title">
+                <span class="race-dot-live" id="race-dot"></span>
+                <span>Live Hardware Latency Race</span>
+              </span>
+              <div class="race-actions">
+                <span class="badge" id="race-speed-tag">1&times; Real-Time</span>
+                <button type="button" class="race-skip-btn" id="race-skip">Skip Wait</button>
+              </div>
+            </div>
+
+            <div class="race-lane">
+              <div class="race-lane__meta">
+                <span class="race-lane__name">FPGT_IP (KV260 FPGA) <span class="race-phase race-phase--fpga" id="race-fpga-phase">Starting...</span></span>
+                <span class="race-lane__stats">
+                  <span class="r-orange" id="race-fpga-time">0.00 s</span>
+                  <span class="r-muted" id="race-fpga-eng">0.0 J</span>
+                </span>
+              </div>
+              <div class="race-track"><div class="race-fill race-fill--fpga" id="race-fpga-bar"></div></div>
+            </div>
+
+            <div class="race-lane">
+              <div class="race-lane__meta">
+                <span class="race-lane__name">CPU ARM (Cortex-A53) <span class="race-phase" id="race-cpu-phase">Starting...</span></span>
+                <span class="race-lane__stats">
+                  <span id="race-cpu-time">0.00 s</span>
+                  <span class="r-muted" id="race-cpu-eng">0.0 J</span>
+                </span>
+              </div>
+              <div class="race-track"><div class="race-fill race-fill--cpu" id="race-cpu-bar"></div></div>
+            </div>
+
+            <div class="race-verdict" id="race-verdict">Running identical ~500-token storm report on both engines...</div>
           </div>
 
           <div id="cit-result-body" style="flex:1; display:flex; flex-direction:column;"></div>
@@ -2691,6 +2951,7 @@
         const fpgaLat = Number((clsStats.fpgaLat + jitter * clsStats.fpgaLatStd).toFixed(2));
         const cpuLat = Number((clsStats.cpuLat + jitter * clsStats.cpuLatStd).toFixed(2));
         const fpgaEng = Number((fpgaLat * 4.45).toFixed(1));
+        const cpuEng = Number((cpuLat * 4.29).toFixed(1));
         const prefillTps = Number((41.73 - jitter * 1.4).toFixed(2));
 
         return {
@@ -2702,6 +2963,7 @@
           fpgaLat,
           cpuLat,
           fpgaEng,
+          cpuEng,
           prefillTps
         };
       }
@@ -2817,16 +3079,141 @@
         });
       }
 
-      function setTraceState(doneCount) {
+      let simSpeed = 1;
+      let raceState = null;
+
+      function stopActiveRace() {
+        if (raceState && raceState.rafId) {
+          cancelAnimationFrame(raceState.rafId);
+        }
+        raceState = null;
+        $('cit-submit').disabled = false;
+      }
+
+      function setTraceState(doneCount, activeIdx = -1) {
         document.querySelectorAll('#cit-trace .trace-step').forEach((el, idx) => {
           el.classList.toggle('done', idx < doneCount);
+          el.classList.toggle('active', idx === activeIdx && idx >= doneCount);
         });
+      }
+
+      function getPhaseLabel(simT, totalT, isFpga) {
+        if (simT >= totalT) return 'DONE';
+        if (simT < 0.25) return '01 RAG SOP (<0.2 ms)';
+        if (simT < 0.65) return '02 pp512 Batch';
+        const decodeStart = Math.max(0.9, totalT - 3.3);
+        if (simT < decodeStart) {
+          return isFpga ? '03 Prefill (FPGT_IP • 41.7 t/s)' : 'Prefill (CPU • 8.65 t/s)';
+        }
+        return '04 Decode + GBNF';
+      }
+
+      function updateRaceUI(st) {
+        const simT = st.simTime;
+        const fpgaT = Math.min(simT, st.res.fpgaLat);
+        const cpuT = Math.min(simT, st.res.cpuLat);
+        const fpgaPct = Math.min(100, (fpgaT / st.res.fpgaLat) * 100);
+        const cpuPct = Math.min(100, (cpuT / st.res.cpuLat) * 100);
+        const fpgaDone = fpgaT >= st.res.fpgaLat;
+        const cpuDone = cpuT >= st.res.cpuLat;
+
+        $('race-fpga-bar').style.width = fpgaPct.toFixed(1) + '%';
+        $('race-cpu-bar').style.width = cpuPct.toFixed(1) + '%';
+        $('race-cpu-bar').classList.toggle('running', !cpuDone);
+
+        $('race-fpga-time').textContent = fpgaDone
+          ? `${st.res.fpgaLat.toFixed(2)} s`
+          : `${fpgaT.toFixed(2)} / ${st.res.fpgaLat.toFixed(2)} s`;
+        $('race-cpu-time').textContent = cpuDone
+          ? `${st.res.cpuLat.toFixed(2)} s`
+          : `${cpuT.toFixed(2)} / ${st.res.cpuLat.toFixed(2)} s`;
+
+        const fpgaJ = fpgaDone ? st.res.fpgaEng : (fpgaT * 4.45);
+        const cpuJ = cpuDone ? st.res.cpuEng : (cpuT * 4.29);
+        $('race-fpga-eng').textContent = `${fpgaJ.toFixed(1)} J`;
+        $('race-cpu-eng').textContent = `${cpuJ.toFixed(1)} J`;
+
+        const fpgaPhaseEl = $('race-fpga-phase');
+        const cpuPhaseEl = $('race-cpu-phase');
+        fpgaPhaseEl.textContent = getPhaseLabel(fpgaT, st.res.fpgaLat, true);
+        cpuPhaseEl.textContent = getPhaseLabel(cpuT, st.res.cpuLat, false);
+        fpgaPhaseEl.className = 'race-phase ' + (fpgaDone ? 'race-phase--done' : 'race-phase--fpga');
+        cpuPhaseEl.className = 'race-phase ' + (cpuDone ? 'race-phase--done' : '');
+
+        // Sync top 4-step pipeline trace to FPGT_IP's real stage
+        if (fpgaDone) {
+          setTraceState(4, -1);
+        } else if (fpgaT < 0.25) {
+          setTraceState(0, 0);
+        } else if (fpgaT < 0.65) {
+          setTraceState(1, 1);
+        } else if (fpgaT < Math.max(0.9, st.res.fpgaLat - 3.3)) {
+          setTraceState(2, 2);
+        } else {
+          setTraceState(3, 3);
+        }
+
+        const dotEl = $('race-dot');
+        const verdictEl = $('race-verdict');
+        const skipBtn = $('race-skip');
+        const speedX = (st.res.cpuLat / st.res.fpgaLat).toFixed(2);
+        const savedS = (st.res.cpuLat - st.res.fpgaLat).toFixed(2);
+        const engSavePct = ((1 - st.res.fpgaEng / st.res.cpuEng) * 100).toFixed(1);
+
+        if (!fpgaDone) {
+          dotEl.classList.remove('done');
+          skipBtn.classList.remove('hidden');
+          skipBtn.textContent = 'Skip Wait';
+          verdictEl.classList.remove('win');
+          verdictEl.innerHTML = `Racing identical ~500-token report &bull; <strong>FPGT_IP: ${fpgaPct.toFixed(0)}%</strong> vs CPU ARM: ${cpuPct.toFixed(0)}%`;
+        } else if (!cpuDone) {
+          dotEl.classList.remove('done');
+          skipBtn.classList.remove('hidden');
+          skipBtn.textContent = 'Finish CPU';
+          verdictEl.classList.add('win');
+          const remainCpu = Math.max(0, st.res.cpuLat - cpuT).toFixed(1);
+          verdictEl.innerHTML = `<strong>&#10003; FPGT_IP DONE in ${st.res.fpgaLat.toFixed(2)} s (${st.res.fpgaEng} J)!</strong> Dispatched now &mdash; CPU ARM still at ${cpuPct.toFixed(0)}% (${remainCpu} s left)`;
+        } else {
+          dotEl.classList.add('done');
+          skipBtn.classList.add('hidden');
+          verdictEl.classList.add('win');
+          verdictEl.innerHTML = `<strong>FPGT_IP won ${speedX}&times; faster</strong> (${savedS} s saved) &bull; <strong>-${engSavePct}% energy</strong> (${st.res.fpgaEng} J vs ${st.res.cpuEng} J) &bull; 100% exact match`;
+        }
+      }
+
+      function commitFpgaResult(st) {
+        if (st.fpgaCommitted) return;
+        st.fpgaCommitted = true;
+        const ticket = {
+          id: st.ticketId,
+          ts: formatNowHM(),
+          status: 'pending',
+          isUser: true,
+          sev: st.res.sev,
+          units: st.res.units,
+          sopId: st.res.sopId,
+          loc: st.loc,
+          text: st.text,
+          fpgaLat: st.res.fpgaLat,
+          cpuLat: st.res.cpuLat,
+          fpgaEng: st.res.fpgaEng,
+          prefillTps: st.res.prefillTps
+        };
+        tickets.unshift(ticket);
+        saveTickets();
+        latestTicketId = st.ticketId;
+        lastCitizenResult = Object.assign({ ticketId: st.ticketId }, st.res);
+        $('cit-submit').disabled = false;
+        renderCitizenResult();
+        renderCitizenHistory();
+        renderDispatch();
       }
 
       function renderCitizenResult() {
         const box = $('cit-result-body');
         if (!lastCitizenResult) {
           $('cit-ticket-code').textContent = '--';
+          if (!raceState) $('cit-race-wrap').classList.add('hidden');
           setTraceState(0);
           box.innerHTML = `
             <div class="ready-guide">
@@ -2893,9 +3280,9 @@
             </div>
 
             <div class="telemetry-strip">
-              <div class="tel-item"><span>FPGA Latency</span><strong>${r.fpgaLat} s</strong></div>
+              <div class="tel-item"><span>Speedup vs CPU</span><strong>${(r.cpuLat / r.fpgaLat).toFixed(2)}&times;</strong></div>
               <div class="tel-item"><span>Prefill</span><strong>${r.prefillTps} t/s</strong></div>
-              <div class="tel-item"><span>Energy</span><strong>${r.fpgaEng} J</strong></div>
+              <div class="tel-item"><span>Energy Saved</span><strong>-${((1 - r.fpgaEng / (r.cpuEng || (r.cpuLat * 4.29))) * 100).toFixed(1)}%</strong></div>
             </div>
 
             <button type="button" id="btn-jump-ticket" class="btn btn--dark" style="width:100%;">View in Dispatch Center &rarr;</button>
@@ -3051,44 +3438,83 @@
         });
       }
 
+      document.querySelectorAll('#cit-speed-switch [data-sim-speed]').forEach((b) => {
+        b.addEventListener('click', () => {
+          simSpeed = Number(b.dataset.simSpeed) || 1;
+          document.querySelectorAll('#cit-speed-switch [data-sim-speed]').forEach((x) =>
+            x.classList.toggle('active', Number(x.dataset.simSpeed) === simSpeed)
+          );
+          const tag = $('race-speed-tag');
+          if (tag) tag.textContent = simSpeed === 1 ? '1× Real-Time' : `${simSpeed}× Fast`;
+        });
+      });
+
+      $('race-skip').addEventListener('click', () => {
+        if (!raceState) return;
+        const st = raceState;
+        if (st.rafId) cancelAnimationFrame(st.rafId);
+        st.simTime = st.res.cpuLat;
+        commitFpgaResult(st);
+        updateRaceUI(st);
+        raceState = null;
+      });
+
       $('citizen-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const text = $('cit-text').value.trim();
         const loc = $('cit-loc').value.trim();
         if (!text) return;
 
+        stopActiveRace();
+
+        const res = classifyReport(text, loc);
+        const newId = nextTicketId();
         $('cit-submit').disabled = true;
-        $('cit-result-body').innerHTML = `<div class="empty-state"><strong class="accent">Running RAG SOP &rarr; FPGT_IP...</strong></div>`;
-        setTraceState(1);
-        setTimeout(() => setTraceState(2), 140);
-        setTimeout(() => setTraceState(3), 290);
-        setTimeout(() => {
-          const res = classifyReport(text, loc);
-          const newId = nextTicketId();
-          const ticket = {
-            id: newId,
-            ts: formatNowHM(),
-            status: 'pending',
-            isUser: true,
-            sev: res.sev,
-            units: res.units,
-            sopId: res.sopId,
-            loc: loc,
-            text: text,
-            fpgaLat: res.fpgaLat,
-            cpuLat: res.cpuLat,
-            fpgaEng: res.fpgaEng,
-            prefillTps: res.prefillTps
-          };
-          tickets.unshift(ticket);
-          saveTickets();
-          latestTicketId = newId;
-          lastCitizenResult = Object.assign({ ticketId: newId }, res);
-          $('cit-submit').disabled = false;
-          renderCitizenResult();
-          renderCitizenHistory();
-          renderDispatch();
-        }, 460);
+        $('cit-ticket-code').textContent = `#${newId}`;
+        $('cit-race-wrap').classList.remove('hidden');
+        $('race-speed-tag').textContent = simSpeed === 1 ? '1× Real-Time' : `${simSpeed}× Fast`;
+
+        $('cit-result-body').innerHTML = `
+          <div class="wait-card">
+            <strong>Accelerating ~500-token Prefill on FPGT_IP...</strong>
+            <span>Triage result will unlock at <strong>${res.fpgaLat.toFixed(2)} s</strong> (while CPU ARM keeps running to ${res.cpuLat.toFixed(2)} s).</span>
+          </div>
+        `;
+
+        const st = {
+          ticketId: newId,
+          text,
+          loc,
+          res,
+          simTime: 0,
+          lastTs: performance.now(),
+          fpgaCommitted: false,
+          rafId: null
+        };
+        raceState = st;
+        updateRaceUI(st);
+
+        function tick(now) {
+          if (raceState !== st) return;
+          const dt = Math.min(0.25, Math.max(0, (now - st.lastTs) / 1000));
+          st.lastTs = now;
+          st.simTime += dt * simSpeed;
+
+          if (!st.fpgaCommitted && st.simTime >= st.res.fpgaLat) {
+            commitFpgaResult(st);
+          }
+
+          updateRaceUI(st);
+
+          if (st.simTime < st.res.cpuLat) {
+            st.rafId = requestAnimationFrame(tick);
+          } else {
+            st.rafId = null;
+            raceState = null;
+          }
+        }
+
+        st.rafId = requestAnimationFrame(tick);
       });
 
       $('cit-clear').addEventListener('click', () => {
@@ -3108,6 +3534,7 @@
       $('dsp-status-filter').addEventListener('change', (e) => { filterStatus = e.target.value; renderDispatch(); });
       $('dsp-search').addEventListener('input', (e) => { filterQuery = e.target.value; renderDispatch(); });
       $('dsp-reset').addEventListener('click', () => {
+        stopActiveRace();
         tickets = SEED_TICKETS.map((t) => Object.assign({}, t, { units: t.units.slice() }));
         saveTickets();
         latestTicketId = null;
